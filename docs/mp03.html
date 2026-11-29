@@ -241,26 +241,30 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a>  <span class="fu">fmt_percent</span>(</span>
 <span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a>    <span class="at">columns =</span> pop_pct,</span>
 <span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a>    <span class="at">decimals =</span> <span class="dv">2</span></span>
-<span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a><span class="fu">data_color</span>(</span>
+<span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1"></a>  <span class="at">columns =</span> puerto_rican,</span>
+<span id="cb2-32"><a href="#cb2-32" aria-hidden="true" tabindex="-1"></a>  <span class="at">palette =</span> <span class="fu">c</span>(<span class="st">"#eff3ff"</span>, <span class="st">"#2171b5"</span>)</span>
+<span id="cb2-33"><a href="#cb2-33" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
-<div id="lcpzpsjdjo" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#lcpzpsjdjo table {
+<div id="rkmsdgoofn" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#rkmsdgoofn table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#lcpzpsjdjo thead, #lcpzpsjdjo tbody, #lcpzpsjdjo tfoot, #lcpzpsjdjo tr, #lcpzpsjdjo td, #lcpzpsjdjo th {
+#rkmsdgoofn thead, #rkmsdgoofn tbody, #rkmsdgoofn tfoot, #rkmsdgoofn tr, #rkmsdgoofn td, #rkmsdgoofn th {
   border-style: none;
 }
 
-#lcpzpsjdjo p {
+#rkmsdgoofn p {
   margin: 0;
   padding: 0;
 }
 
-#lcpzpsjdjo .gt_table {
+#rkmsdgoofn .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -286,12 +290,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-left-color: #D3D3D3;
 }
 
-#lcpzpsjdjo .gt_caption {
+#rkmsdgoofn .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#lcpzpsjdjo .gt_title {
+#rkmsdgoofn .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -303,7 +307,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-bottom-width: 0;
 }
 
-#lcpzpsjdjo .gt_subtitle {
+#rkmsdgoofn .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -315,7 +319,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-top-width: 0;
 }
 
-#lcpzpsjdjo .gt_heading {
+#rkmsdgoofn .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -327,13 +331,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-right-color: #D3D3D3;
 }
 
-#lcpzpsjdjo .gt_bottom_border {
+#rkmsdgoofn .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#lcpzpsjdjo .gt_col_headings {
+#rkmsdgoofn .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -348,7 +352,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-right-color: #D3D3D3;
 }
 
-#lcpzpsjdjo .gt_col_heading {
+#rkmsdgoofn .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -368,7 +372,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   overflow-x: hidden;
 }
 
-#lcpzpsjdjo .gt_column_spanner_outer {
+#rkmsdgoofn .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -380,15 +384,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   padding-right: 4px;
 }
 
-#lcpzpsjdjo .gt_column_spanner_outer:first-child {
+#rkmsdgoofn .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#lcpzpsjdjo .gt_column_spanner_outer:last-child {
+#rkmsdgoofn .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#lcpzpsjdjo .gt_column_spanner {
+#rkmsdgoofn .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -400,11 +404,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   width: 100%;
 }
 
-#lcpzpsjdjo .gt_spanner_row {
+#rkmsdgoofn .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#lcpzpsjdjo .gt_group_heading {
+#rkmsdgoofn .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -430,7 +434,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   text-align: left;
 }
 
-#lcpzpsjdjo .gt_empty_group_heading {
+#rkmsdgoofn .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -445,15 +449,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   vertical-align: middle;
 }
 
-#lcpzpsjdjo .gt_from_md > :first-child {
+#rkmsdgoofn .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#lcpzpsjdjo .gt_from_md > :last-child {
+#rkmsdgoofn .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#lcpzpsjdjo .gt_row {
+#rkmsdgoofn .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -472,7 +476,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   overflow-x: hidden;
 }
 
-#lcpzpsjdjo .gt_stub {
+#rkmsdgoofn .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -485,7 +489,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   padding-right: 5px;
 }
 
-#lcpzpsjdjo .gt_stub_row_group {
+#rkmsdgoofn .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -499,15 +503,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   vertical-align: top;
 }
 
-#lcpzpsjdjo .gt_row_group_first td {
+#rkmsdgoofn .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#lcpzpsjdjo .gt_row_group_first th {
+#rkmsdgoofn .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#lcpzpsjdjo .gt_summary_row {
+#rkmsdgoofn .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -517,16 +521,16 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   padding-right: 5px;
 }
 
-#lcpzpsjdjo .gt_first_summary_row {
+#rkmsdgoofn .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#lcpzpsjdjo .gt_first_summary_row.thick {
+#rkmsdgoofn .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#lcpzpsjdjo .gt_last_summary_row {
+#rkmsdgoofn .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -536,7 +540,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-bottom-color: #D3D3D3;
 }
 
-#lcpzpsjdjo .gt_grand_summary_row {
+#rkmsdgoofn .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -546,7 +550,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   padding-right: 5px;
 }
 
-#lcpzpsjdjo .gt_first_grand_summary_row {
+#rkmsdgoofn .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -556,7 +560,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-top-color: #D3D3D3;
 }
 
-#lcpzpsjdjo .gt_last_grand_summary_row_top {
+#rkmsdgoofn .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -566,11 +570,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-bottom-color: #D3D3D3;
 }
 
-#lcpzpsjdjo .gt_striped {
+#rkmsdgoofn .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#lcpzpsjdjo .gt_table_body {
+#rkmsdgoofn .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -579,7 +583,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-bottom-color: #D3D3D3;
 }
 
-#lcpzpsjdjo .gt_footnotes {
+#rkmsdgoofn .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -593,7 +597,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-right-color: #D3D3D3;
 }
 
-#lcpzpsjdjo .gt_footnote {
+#rkmsdgoofn .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -602,7 +606,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   padding-right: 5px;
 }
 
-#lcpzpsjdjo .gt_sourcenotes {
+#rkmsdgoofn .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -616,7 +620,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-right-color: #D3D3D3;
 }
 
-#lcpzpsjdjo .gt_sourcenote {
+#rkmsdgoofn .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -624,72 +628,72 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   padding-right: 5px;
 }
 
-#lcpzpsjdjo .gt_left {
+#rkmsdgoofn .gt_left {
   text-align: left;
 }
 
-#lcpzpsjdjo .gt_center {
+#rkmsdgoofn .gt_center {
   text-align: center;
 }
 
-#lcpzpsjdjo .gt_right {
+#rkmsdgoofn .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#lcpzpsjdjo .gt_font_normal {
+#rkmsdgoofn .gt_font_normal {
   font-weight: normal;
 }
 
-#lcpzpsjdjo .gt_font_bold {
+#rkmsdgoofn .gt_font_bold {
   font-weight: bold;
 }
 
-#lcpzpsjdjo .gt_font_italic {
+#rkmsdgoofn .gt_font_italic {
   font-style: italic;
 }
 
-#lcpzpsjdjo .gt_super {
+#rkmsdgoofn .gt_super {
   font-size: 65%;
 }
 
-#lcpzpsjdjo .gt_footnote_marks {
+#rkmsdgoofn .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#lcpzpsjdjo .gt_asterisk {
+#rkmsdgoofn .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#lcpzpsjdjo .gt_indent_1 {
+#rkmsdgoofn .gt_indent_1 {
   text-indent: 5px;
 }
 
-#lcpzpsjdjo .gt_indent_2 {
+#rkmsdgoofn .gt_indent_2 {
   text-indent: 10px;
 }
 
-#lcpzpsjdjo .gt_indent_3 {
+#rkmsdgoofn .gt_indent_3 {
   text-indent: 15px;
 }
 
-#lcpzpsjdjo .gt_indent_4 {
+#rkmsdgoofn .gt_indent_4 {
   text-indent: 20px;
 }
 
-#lcpzpsjdjo .gt_indent_5 {
+#rkmsdgoofn .gt_indent_5 {
   text-indent: 25px;
 }
 
-#lcpzpsjdjo .katex-display {
+#rkmsdgoofn .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#lcpzpsjdjo div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#rkmsdgoofn div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -712,61 +716,61 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <tbody class="gt_table_body">
 <tr class="odd">
 <td class="gt_row gt_left" headers="location">San Juan-Bayamón-Caguas, PR Metro Area</td>
-<td class="gt_row gt_right" headers="puerto_rican">1,939,182</td>
+<td class="gt_row gt_right" headers="puerto_rican" style="background-color: #2171B5; color: #FFFFFF">1,939,182</td>
 <td class="gt_row gt_right" headers="total_pop">2,052,186</td>
 <td class="gt_row gt_right" headers="pop_pct">94.49%</td>
 </tr>
 <tr class="even">
 <td class="gt_row gt_left" headers="location">New York-Newark-Jersey City, NY-NJ Metro Area</td>
-<td class="gt_row gt_right" headers="puerto_rican">1,077,573</td>
+<td class="gt_row gt_right" headers="puerto_rican" style="background-color: #95AFDA; color: #000000">1,077,573</td>
 <td class="gt_row gt_right" headers="total_pop">19,798,537</td>
 <td class="gt_row gt_right" headers="pop_pct">5.44%</td>
 </tr>
 <tr class="odd">
 <td class="gt_row gt_left" headers="location">Orlando-Kissimmee-Sanford, FL Metro Area</td>
-<td class="gt_row gt_right" headers="puerto_rican">399,412</td>
+<td class="gt_row gt_right" headers="puerto_rican" style="background-color: #DBE3F7; color: #000000">399,412</td>
 <td class="gt_row gt_right" headers="total_pop">2,793,746</td>
 <td class="gt_row gt_right" headers="pop_pct">14.30%</td>
 </tr>
 <tr class="even">
 <td class="gt_row gt_left" headers="location">Philadelphia-Camden-Wilmington, PA-NJ-DE-MD Metro Area</td>
-<td class="gt_row gt_right" headers="puerto_rican">285,299</td>
+<td class="gt_row gt_right" headers="puerto_rican" style="background-color: #E7ECFC; color: #000000">285,299</td>
 <td class="gt_row gt_right" headers="total_pop">6,272,014</td>
 <td class="gt_row gt_right" headers="pop_pct">4.55%</td>
 </tr>
 <tr class="odd">
 <td class="gt_row gt_left" headers="location">Ponce, PR Metro Area</td>
-<td class="gt_row gt_right" headers="puerto_rican">266,782</td>
+<td class="gt_row gt_right" headers="puerto_rican" style="background-color: #E9EEFC; color: #000000">266,782</td>
 <td class="gt_row gt_right" headers="total_pop">270,459</td>
 <td class="gt_row gt_right" headers="pop_pct">98.64%</td>
 </tr>
 <tr class="even">
 <td class="gt_row gt_left" headers="location">Aguadilla, PR Metro Area</td>
-<td class="gt_row gt_right" headers="puerto_rican">238,336</td>
+<td class="gt_row gt_right" headers="puerto_rican" style="background-color: #EBF0FE; color: #000000">238,336</td>
 <td class="gt_row gt_right" headers="total_pop">251,769</td>
 <td class="gt_row gt_right" headers="pop_pct">94.66%</td>
 </tr>
 <tr class="odd">
 <td class="gt_row gt_left" headers="location">Miami-Fort Lauderdale-West Palm Beach, FL Metro Area</td>
-<td class="gt_row gt_right" headers="puerto_rican">224,306</td>
+<td class="gt_row gt_right" headers="puerto_rican" style="background-color: #EDF1FE; color: #000000">224,306</td>
 <td class="gt_row gt_right" headers="total_pop">6,249,291</td>
 <td class="gt_row gt_right" headers="pop_pct">3.59%</td>
 </tr>
 <tr class="even">
 <td class="gt_row gt_left" headers="location">Chicago-Naperville-Elgin, IL-IN Metro Area</td>
-<td class="gt_row gt_right" headers="puerto_rican">207,529</td>
+<td class="gt_row gt_right" headers="puerto_rican" style="background-color: #EFF3FF; color: #000000">207,529</td>
 <td class="gt_row gt_right" headers="total_pop">9,371,595</td>
 <td class="gt_row gt_right" headers="pop_pct">2.21%</td>
 </tr>
 <tr class="odd">
 <td class="gt_row gt_left" headers="location">Tampa-St. Petersburg-Clearwater, FL Metro Area</td>
-<td class="gt_row gt_right" headers="puerto_rican">205,150</td>
+<td class="gt_row gt_right" headers="puerto_rican" style="background-color: #EFF3FF; color: #000000">205,150</td>
 <td class="gt_row gt_right" headers="total_pop">3,304,691</td>
 <td class="gt_row gt_right" headers="pop_pct">6.21%</td>
 </tr>
 <tr class="even">
 <td class="gt_row gt_left" headers="location">Mayagüez, PR Metro Area</td>
-<td class="gt_row gt_right" headers="puerto_rican">203,565</td>
+<td class="gt_row gt_right" headers="puerto_rican" style="background-color: #EFF3FF; color: #000000">203,565</td>
 <td class="gt_row gt_right" headers="total_pop">209,892</td>
 <td class="gt_row gt_right" headers="pop_pct">96.99%</td>
 </tr>
@@ -777,6 +781,598 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p><em>Task 2: NYC Tract Population Breakdown</em></p>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Build new cache and pull data</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>NYC_TRACT_CACHE <span class="ot">&lt;-</span> fs<span class="sc">::</span><span class="fu">path</span>(DATA_DIR, <span class="st">"nyc_tract_puerto_rican_2024.rds"</span>)</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>nyc_counties <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"New York"</span>, <span class="st">"Kings"</span>, <span class="st">"Queens"</span>, <span class="st">"Bronx"</span>, <span class="st">"Richmond"</span>)</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Alternatively, using FIPS codes: c("061", "047", "081", "005", "085")</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="sc">!</span>fs<span class="sc">::</span><span class="fu">file_exists</span>(NYC_TRACT_CACHE)) {</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>  nyc_tracts <span class="ot">&lt;-</span> <span class="fu">get_acs</span>(</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">geography =</span> <span class="st">"tract"</span>,</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">variables =</span> <span class="fu">c</span>(</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>      <span class="at">total_pop =</span> <span class="st">"B01003_001"</span>,</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>      <span class="at">puerto_rican =</span> <span class="st">"B03001_005"</span></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>    ),</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>    <span class="at">state =</span> <span class="st">"NY"</span>,</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>    <span class="at">county =</span> nyc_counties,</span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>    <span class="at">year =</span> <span class="dv">2024</span>,</span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>    <span class="at">survey =</span> <span class="st">"acs5"</span>,</span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>    <span class="at">output =</span> <span class="st">"wide"</span>,</span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>    <span class="at">geometry =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a>    <span class="at">cb =</span> <span class="cn">TRUE</span></span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a>    <span class="fu">select</span>(<span class="sc">-</span><span class="fu">ends_with</span>(<span class="st">"M"</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a>    <span class="fu">rename_with</span>(<span class="sc">~</span> <span class="fu">str_remove</span>(.x, <span class="st">"E$"</span>), <span class="fu">ends_with</span>(<span class="st">"E"</span>))</span>
+<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a>  <span class="fu">write_rds</span>(nyc_tracts, NYC_TRACT_CACHE)</span>
+<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-28"><a href="#cb3-28" aria-hidden="true" tabindex="-1"></a>nyc_tracts <span class="ot">&lt;-</span> <span class="fu">read_rds</span>(NYC_TRACT_CACHE)</span>
+<span id="cb3-29"><a href="#cb3-29" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-30"><a href="#cb3-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-31"><a href="#cb3-31" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-32"><a href="#cb3-32" aria-hidden="true" tabindex="-1"></a><span class="co">#Create table</span></span>
+<span id="cb3-33"><a href="#cb3-33" aria-hidden="true" tabindex="-1"></a>nyc_tracts <span class="sc">|&gt;</span></span>
+<span id="cb3-34"><a href="#cb3-34" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Remove spatial geometry to speed up grouping and summarizing</span></span>
+<span id="cb3-35"><a href="#cb3-35" aria-hidden="true" tabindex="-1"></a>  <span class="fu">st_drop_geometry</span>() <span class="sc">|&gt;</span></span>
+<span id="cb3-36"><a href="#cb3-36" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Map the 5-digit state+county FIPS prefix of GEOID to NYC borough names</span></span>
+<span id="cb3-37"><a href="#cb3-37" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb3-38"><a href="#cb3-38" aria-hidden="true" tabindex="-1"></a>    <span class="at">borough =</span> <span class="fu">case_match</span>(</span>
+<span id="cb3-39"><a href="#cb3-39" aria-hidden="true" tabindex="-1"></a>      <span class="fu">str_sub</span>(GEOID, <span class="dv">1</span>, <span class="dv">5</span>),</span>
+<span id="cb3-40"><a href="#cb3-40" aria-hidden="true" tabindex="-1"></a>      <span class="st">"36005"</span> <span class="sc">~</span> <span class="st">"The Bronx"</span>,</span>
+<span id="cb3-41"><a href="#cb3-41" aria-hidden="true" tabindex="-1"></a>      <span class="st">"36047"</span> <span class="sc">~</span> <span class="st">"Brooklyn"</span>,</span>
+<span id="cb3-42"><a href="#cb3-42" aria-hidden="true" tabindex="-1"></a>      <span class="st">"36061"</span> <span class="sc">~</span> <span class="st">"Manhattan"</span>,</span>
+<span id="cb3-43"><a href="#cb3-43" aria-hidden="true" tabindex="-1"></a>      <span class="st">"36081"</span> <span class="sc">~</span> <span class="st">"Queens"</span>,</span>
+<span id="cb3-44"><a href="#cb3-44" aria-hidden="true" tabindex="-1"></a>      <span class="st">"36085"</span> <span class="sc">~</span> <span class="st">"Staten Island"</span></span>
+<span id="cb3-45"><a href="#cb3-45" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb3-46"><a href="#cb3-46" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb3-47"><a href="#cb3-47" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Aggregate tract-level counts to the borough level</span></span>
+<span id="cb3-48"><a href="#cb3-48" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(borough) <span class="sc">|&gt;</span></span>
+<span id="cb3-49"><a href="#cb3-49" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarize</span>(</span>
+<span id="cb3-50"><a href="#cb3-50" aria-hidden="true" tabindex="-1"></a>    <span class="at">puerto_rican =</span> <span class="fu">sum</span>(puerto_rican, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb3-51"><a href="#cb3-51" aria-hidden="true" tabindex="-1"></a>    <span class="at">total_pop =</span> <span class="fu">sum</span>(total_pop, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb3-52"><a href="#cb3-52" aria-hidden="true" tabindex="-1"></a>    <span class="at">.groups =</span> <span class="st">"drop"</span></span>
+<span id="cb3-53"><a href="#cb3-53" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb3-54"><a href="#cb3-54" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Calculate borough-wide Puerto Rican population share after summing counts</span></span>
+<span id="cb3-55"><a href="#cb3-55" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">pop_pct =</span> puerto_rican <span class="sc">/</span> total_pop) <span class="sc">|&gt;</span></span>
+<span id="cb3-56"><a href="#cb3-56" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Sort rows from highest to lowest Puerto Rican population</span></span>
+<span id="cb3-57"><a href="#cb3-57" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(puerto_rican)) <span class="sc">|&gt;</span></span>
+<span id="cb3-58"><a href="#cb3-58" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Build and format the gt summary table</span></span>
+<span id="cb3-59"><a href="#cb3-59" aria-hidden="true" tabindex="-1"></a>  <span class="fu">gt</span>() <span class="sc">|&gt;</span></span>
+<span id="cb3-60"><a href="#cb3-60" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tab_header</span>(</span>
+<span id="cb3-61"><a href="#cb3-61" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"NYC Puerto Rican Population by Borough"</span>,</span>
+<span id="cb3-62"><a href="#cb3-62" aria-hidden="true" tabindex="-1"></a>    <span class="at">subtitle =</span> <span class="st">"2020–2024 5-Year ACS Estimates"</span></span>
+<span id="cb3-63"><a href="#cb3-63" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb3-64"><a href="#cb3-64" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Rename columns for cleaner display headers</span></span>
+<span id="cb3-65"><a href="#cb3-65" aria-hidden="true" tabindex="-1"></a>  <span class="fu">cols_label</span>(</span>
+<span id="cb3-66"><a href="#cb3-66" aria-hidden="true" tabindex="-1"></a>    <span class="at">borough =</span> <span class="st">"Borough"</span>,</span>
+<span id="cb3-67"><a href="#cb3-67" aria-hidden="true" tabindex="-1"></a>    <span class="at">puerto_rican =</span> <span class="st">"Puerto Rican Population"</span>,</span>
+<span id="cb3-68"><a href="#cb3-68" aria-hidden="true" tabindex="-1"></a>    <span class="at">total_pop =</span> <span class="st">"Total Population"</span>,</span>
+<span id="cb3-69"><a href="#cb3-69" aria-hidden="true" tabindex="-1"></a>    <span class="at">pop_pct =</span> <span class="st">"Population Percentage"</span></span>
+<span id="cb3-70"><a href="#cb3-70" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb3-71"><a href="#cb3-71" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Format population counts with comma separators and no decimals</span></span>
+<span id="cb3-72"><a href="#cb3-72" aria-hidden="true" tabindex="-1"></a>  <span class="fu">fmt_number</span>(</span>
+<span id="cb3-73"><a href="#cb3-73" aria-hidden="true" tabindex="-1"></a>    <span class="at">columns =</span> <span class="fu">c</span>(puerto_rican, total_pop),</span>
+<span id="cb3-74"><a href="#cb3-74" aria-hidden="true" tabindex="-1"></a>    <span class="at">decimals =</span> <span class="dv">0</span></span>
+<span id="cb3-75"><a href="#cb3-75" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb3-76"><a href="#cb3-76" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Format population share as a percentage with two decimal places</span></span>
+<span id="cb3-77"><a href="#cb3-77" aria-hidden="true" tabindex="-1"></a>  <span class="fu">fmt_percent</span>(</span>
+<span id="cb3-78"><a href="#cb3-78" aria-hidden="true" tabindex="-1"></a>    <span class="at">columns =</span> pop_pct,</span>
+<span id="cb3-79"><a href="#cb3-79" aria-hidden="true" tabindex="-1"></a>    <span class="at">decimals =</span> <span class="dv">2</span></span>
+<span id="cb3-80"><a href="#cb3-80" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb3-81"><a href="#cb3-81" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Apply a descending blue gradient to the Puerto Rican population column</span></span>
+<span id="cb3-82"><a href="#cb3-82" aria-hidden="true" tabindex="-1"></a>  <span class="fu">data_color</span>(</span>
+<span id="cb3-83"><a href="#cb3-83" aria-hidden="true" tabindex="-1"></a>    <span class="at">columns =</span> puerto_rican,</span>
+<span id="cb3-84"><a href="#cb3-84" aria-hidden="true" tabindex="-1"></a>    <span class="at">palette =</span> <span class="fu">c</span>(<span class="st">"#eff3ff"</span>, <span class="st">"#2171b5"</span>)</span>
+<span id="cb3-85"><a href="#cb3-85" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div id="laiiaifwtv" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#laiiaifwtv table {
+  font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#laiiaifwtv thead, #laiiaifwtv tbody, #laiiaifwtv tfoot, #laiiaifwtv tr, #laiiaifwtv td, #laiiaifwtv th {
+  border-style: none;
+}
+
+#laiiaifwtv p {
+  margin: 0;
+  padding: 0;
+}
+
+#laiiaifwtv .gt_table {
+  display: table;
+  border-collapse: collapse;
+  line-height: normal;
+  margin-left: auto;
+  margin-right: auto;
+  color: #333333;
+  font-size: 16px;
+  font-weight: normal;
+  font-style: normal;
+  background-color: #FFFFFF;
+  width: auto;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #A8A8A8;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #A8A8A8;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+}
+
+#laiiaifwtv .gt_caption {
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+
+#laiiaifwtv .gt_title {
+  color: #333333;
+  font-size: 125%;
+  font-weight: initial;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-color: #FFFFFF;
+  border-bottom-width: 0;
+}
+
+#laiiaifwtv .gt_subtitle {
+  color: #333333;
+  font-size: 85%;
+  font-weight: initial;
+  padding-top: 3px;
+  padding-bottom: 5px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-color: #FFFFFF;
+  border-top-width: 0;
+}
+
+#laiiaifwtv .gt_heading {
+  background-color: #FFFFFF;
+  text-align: center;
+  border-bottom-color: #FFFFFF;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#laiiaifwtv .gt_bottom_border {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#laiiaifwtv .gt_col_headings {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#laiiaifwtv .gt_col_heading {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 6px;
+  padding-left: 5px;
+  padding-right: 5px;
+  overflow-x: hidden;
+}
+
+#laiiaifwtv .gt_column_spanner_outer {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  padding-top: 0;
+  padding-bottom: 0;
+  padding-left: 4px;
+  padding-right: 4px;
+}
+
+#laiiaifwtv .gt_column_spanner_outer:first-child {
+  padding-left: 0;
+}
+
+#laiiaifwtv .gt_column_spanner_outer:last-child {
+  padding-right: 0;
+}
+
+#laiiaifwtv .gt_column_spanner {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 5px;
+  overflow-x: hidden;
+  display: inline-block;
+  width: 100%;
+}
+
+#laiiaifwtv .gt_spanner_row {
+  border-bottom-style: hidden;
+}
+
+#laiiaifwtv .gt_group_heading {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  text-align: left;
+}
+
+#laiiaifwtv .gt_empty_group_heading {
+  padding: 0.5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: middle;
+}
+
+#laiiaifwtv .gt_from_md > :first-child {
+  margin-top: 0;
+}
+
+#laiiaifwtv .gt_from_md > :last-child {
+  margin-bottom: 0;
+}
+
+#laiiaifwtv .gt_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  margin: 10px;
+  border-top-style: solid;
+  border-top-width: 1px;
+  border-top-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  overflow-x: hidden;
+}
+
+#laiiaifwtv .gt_stub {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#laiiaifwtv .gt_stub_row_group {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+  vertical-align: top;
+}
+
+#laiiaifwtv .gt_row_group_first td {
+  border-top-width: 2px;
+}
+
+#laiiaifwtv .gt_row_group_first th {
+  border-top-width: 2px;
+}
+
+#laiiaifwtv .gt_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#laiiaifwtv .gt_first_summary_row {
+  border-top-style: solid;
+  border-top-color: #D3D3D3;
+}
+
+#laiiaifwtv .gt_first_summary_row.thick {
+  border-top-width: 2px;
+}
+
+#laiiaifwtv .gt_last_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#laiiaifwtv .gt_grand_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#laiiaifwtv .gt_first_grand_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-style: double;
+  border-top-width: 6px;
+  border-top-color: #D3D3D3;
+}
+
+#laiiaifwtv .gt_last_grand_summary_row_top {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: double;
+  border-bottom-width: 6px;
+  border-bottom-color: #D3D3D3;
+}
+
+#laiiaifwtv .gt_striped {
+  background-color: rgba(128, 128, 128, 0.05);
+}
+
+#laiiaifwtv .gt_table_body {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#laiiaifwtv .gt_footnotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#laiiaifwtv .gt_footnote {
+  margin: 0px;
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#laiiaifwtv .gt_sourcenotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#laiiaifwtv .gt_sourcenote {
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#laiiaifwtv .gt_left {
+  text-align: left;
+}
+
+#laiiaifwtv .gt_center {
+  text-align: center;
+}
+
+#laiiaifwtv .gt_right {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+#laiiaifwtv .gt_font_normal {
+  font-weight: normal;
+}
+
+#laiiaifwtv .gt_font_bold {
+  font-weight: bold;
+}
+
+#laiiaifwtv .gt_font_italic {
+  font-style: italic;
+}
+
+#laiiaifwtv .gt_super {
+  font-size: 65%;
+}
+
+#laiiaifwtv .gt_footnote_marks {
+  font-size: 75%;
+  vertical-align: 0.4em;
+  position: initial;
+}
+
+#laiiaifwtv .gt_asterisk {
+  font-size: 100%;
+  vertical-align: 0;
+}
+
+#laiiaifwtv .gt_indent_1 {
+  text-indent: 5px;
+}
+
+#laiiaifwtv .gt_indent_2 {
+  text-indent: 10px;
+}
+
+#laiiaifwtv .gt_indent_3 {
+  text-indent: 15px;
+}
+
+#laiiaifwtv .gt_indent_4 {
+  text-indent: 20px;
+}
+
+#laiiaifwtv .gt_indent_5 {
+  text-indent: 25px;
+}
+
+#laiiaifwtv .katex-display {
+  display: inline-flex !important;
+  margin-bottom: 0.75em !important;
+}
+
+#laiiaifwtv div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+  height: 0px !important;
+}
+</style>
+
+<table class="gt_table caption-top table table-sm table-striped small" data-quarto-bootstrap="false">
+<thead>
+<tr class="gt_heading header">
+<td colspan="4" class="gt_heading gt_title gt_font_normal">NYC Puerto Rican Population by Borough</td>
+</tr>
+<tr class="gt_heading even">
+<td colspan="4" class="gt_heading gt_subtitle gt_font_normal gt_bottom_border">2020–2024 5-Year ACS Estimates</td>
+</tr>
+<tr class="gt_col_headings header">
+<th id="borough" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" scope="col">Borough</th>
+<th id="puerto_rican" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">Puerto Rican Population</th>
+<th id="total_pop" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">Total Population</th>
+<th id="pop_pct" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">Population Percentage</th>
+</tr>
+</thead>
+<tbody class="gt_table_body">
+<tr class="odd">
+<td class="gt_row gt_left" headers="borough">The Bronx</td>
+<td class="gt_row gt_right" headers="puerto_rican" style="background-color: #2171B5; color: #FFFFFF">229,525</td>
+<td class="gt_row gt_right" headers="total_pop">1,404,779</td>
+<td class="gt_row gt_right" headers="pop_pct">16.34%</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="borough">Brooklyn</td>
+<td class="gt_row gt_right" headers="puerto_rican" style="background-color: #97B1DB; color: #000000">132,727</td>
+<td class="gt_row gt_right" headers="total_pop">2,631,580</td>
+<td class="gt_row gt_right" headers="pop_pct">5.04%</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="borough">Queens</td>
+<td class="gt_row gt_right" headers="puerto_rican" style="background-color: #BCCCEA; color: #000000">94,805</td>
+<td class="gt_row gt_right" headers="total_pop">2,323,052</td>
+<td class="gt_row gt_right" headers="pop_pct">4.08%</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="borough">Manhattan</td>
+<td class="gt_row gt_right" headers="puerto_rican" style="background-color: #C6D3EE; color: #000000">83,665</td>
+<td class="gt_row gt_right" headers="total_pop">1,629,477</td>
+<td class="gt_row gt_right" headers="pop_pct">5.13%</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="borough">Staten Island</td>
+<td class="gt_row gt_right" headers="puerto_rican" style="background-color: #EFF3FF; color: #000000">40,379</td>
+<td class="gt_row gt_right" headers="total_pop">494,956</td>
+<td class="gt_row gt_right" headers="pop_pct">8.16%</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
 </section>
 <section id="exploratory-analysis" class="level2">
 <h2 class="anchored" data-anchor-id="exploratory-analysis">Exploratory Analysis</h2>
