@@ -18,8 +18,8 @@ my skills at Data Import/API Usage/File Parsing in an analysis of Census Data/Sp
 ## Data Acquisition and Preparation
 
 *Task 1: CBSA Population Breakdown*
-Interestingly, the areas where Puerto Ricans are the highest percentage of the population are not necessarily the areas where Puerto Ricans are most densely populated. This clearly shows the decades of migration patterns away from the island in favor of opportunities on the mainland. 
 
+Interestingly, places where Puerto Ricans are at the highest percentage of population are not always correlated with places where Puerto Ricans are most densely populated. This clearly demonstrates the decades of migration patterns since the early 1900s. Island natives mostly migrated away from small towns in search of employment opportunities in major metropolitan areas on the East Coast of the mainland. 
 ```{r}
 #| output: false
 #| message: false
@@ -104,7 +104,10 @@ data_color(
 )
 
 ```
+
 *Task 2: NYC Tract Population Breakdown*
+
+Here, we can see that The Bronx contains the largest proportion of Puerto Ricans by far at **16.34%** and that The Bronx and Brooklyn together contain **62.34%** of all Puerto Ricans in New York City. This makes sense, considering the vast majority of Puerto Ricans who migrated during the largest migration wave in the 1950s [settled primarily in Brooklyn and The Bronx](https://savingplaces.org/stories/becoming-nuyorican-history-puerto-rican-migration-nyc). 
 ```{r}
 #| message: false
 #| warning: false
@@ -193,7 +196,31 @@ nyc_tracts |>
   data_color(
     columns = puerto_rican,
     palette = c("#eff3ff", "#2171b5")
+  ) |>
+  # Add the All Boroughs grand total row at the bottom
+  grand_summary_rows(
+    columns = c(puerto_rican, total_pop),
+    fns = list(`All Boroughs` = ~ sum(., na.rm = TRUE)),
+    fmt = ~ fmt_number(., decimals = 0)
+  ) |>
+  grand_summary_rows(
+    columns = pop_pct,
+    fns = list(`All Boroughs` = ~ sum(puerto_rican, na.rm = TRUE) / sum(total_pop, na.rm = TRUE)),
+    fmt = ~ fmt_percent(., decimals = 2)
+  ) |>
+  # Color the entire All Boroughs summary row light red
+  tab_style(
+    style = list(
+      cell_fill(color = "#EC7063"),
+      cell_text(weight = "bold")
+    ),
+    locations = list(
+      cells_grand_summary(),
+      cells_stub_grand_summary()
+    )
   )
+
+
 
 
 ```
@@ -268,6 +295,44 @@ load_nyc_nta <- function(
 nyc_nta <- load_nyc_nta() 
 
 ```
+
+
+*Task 4: Aggregate Tract Data to the NTA Level*
+
+```{r}
+#| output: false
+#| message: false
+#| warning: false
+
+# Ensure both sf objects share the exact same CRS
+nyc_tracts_aligned <- st_transform(nyc_tracts, st_crs(nyc_nta))
+
+nta_population <- nyc_tracts_aligned |>
+  # 1. Assign each tract to the NTA with the largest overlapping area
+  st_join(nyc_nta, join = st_intersects, largest = TRUE) |>
+  
+  # 2. Drop tract geometry so standard dplyr grouping/summarizing runs cleanly
+  st_drop_geometry() |>
+  
+  # 3. Group by NTA identifier(s) and sum your population estimates
+  # (Adjust column names below to match your exact NTA & tidycensus column      names)
+  group_by(NTA2020, NTAName, BoroName) |>
+  summarize(
+    total_pop = sum(total_pop, na.rm = TRUE),
+    puerto_rican = sum(puerto_rican, na.rm = TRUE),
+    .groups = "drop"
+  ) |>
+  mutate(
+    pop_pct = puerto_rican / total_pop
+  )
+
+# 4. Reconnect the aggregated counts back to the NTA polygons
+# Keep nyc_nta on the left so the output remains an sf object with NTA geometry
+nyc_nta_pop <- nyc_nta |>
+  left_join(nta_population, by = c("NTA2020", "NTAName", "BoroName"))
+
+```
+
 
 ## Exploratory Analysis
 ```{r}
