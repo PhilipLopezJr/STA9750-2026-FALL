@@ -1,5 +1,15 @@
 ---
-title: "MP 03"
+title: ""
+subtitle: ""
+date: "2026-11-29"
 author: "Philip Lopez Jr"
+editor:
+  mode: source
+format: 
+  html:
+    theme: lux
+    code-fold: true
+    output-dir: "docs"
+    output-file: "mp03.html"
 ---
 
