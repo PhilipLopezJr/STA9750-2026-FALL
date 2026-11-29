@@ -1,9 +1,7 @@
-**This is only a basic Mini-Project Template.**
-**Delete this note and customize formatting according to your preferences and**
-**the Mini-Project instructions. Your document must start the `---` below**
+
 ---
 title: "Mini-Project 03 - Where My People At?"
-author: "philiplopezjr"
+author: "Philip Lopez Jr"
 editor:
     mode: source
 format:
@@ -19,36 +17,106 @@ my skills at Data Import/API Usage/File Parsing in an analysis of Census Data/Sp
 
 ## Data Acquisition and Preparation
 
-Code related to Data Acquisition and Preparation goes here.
-
-Remember that code blocks look like this: 
+*Task 1: CBSA Population Breakdown*
 
 ```{r}
-# Your code goes in chunks like this
-library(tidyverse) # You will want this line for almost all MPs
-x <- 1 + 2 + 3
+#| output: false
+#| message: false
+#| warning: false
+library(tidyverse)
+library(rvest)
+library(readxl)
+library(fs)
+library(tidycensus)
+library(gt)
+library(sf)
+
+# 1. Create the mp03 data directory and define cache path
+DATA_DIR <- fs::path("data", "mp03")
+fs::dir_create(DATA_DIR, recurse = TRUE)
+CBSA_CACHE_FILE <- fs::path(DATA_DIR, "cbsa_puerto_rican_wide_2024.rds")
+
+# 2. Download wide format with geometry if cache doesn't exist
+if (!fs::file_exists(CBSA_CACHE_FILE)) {
+  cbsa_pop <- get_acs(
+    geography = "cbsa",
+    variables = c(
+      total_pop = "B01003_001",
+      puerto_rican = "B03001_005"
+    ),
+    year = 2024,
+    survey = "acs5", #Since Puerto Rican communities can be quite small, ASC5 is appropriate for more comprehensive records
+    output = "wide",
+    geometry = TRUE,
+    cb = TRUE
+  ) |>
+    # Optional: drop margin-of-error columns (ending in 'M') and clean estimate names
+    select(-ends_with("M")) |>
+    rename_with(~ str_remove(.x, "E$"), ends_with("E"))
+  
+  write_rds(cbsa_pop, CBSA_CACHE_FILE)
+}
+
+# 3. Load cached sf object
+cbsa_pop <- read_rds(CBSA_CACHE_FILE)
+
 ```
 
-and you can then print variables from chunks: 
+
 
 ```{r}
-x
-```
+#| message: false
+#| warning: false
 
-or inline, like this: $x$ is `r x`.
+#Create Table
+cbsa_pop |>
+  st_drop_geometry() |>
+  mutate(
+    location = NAM,
+    pop_pct = puerto_rican / total_pop
+  ) |>
+  select(location, puerto_rican, total_pop, pop_pct) |>
+  arrange(desc(puerto_rican)) |>
+  slice_head(n = 10) |>
+  gt() |>
+  tab_header(
+    title = "Top 10 CBSAs by Puerto Rican Population",
+    subtitle = "2020–2024 5-Year ACS Estimates"
+  ) |>
+  cols_label(
+    location = "Location",
+    puerto_rican = "Puerto Rican Population",
+    total_pop = "Total Population",
+    pop_pct = "Population Percentage"
+  ) |>
+  fmt_number(
+    columns = c(puerto_rican, total_pop),
+    decimals = 0
+  ) |>
+  fmt_percent(
+    columns = pop_pct,
+    decimals = 2
+  )
+```
+*Task 2: NYC Tract Population Breakdown*
+
 
 ## Exploratory Analysis
+```{r}
 
-Code related to Exploratory Data Analysis goes here. This may include
-exploratory graphics, instructor-provided exploratory questions, or other
-similar elements. 
+```
+
 
 ## Final Insights and Deliverable
+```{r}
 
-Code related to the final deliverable of the assignment goes here. 
+```
 
+::: {.callout-note title="AI Usage Statement" collapse="true"}
 
+Google Gemini was used to help write some of the code in this project, but all non-code text was created without the use of any Generative AI tools. 
 
+:::
 ------------------------------------------------------------------------
 
 This work ©2025 by philiplopezjr was initially prepared as a Mini-Project for
