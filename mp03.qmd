@@ -1,15 +1,58 @@
+**This is only a basic Mini-Project Template.**
+**Delete this note and customize formatting according to your preferences and**
+**the Mini-Project instructions. Your document must start the `---` below**
 ---
-title: ""
-subtitle: ""
-date: "2026-11-29"
-author: "Philip Lopez Jr"
+title: "Mini-Project 03 - Where My People At?"
+author: "philiplopezjr"
 editor:
-  mode: source
-format: 
-  html:
-    theme: lux
-    code-fold: true
-    output-dir: "docs"
-    output-file: "mp03.html"
+    mode: source
+format:
+    html:
+        theme: united
+        code-fold: true
 ---
 
+## Introduction
+
+A suitable introduction goes here. In this mini-project, I intend to demonstrate
+my skills at Data Import/API Usage/File Parsing in an analysis of Census Data/Spatial Data/Visualization data.
+
+## Data Acquisition and Preparation
+
+Code related to Data Acquisition and Preparation goes here.
+
+Remember that code blocks look like this: 
+
+```{r}
+# Your code goes in chunks like this
+library(tidyverse) # You will want this line for almost all MPs
+x <- 1 + 2 + 3
+```
+
+and you can then print variables from chunks: 
+
+```{r}
+x
+```
+
+or inline, like this: $x$ is `r x`.
+
+## Exploratory Analysis
+
+Code related to Exploratory Data Analysis goes here. This may include
+exploratory graphics, instructor-provided exploratory questions, or other
+similar elements. 
+
+## Final Insights and Deliverable
+
+Code related to the final deliverable of the assignment goes here. 
+
+
+
+------------------------------------------------------------------------
+
+This work ©2025 by philiplopezjr was initially prepared as a Mini-Project for
+STA 9750 at Baruch College. More details about this course can be found at
+[the course site](https://michael-weylandt.com/STA9750) and instructions for
+this assignment can be found at 
+[MP #03](https://michael-weylandt.com/STA9750/mini/mini03.html)
