@@ -19,7 +19,6 @@ my skills at Data Import/API Usage/File Parsing in an analysis of Census Data/Sp
 
 *Task 1: CBSA Population Breakdown*
 
-Interestingly, places where Puerto Ricans are at the highest percentage of population are not always correlated with places where Puerto Ricans are most densely populated. For instance, there are more Puerto Ricans in Jersey City, New Jersey than there are in Ponce, Puerto Rico! This clearly demonstrates the [long history of migration](https://www.loc.gov/classroom-materials/immigration/puerto-rican-cuban/migrating-to-a-new-land/) patterns since the early 1900s. Island natives mostly migrated away from small towns in search of employment opportunities in major metropolitan areas on the East Coast of the mainland. 
 ```{r}
 #| output: false
 #| message: false
@@ -104,10 +103,10 @@ data_color(
 )
 
 ```
+Interestingly, places where Puerto Ricans are at the highest percentage of population are not always correlated with places where Puerto Ricans are most densely populated. For instance, there are more Puerto Ricans in Jersey City, New Jersey than there are in Ponce, Puerto Rico! This clearly demonstrates the [long history of migration](https://www.loc.gov/classroom-materials/immigration/puerto-rican-cuban/migrating-to-a-new-land/) patterns since the early 1900s. Island natives mostly migrated away from small towns in search of employment opportunities in major metropolitan areas on the East Coast of the mainland. 
 
 *Task 2: NYC Tract Population Breakdown*
 
-Here, we can see that The Bronx contains the largest proportion of Puerto Ricans by far at **16.34%** and that The Bronx and Brooklyn together contain **62.34%** of all Puerto Ricans in New York City. This makes sense, considering the vast majority of Puerto Ricans who migrated during the largest migration wave in the 1950s [settled primarily in Brooklyn and The Bronx](https://savingplaces.org/stories/becoming-nuyorican-history-puerto-rican-migration-nyc). 
 ```{r}
 #| message: false
 #| warning: false
@@ -224,6 +223,7 @@ nyc_tracts |>
 
 
 ```
+Here, we can see that The Bronx contains the largest proportion of Puerto Ricans by far at **16.34%** and that The Bronx and Brooklyn together contain **62.34%** of all Puerto Ricans in New York City. This makes sense, considering the vast majority of Puerto Ricans who migrated during the largest migration wave in the 1950s [settled primarily in Brooklyn and The Bronx](https://savingplaces.org/stories/becoming-nuyorican-history-puerto-rican-migration-nyc). 
 
 *Task 3: NYC NTAs*
 ```{r}
@@ -380,13 +380,8 @@ ggplot(nyc_nta_density) +
   )
 
 ```
+As shown in this density map, Puerto Ricans are mostly concentrated in Upper Manhattan, The Bronx, and along the Brooklyn/Queens border. This coincides with the historical distribution of Puerto Rican migrants throughout the 20th century.  
 
-```{r}
-#| message: false
-#| warning: false
-
-#Create 
-```
 *Task 5: Download PLUTO*
 ```{r}
 #| output: false
@@ -1474,6 +1469,9 @@ ggplot(q10_map_sf) +
 We can define "primarily commercial" by simply dividing all areas into just two categories: (1) areas with commercial square footage accounting for *75% or more* of the total square footage in the area and (2) those with less than 75%. As the binary density map above shows, primarily commercial areas are scattered throughout the boroughs.  
 
 ```{r}
+#| message: false
+#| warning: false
+
 #Calculate totals for each area
 library(tidyverse)
 library(sf)
@@ -1522,12 +1520,108 @@ q10_category_totals |>
 However, because these areas are mostly commercial, the portion of NYC's population that lives in these areas is relatively small, accounting for only **1.39%** of the total population.
 
 ## Final Insights and Deliverable
+
+As we discovered in our analysis, Puerto Ricans are pretty tightly concentrated in particular regions of the United States. Primarily, the greater NYC Metro area contains the highest share of the total population of Puerto Ricans at 18.16%. However, southern states like Florida rank highly as well, with 13.97% of the total share. The vast majority of the remainder are mostly spread throughout the Northeastern and Southeastern regions (see Figure 1). Looking at the Task 1 table titled “Top 10 CBSAs by Puerto Rican Population”, we can see that of the top six regions with the highest Puerto Rican populations, half are in the Northeast and half are in the Southeast. The primary cause of this mostly binary distribution along the East Coast is based on the history of Puerto Rican migration patterns.
+
+Early in the 20th century, when Puerto Rico became a US territory in 1917, it became much easier and cheaper for island natives to escape the island’s poor conditions in search of better opportunities. This “first wave” settled mostly in Florida, as agricultural opportunities were abundant at the time, [especially in the tobacco industry]( https://en.enciclopediapr.org/content/puerto-rican-emigration-to-florida/).  These tobacco workers—called *tabaqueros*--were the foundation of the booming cigar industry in Tampa/Ybor, which earned the city the nickname “Cigar City”. 
+
+The largest wave of migration occurred in the 1950s, after World War 2 caused a particularly deep economic depression in Puerto Rico. This time, however, the destination was the Northeastern region, with nearly [85% of migrants landing in New York City]( https://www.history.com/articles/puerto-rico-great-migration-postwar). This enormous influx of Puerto Ricans still influences the demographics of the city today (see Figure 2), as well as its culture. The concentration of Puerto Ricans in Upper Manhattan and The Bronx led to the establishment of Spanish Harlem as a haven for Latino immigrants and artists. Without this mass migration to New York City in the '50s, the world would never have known [the sound of *salsa*](https://www.carnegiehall.org/Explore/Articles/2024/12/20/Salsas-New-York-History). On a final note, Puerto Ricans have been a 20th century cultural powerhouse, not only in New York City but throughout the world—--all because of the men and women who bravely ventured beyond the island in search of greater opportunities. 
+
+**Figure 1: The binary distribution of Puerto Ricans in the US mainland**
 ```{r}
-#| output: false
 #| message: false
 #| warning: false
+
+
+library(tidyverse)
+library(tidycensus)
+library(sf)
+library(scales)
+
+options(tigris_use_cache = TRUE)
+
+# 1. Pull state-level Puerto Rican population for the contiguous U.S. (48 states + DC)
+us_pr_conus <- get_acs(
+  geography = "state",
+  variables = c(pr_pop = "B03001_005"),
+  year = 2023,
+  survey = "acs5",
+  geometry = TRUE,
+  output = "wide"
+) |>
+  filter(
+    as.numeric(GEOID) <= 56,      # Excludes Puerto Rico ("72") and all U.S. territories
+    !GEOID %in% c("02", "15")     # Excludes Alaska ("02") and Hawaii ("15")
+  ) |>
+  # Project to NAD83 / Conus Albers (meters) for accurate contiguous U.S. area & clean map projection
+  st_transform(5070) |>
+  mutate(
+    area_sq_mi = as.numeric(st_area(geometry)) / 2589988.11, # Convert sq meters to sq miles
+    pr_density = pr_popE / area_sq_mi
+  )
+
+# 2. Plot the choropleth map (Blue Gradient)
+ggplot(us_pr_conus) +
+  geom_sf(aes(fill = pr_density), color = "grey75", linewidth = 0.25) +
+  scale_fill_distiller(
+    palette = "Blues",
+    direction = 1,
+    trans = "sqrt", # Square-root scale highlights variation across high- and low-density states
+    labels = label_comma(accuracy = 0.1),
+    name = "Puerto Rican\nResidents / sq. mi."
+  ) +
+  labs(
+    title = "Puerto Rican Population Density Across the Contiguous United States",
+    subtitle = "Estimated Puerto Rican residents per square mile by state (48 contiguous states & D.C.)",
+    caption = "Source: U.S. Census Bureau ACS 5-Year Estimates (Table B03001_005)"
+  ) +
+  theme_void() +
+  theme(
+    plot.title = element_text(face = "bold", size = 14, margin = margin(b = 4)),
+    plot.subtitle = element_text(size = 10, color = "grey30", margin = margin(b = 10)),
+    plot.caption = element_text(hjust = 0, size = 8.5, color = "grey45", margin = margin(t = 10)),
+    plot.caption.position = "plot",
+    legend.position = "right",
+    legend.title = element_text(face = "bold", size = 9),
+    legend.text = element_text(size = 8),
+    plot.margin = margin(12, 12, 12, 12)
+  )
+
 ```
 
+**Figure 2: Puerto Rican population concentrates mostly in Upper Manhattan/The Bronx and the Brooklyn/Queens border**
+```{r}
+#| message: false
+#| warning: false
+
+#Plot code copied from Task 4 
+ggplot(nyc_nta_density) +
+  geom_sf(aes(fill = puerto_rican_density), color = "grey75", linewidth = 0.15) +
+  scale_fill_distiller(
+    palette = "Blues",
+    direction = 1, # 1 = light blue (low) to dark navy blue (high)
+    trans = "sqrt",
+    labels = label_comma(),
+    na.value = "grey90",
+    name = "Puerto Rican\nResidents / sq. mi."
+  ) +
+  labs(
+    title = "Puerto Rican Population Density Across NYC Neighborhoods",
+    subtitle = "Estimated Puerto Rican residents per square mile by 2020 Neighborhood Tabulation Area (NTA)",
+    caption = "Source: U.S. Census Bureau ACS 5-Year Estimates & NYC Department of City Planning"
+  ) +
+  theme_void() +
+  theme(
+    plot.title = element_text(face = "bold", size = 14, margin = margin(b = 4)),
+    plot.subtitle = element_text(size = 10, color = "grey30", margin = margin(b = 10)),
+    plot.caption = element_text(size = 8, color = "grey50", margin = margin(t = 10)),
+    legend.position = "right",
+    legend.title = element_text(face = "bold", size = 9),
+    legend.text = element_text(size = 8),
+    plot.margin = margin(12, 12, 12, 12)
+  )
+
+```
 ::: {.callout-note title="AI Usage Statement" collapse="true"}
 
 Google Gemini was used to help write some of the code in this project, but all non-code text was created without the use of any Generative AI tools. 
