@@ -521,7 +521,6 @@ pluto_df <- load_nyc_pluto(select_cols = pluto_cols)
 *Task 6: Questions 1 through 10*
 
 ```{r}
-#| output: false
 #| message: false
 #| warning: false
 
@@ -620,7 +619,6 @@ q1_winner <- q1_top_tracts |> slice(1)
 As we can see from the table, `r q1_winner$NAM`, located in `r q1_winner$NTAName`, has the most office floor area, totaling ***`r scales::comma(q1_winner$total_office_sqft)`*** square feet.
 
 ```{r}
-#| output: false
 #| message: false
 #| warning: false
 
@@ -701,7 +699,6 @@ From the table, we see that `r q2_winner$nta_name`* (`r q2_winner$borough`) has 
 
 
 ```{r}
-#| output: false
 #| message: false
 #| warning: false
 
