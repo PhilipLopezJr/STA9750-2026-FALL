@@ -12,8 +12,7 @@ format:
 
 ## Introduction
 
-A suitable introduction goes here. In this mini-project, I intend to demonstrate
-my skills at Data Import/API Usage/File Parsing in an analysis of Census Data/Spatial Data/Visualization data.
+In this mini-project, I intend to demonstrate my skills at data import, API usage, and file parsing in an analysis of Census data, spatial data, and visualization data. My population of interest is Puerto Ricans and the basis of this project is to identify and analyze patterns in their population density, within the historical context of sociocultural and socioeconomic pressures. 
 
 ## Data Acquisition and Preparation
 
