@@ -853,7 +853,7 @@ ggplot(
     palette = "Blues",
     direction = 1,
     labels = percent_format(accuracy = 0.1),
-    name = "Puerto Rican\nShare (%)"
+    name = "% of Puerto Ricans"
   ) +
   labs(
     title = "Top 5 Non-NYC Metro Areas by Puerto Rican Population Share",
@@ -1518,7 +1518,7 @@ However, because these areas are mostly commercial, the portion of NYC's populat
 
 As we discovered in our analysis, Puerto Ricans are pretty tightly concentrated in particular regions of the United States. Primarily, the greater NYC Metro area contains the highest share of the total population of Puerto Ricans at 18.16%. However, southern states like Florida rank highly as well, with 13.97% of the total share. The vast majority of the remainder are mostly spread throughout the Northeastern and Southeastern regions (see Figure 1). Looking at the Task 1 table titled “Top 10 CBSAs by Puerto Rican Population”, we can see that of the top six regions with the highest Puerto Rican populations, half are in the Northeast and half are in the Southeast. The primary cause of this mostly binary distribution along the East Coast is based on the history of Puerto Rican migration patterns.
 
-Early in the 20th century, when Puerto Rico became a US territory in 1917, it became much easier and cheaper for island natives to escape the island’s poor conditions in search of better opportunities. This “first wave” settled mostly in Florida, as agricultural opportunities were abundant at the time, [especially in the tobacco industry]( https://en.enciclopediapr.org/content/puerto-rican-emigration-to-florida/).  These tobacco workers—called *tabaqueros*--were the foundation of the booming cigar industry in Tampa/Ybor, which earned the city the nickname “Cigar City”. 
+Early in the 20th century, when Puerto Ricans were granted US citizenship in 1917, it became much easier and cheaper for island natives to escape the island’s poor conditions in search of better opportunities. This “first wave” settled mostly in Florida, as agricultural opportunities were abundant at the time, [especially in the tobacco industry]( https://en.enciclopediapr.org/content/puerto-rican-emigration-to-florida/).  These tobacco workers—called *tabaqueros*--were the foundation of the booming cigar industry in Tampa/Ybor, which earned the city the nickname “Cigar City”. 
 
 The largest wave of migration occurred in the 1950s, after World War 2 caused a particularly deep economic depression in Puerto Rico. This time, however, the destination was the Northeastern region, with nearly [85% of migrants landing in New York City]( https://www.history.com/articles/puerto-rico-great-migration-postwar). This enormous influx of Puerto Ricans still influences the demographics of the city today (see Figure 2), as well as its culture. The concentration of Puerto Ricans in Upper Manhattan and The Bronx led to the establishment of Spanish Harlem as a haven for Latino immigrants and artists. Without this mass migration to New York City in the '50s, the world would never have known [the sound of *salsa*](https://www.carnegiehall.org/Explore/Articles/2024/12/20/Salsas-New-York-History). On a final note, Puerto Ricans have been a 20th century cultural powerhouse, not only in New York City but throughout the world—--all because of the men and women who bravely ventured beyond the island in search of greater opportunities. 
 
