@@ -1,0 +1,10 @@
+---
+title: "Final Technical Report - Climate Change and Real Estate"
+author: "Philip Lopez Jr"
+editor:
+    mode: source
+format:
+    html:
+        theme: solar
+        code-fold: true
+---
