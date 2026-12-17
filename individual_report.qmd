@@ -295,7 +295,7 @@ glimpse(bps_noaa)
 
 ## Data Analysis and Visualization 
 ```{r}
-#| output: true
+#| output: false
 #| message: false
 #| warning: false
 
@@ -399,12 +399,17 @@ p_listings_smooth <- plot_hurricane_zscore_smooth(
   bps_noaa, n_listings, "New Monthly Listings",
   "Smoothed New Monthly Listings vs. Rainfall with Hurricane Landfalls (2022–2026)"
 )
+```
 
+```{r}
+#| message: false
+#| warning: false
 print(p_zhvi_smooth)
 print(p_permits_smooth)
 print(p_cut_smooth)
 print(p_listings_smooth)
-
+```
+```{r}
 library(dplyr)
 library(fixest)
 
@@ -429,7 +434,6 @@ model_listings <- feols(
 # 3. Print clean coefficients, standard errors, and p-values
 summary(model_listings)
 
- 
 ```
 
 
