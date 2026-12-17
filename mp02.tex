@@ -1,0 +1,1289 @@
+% Options for packages loaded elsewhere
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+%
+\documentclass[
+  letterpaper,
+  DIV=11,
+  numbers=noendperiod]{scrartcl}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+% Make \paragraph and \subparagraph free-standing
+\makeatletter
+\ifx\paragraph\undefined\else
+  \let\oldparagraph\paragraph
+  \renewcommand{\paragraph}{
+    \@ifstar
+      \xxxParagraphStar
+      \xxxParagraphNoStar
+  }
+  \newcommand{\xxxParagraphStar}[1]{\oldparagraph*{#1}\mbox{}}
+  \newcommand{\xxxParagraphNoStar}[1]{\oldparagraph{#1}\mbox{}}
+\fi
+\ifx\subparagraph\undefined\else
+  \let\oldsubparagraph\subparagraph
+  \renewcommand{\subparagraph}{
+    \@ifstar
+      \xxxSubParagraphStar
+      \xxxSubParagraphNoStar
+  }
+  \newcommand{\xxxSubParagraphStar}[1]{\oldsubparagraph*{#1}\mbox{}}
+  \newcommand{\xxxSubParagraphNoStar}[1]{\oldsubparagraph{#1}\mbox{}}
+\fi
+\makeatother
+
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\usepackage{framed}
+\definecolor{shadecolor}{RGB}{241,243,245}
+\newenvironment{Shaded}{\begin{snugshade}}{\end{snugshade}}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{#1}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.40,0.45,0.13}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\BuiltInTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{#1}}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.13,0.47,0.30}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{#1}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{\textit{#1}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{\textit{#1}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\ExtensionTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{#1}}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.28,0.35,0.67}{#1}}
+\newcommand{\ImportTok}[1]{\textcolor[rgb]{0.00,0.46,0.62}{#1}}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{#1}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{#1}}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{#1}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\RegionMarkerTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{#1}}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{#1}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.13,0.47,0.30}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.13,0.47,0.30}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.07,0.07,0.07}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.13,0.47,0.30}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{\textit{#1}}}
+
+\usepackage{longtable,booktabs,array}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+
+
+
+
+
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+
+
+ 
+
+
+\usepackage{booktabs}
+\usepackage{caption}
+\usepackage{longtable}
+\usepackage{colortbl}
+\usepackage{array}
+\usepackage{anyfontsize}
+\usepackage{multirow}
+\KOMAoption{captions}{tableheading}
+\makeatletter
+\@ifpackageloaded{tcolorbox}{}{\usepackage[skins,breakable]{tcolorbox}}
+\@ifpackageloaded{fontawesome5}{}{\usepackage{fontawesome5}}
+\definecolor{quarto-callout-color}{HTML}{909090}
+\definecolor{quarto-callout-note-color}{HTML}{0758E5}
+\definecolor{quarto-callout-important-color}{HTML}{CC1914}
+\definecolor{quarto-callout-warning-color}{HTML}{EB9113}
+\definecolor{quarto-callout-tip-color}{HTML}{00A047}
+\definecolor{quarto-callout-caution-color}{HTML}{FC5300}
+\definecolor{quarto-callout-color-frame}{HTML}{acacac}
+\definecolor{quarto-callout-note-color-frame}{HTML}{4582ec}
+\definecolor{quarto-callout-important-color-frame}{HTML}{d9534f}
+\definecolor{quarto-callout-warning-color-frame}{HTML}{f0ad4e}
+\definecolor{quarto-callout-tip-color-frame}{HTML}{02b875}
+\definecolor{quarto-callout-caution-color-frame}{HTML}{fd7e14}
+\makeatother
+\makeatletter
+\@ifpackageloaded{caption}{}{\usepackage{caption}}
+\AtBeginDocument{%
+\ifdefined\contentsname
+  \renewcommand*\contentsname{Table of contents}
+\else
+  \newcommand\contentsname{Table of contents}
+\fi
+\ifdefined\listfigurename
+  \renewcommand*\listfigurename{List of Figures}
+\else
+  \newcommand\listfigurename{List of Figures}
+\fi
+\ifdefined\listtablename
+  \renewcommand*\listtablename{List of Tables}
+\else
+  \newcommand\listtablename{List of Tables}
+\fi
+\ifdefined\figurename
+  \renewcommand*\figurename{Figure}
+\else
+  \newcommand\figurename{Figure}
+\fi
+\ifdefined\tablename
+  \renewcommand*\tablename{Table}
+\else
+  \newcommand\tablename{Table}
+\fi
+}
+\@ifpackageloaded{float}{}{\usepackage{float}}
+\floatstyle{ruled}
+\@ifundefined{c@chapter}{\newfloat{codelisting}{h}{lop}}{\newfloat{codelisting}{h}{lop}[chapter]}
+\floatname{codelisting}{Listing}
+\newcommand*\listoflistings{\listof{codelisting}{List of Listings}}
+\makeatother
+\makeatletter
+\makeatother
+\makeatletter
+\@ifpackageloaded{caption}{}{\usepackage{caption}}
+\@ifpackageloaded{subcaption}{}{\usepackage{subcaption}}
+\makeatother
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
+\hypersetup{
+  pdftitle={ALL GREEN AHEAD FOR THESE GOLD WINNERS! EXECUTIVE ANNOUNCES MOST ENERGY-CONSCIOUS PUBLIC TRANSIT AGENCIES},
+  pdfauthor={Philip Lopez Jr},
+  colorlinks=true,
+  linkcolor={blue},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={Blue},
+  pdfcreator={LaTeX via pandoc}}
+
+
+\title{ALL GREEN AHEAD FOR THESE GOLD WINNERS! EXECUTIVE ANNOUNCES MOST
+ENERGY-CONSCIOUS PUBLIC TRANSIT AGENCIES}
+\usepackage{etoolbox}
+\makeatletter
+\providecommand{\subtitle}[1]{% add subtitle to \maketitle
+  \apptocmd{\@title}{\par {\large #1 \par}}{}{}
+}
+\makeatother
+\subtitle{\textbf{\emph{Green Transit Authority (GTA) Executive Director
+awards agencies for their outstanding commitment to sustainability.
+Others, not so much\ldots{}}}}
+\author{Philip Lopez Jr}
+\date{2026-11-08}
+\begin{document}
+\maketitle
+
+
+\textbf{FOR IMMEDIATE RELEASE}
+
+\textbf{New York City, NY --- November 8th, 2026} --- The nation's top
+environmental watchdog, Green Transit Alliance (GTA) keeps track of
+public transit emissions using the GTA Value Index (GTA VI). Each year,
+the three agencies with the highest GTA VI's are given `Green Awards'
+according to agency size: small, medium, and large. However, this year,
+GTA also decided to sling a bit of mud at the nation's lowest performers
+by offering 'Brown Awards'' for high emissions. Let's dive into the data
+and see where the water is crystal clear and also where it gets murky.
+
+\subsection{Data Acquisition and
+Preparation}\label{data-acquisition-and-preparation}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\#Task 1a: Data Acquisition {-} State Electricity Profiles}
+\CommentTok{\# ***Instructor\textquotesingle{}s code*** \#}
+\FunctionTok{library}\NormalTok{(tidyverse)}
+\FunctionTok{library}\NormalTok{(stringr)}
+\FunctionTok{library}\NormalTok{(httr2)}
+\FunctionTok{library}\NormalTok{(rvest)}
+
+\NormalTok{get\_eia\_sep }\OtherTok{\textless{}{-}} \ControlFlowTok{function}\NormalTok{(state, abbr)\{}
+    \FunctionTok{library}\NormalTok{(tidyverse)}
+    \FunctionTok{library}\NormalTok{(stringr)}
+    \FunctionTok{library}\NormalTok{(httr2)}
+    \FunctionTok{library}\NormalTok{(rvest)}
+    \FunctionTok{library}\NormalTok{(fs)}
+  
+\NormalTok{    state\_formatted }\OtherTok{\textless{}{-}} \FunctionTok{str\_to\_lower}\NormalTok{(state) }\SpecialCharTok{|\textgreater{}} \FunctionTok{str\_replace\_all}\NormalTok{(}\StringTok{"}\SpecialCharTok{\textbackslash{}\textbackslash{}}\StringTok{s"}\NormalTok{, }\StringTok{""}\NormalTok{)}
+    
+\NormalTok{    dir\_name }\OtherTok{\textless{}{-}}\NormalTok{ fs}\SpecialCharTok{::}\FunctionTok{path}\NormalTok{(}\StringTok{"data"}\NormalTok{, }\StringTok{"mp02"}\NormalTok{)}
+\NormalTok{    file\_name }\OtherTok{\textless{}{-}}\NormalTok{ fs}\SpecialCharTok{::}\FunctionTok{path}\NormalTok{(dir\_name, state\_formatted)}
+    
+\NormalTok{    fs}\SpecialCharTok{::}\FunctionTok{dir\_create}\NormalTok{(dir\_name, }\AttributeTok{recurse=}\ConstantTok{TRUE}\NormalTok{)}
+    
+    \ControlFlowTok{if}\NormalTok{(}\SpecialCharTok{!}\NormalTok{fs}\SpecialCharTok{::}\FunctionTok{file\_exists}\NormalTok{(file\_name))\{}
+\NormalTok{        BASE\_URL }\OtherTok{\textless{}{-}} \StringTok{"https://www.eia.gov"}
+\NormalTok{        RESPONSE }\OtherTok{\textless{}{-}} \FunctionTok{request}\NormalTok{(BASE\_URL) }\SpecialCharTok{|\textgreater{}} 
+          \FunctionTok{req\_url\_path}\NormalTok{(}\StringTok{"electricity"}\NormalTok{, }
+                       \StringTok{"state"}\NormalTok{, }
+\NormalTok{                       state\_formatted) }\SpecialCharTok{|\textgreater{}}
+          \FunctionTok{req\_headers}\NormalTok{(}
+            \StringTok{\textasciigrave{}}\AttributeTok{User{-}Agent}\StringTok{\textasciigrave{}} \OtherTok{=} \StringTok{"Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:149.0) Gecko/20100101 Firefox/149.0"}
+\NormalTok{            ) }\SpecialCharTok{|\textgreater{}}   
+          \FunctionTok{req\_retry}\NormalTok{(}
+                \AttributeTok{max\_tries =} \DecValTok{4}\NormalTok{, }
+\NormalTok{          ) }\SpecialCharTok{|\textgreater{}}
+          \FunctionTok{req\_perform}\NormalTok{(file\_name)}
+    
+        \FunctionTok{resp\_check\_status}\NormalTok{(RESPONSE)}
+\NormalTok{    \}}
+    
+\NormalTok{    TABLE }\OtherTok{\textless{}{-}} \FunctionTok{read\_html}\NormalTok{(file\_name) }\SpecialCharTok{|\textgreater{}} 
+        \FunctionTok{html\_element}\NormalTok{(}\StringTok{"table"}\NormalTok{) }\SpecialCharTok{|\textgreater{}} 
+        \FunctionTok{html\_table}\NormalTok{() }\SpecialCharTok{|\textgreater{}}
+        \FunctionTok{mutate}\NormalTok{(}\AttributeTok{Item =} \FunctionTok{str\_to\_lower}\NormalTok{(Item))}
+    
+    \ControlFlowTok{if}\NormalTok{(}\StringTok{"U.S. rank"} \SpecialCharTok{\%in\%} \FunctionTok{colnames}\NormalTok{(TABLE))\{}
+\NormalTok{        TABLE }\OtherTok{\textless{}{-}}\NormalTok{ TABLE }\SpecialCharTok{|\textgreater{}} \FunctionTok{rename}\NormalTok{(}\AttributeTok{Rank =} \StringTok{\textasciigrave{}}\AttributeTok{U.S. rank}\StringTok{\textasciigrave{}}\NormalTok{)}
+\NormalTok{    \}}
+    
+\NormalTok{    CO2\_MWh }\OtherTok{\textless{}{-}}\NormalTok{ TABLE }\SpecialCharTok{|\textgreater{}} 
+        \FunctionTok{filter}\NormalTok{(Item }\SpecialCharTok{==} \StringTok{"carbon dioxide (lbs/mwh)"}\NormalTok{) }\SpecialCharTok{|\textgreater{}}
+        \FunctionTok{pull}\NormalTok{(Value) }\SpecialCharTok{|\textgreater{}} 
+        \FunctionTok{str\_replace\_all}\NormalTok{(}\StringTok{","}\NormalTok{, }\StringTok{""}\NormalTok{) }\SpecialCharTok{|\textgreater{}}
+        \FunctionTok{as.numeric}\NormalTok{()}
+    
+\NormalTok{    PRIMARY }\OtherTok{\textless{}{-}}\NormalTok{ TABLE }\SpecialCharTok{|\textgreater{}} 
+        \FunctionTok{filter}\NormalTok{(Item }\SpecialCharTok{==} \StringTok{"primary energy source"}\NormalTok{) }\SpecialCharTok{|\textgreater{}} 
+        \FunctionTok{pull}\NormalTok{(Rank)}
+    
+\NormalTok{    RATE }\OtherTok{\textless{}{-}}\NormalTok{ TABLE }\SpecialCharTok{|\textgreater{}}
+        \FunctionTok{filter}\NormalTok{(Item }\SpecialCharTok{==} \StringTok{"average retail price (cents/kwh)"}\NormalTok{) }\SpecialCharTok{|\textgreater{}}
+        \FunctionTok{pull}\NormalTok{(Value) }\SpecialCharTok{|\textgreater{}}
+        \FunctionTok{as.numeric}\NormalTok{()}
+    
+\NormalTok{    GENERATION\_MWh }\OtherTok{\textless{}{-}}\NormalTok{ TABLE }\SpecialCharTok{|\textgreater{}}
+        \FunctionTok{filter}\NormalTok{(Item }\SpecialCharTok{==} \StringTok{"net generation (megawatthours)"}\NormalTok{) }\SpecialCharTok{|\textgreater{}}
+        \FunctionTok{pull}\NormalTok{(Value) }\SpecialCharTok{|\textgreater{}}
+        \FunctionTok{str\_replace\_all}\NormalTok{(}\StringTok{","}\NormalTok{, }\StringTok{""}\NormalTok{) }\SpecialCharTok{|\textgreater{}}
+        \FunctionTok{as.numeric}\NormalTok{()}
+    
+    \FunctionTok{data.frame}\NormalTok{(}\AttributeTok{CO2\_MWh               =}\NormalTok{ CO2\_MWh, }
+               \AttributeTok{primary\_source        =}\NormalTok{ PRIMARY,}
+               \AttributeTok{electricity\_price\_MWh =}\NormalTok{ RATE }\SpecialCharTok{*} \DecValTok{10}\NormalTok{, }\CommentTok{\# / 100 cents to dollars \&}
+               \CommentTok{\# * 1000 kWh to MWH }
+               \AttributeTok{generation\_MWh        =}\NormalTok{ GENERATION\_MWh, }
+               \AttributeTok{state                 =}\NormalTok{ state, }
+               \AttributeTok{abbreviation          =}\NormalTok{ abbr}
+\NormalTok{    )}
+\NormalTok{\}}
+
+\NormalTok{EIA\_SEP\_REPORT }\OtherTok{\textless{}{-}} \FunctionTok{map2}\NormalTok{(state.name, state.abb, get\_eia\_sep) }\SpecialCharTok{|\textgreater{}} \FunctionTok{list\_rbind}\NormalTok{()}
+
+\CommentTok{\# ***My code*** \#}
+\FunctionTok{library}\NormalTok{(gt)}
+\FunctionTok{library}\NormalTok{(tidyverse)}
+
+\CommentTok{\#Format columns and apply gt styles}
+\NormalTok{EIA\_SEP\_REPORT }\SpecialCharTok{|\textgreater{}} 
+  \FunctionTok{mutate}\NormalTok{(}
+    \AttributeTok{State =} \FunctionTok{paste0}\NormalTok{(state, }\StringTok{", ("}\NormalTok{, abbreviation, }\StringTok{")"}\NormalTok{)}
+\NormalTok{  ) }\SpecialCharTok{|\textgreater{}} 
+  \FunctionTok{select}\NormalTok{(}
+    \StringTok{\textasciigrave{}}\AttributeTok{CO2 Emitted Per MWh of Electricity Produced (lbs)}\StringTok{\textasciigrave{}} \OtherTok{=}\NormalTok{ CO2\_MWh,}
+    \StringTok{\textasciigrave{}}\AttributeTok{Primary Source of Electricity Generation}\StringTok{\textasciigrave{}} \OtherTok{=}\NormalTok{ primary\_source,}
+    \StringTok{\textasciigrave{}}\AttributeTok{Average Retail Price (per MWh)}\StringTok{\textasciigrave{}} \OtherTok{=}\NormalTok{ electricity\_price\_MWh,}
+    \StringTok{\textasciigrave{}}\AttributeTok{Total Generation Capacity (MWh)}\StringTok{\textasciigrave{}} \OtherTok{=}\NormalTok{ generation\_MWh,}
+\NormalTok{    State}
+\NormalTok{  ) }\SpecialCharTok{|\textgreater{}} 
+  \CommentTok{\# Turn it into a gt table object}
+  \FunctionTok{gt}\NormalTok{() }\SpecialCharTok{|\textgreater{}} 
+  \CommentTok{\# Format the price column as currency ($XX.XX)}
+  \FunctionTok{fmt\_currency}\NormalTok{(}
+    \AttributeTok{columns =} \StringTok{\textasciigrave{}}\AttributeTok{Average Retail Price (per MWh)}\StringTok{\textasciigrave{}}\NormalTok{,}
+    \AttributeTok{decimals =} \DecValTok{2}
+\NormalTok{  ) }\SpecialCharTok{|\textgreater{}} 
+  \CommentTok{\# Add commas per 1,000 increment for the total capacity}
+  \FunctionTok{fmt\_integer}\NormalTok{(}
+    \AttributeTok{columns =} \StringTok{\textasciigrave{}}\AttributeTok{Total Generation Capacity (MWh)}\StringTok{\textasciigrave{}}\NormalTok{,}
+    \AttributeTok{use\_seps =} \ConstantTok{TRUE}
+\NormalTok{  )}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\#Task 1b: Data Acquisition {-} NTD Energy Usage}
+\CommentTok{\# ***Instructor\textquotesingle{}s code*** \#}
+\NormalTok{load\_ntd\_energy }\OtherTok{\textless{}{-}} \ControlFlowTok{function}\NormalTok{()\{}
+  \FunctionTok{library}\NormalTok{(readxl)}
+  \FunctionTok{library}\NormalTok{(httr2)}
+  \FunctionTok{library}\NormalTok{(tidyverse)}
+  \FunctionTok{library}\NormalTok{(fs)}
+  
+  \CommentTok{\# Create \textquotesingle{}data/mp02\textquotesingle{} directory if not already present}
+\NormalTok{  DATA\_DIR }\OtherTok{\textless{}{-}}\NormalTok{ fs}\SpecialCharTok{::}\FunctionTok{path}\NormalTok{(}\StringTok{"data"}\NormalTok{, }\StringTok{"mp02"}\NormalTok{)}
+\NormalTok{  fs}\SpecialCharTok{::}\FunctionTok{dir\_create}\NormalTok{(DATA\_DIR, }\AttributeTok{recurse=}\ConstantTok{TRUE}\NormalTok{)}
+
+\NormalTok{  NTD\_ENERGY\_FILE }\OtherTok{\textless{}{-}}\NormalTok{ fs}\SpecialCharTok{::}\FunctionTok{path}\NormalTok{(DATA\_DIR, }\StringTok{"2025\_ntd\_energy.xlsx"}\NormalTok{)}
+
+  \ControlFlowTok{if}\NormalTok{(}\SpecialCharTok{!}\NormalTok{fs}\SpecialCharTok{::}\FunctionTok{file\_exists}\NormalTok{(NTD\_ENERGY\_FILE))\{}
+    \FunctionTok{library}\NormalTok{(httr2)}
+  
+    \FunctionTok{request}\NormalTok{(}\StringTok{"https://www.transit.dot.gov/"}\NormalTok{) }\SpecialCharTok{|\textgreater{}}
+      \FunctionTok{req\_url\_path}\NormalTok{(}\StringTok{"sites"}\NormalTok{,}
+                   \StringTok{"fta.dot.gov"}\NormalTok{,}
+                   \StringTok{"files"}\NormalTok{,}
+                   \StringTok{"2026{-}09"}\NormalTok{,}
+                   \StringTok{"2025 Energy Consumption\_260806.xlsx"}\NormalTok{) }\SpecialCharTok{|\textgreater{}} 
+      \FunctionTok{req\_headers}\NormalTok{(}
+        \StringTok{\textasciigrave{}}\AttributeTok{User{-}Agent}\StringTok{\textasciigrave{}} \OtherTok{=} \StringTok{"Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:149.0) Gecko/20100101 Firefox/149.0"}\NormalTok{) }\SpecialCharTok{|\textgreater{}} 
+      \FunctionTok{req\_perform}\NormalTok{(NTD\_ENERGY\_FILE)}
+\NormalTok{  \}}
+  
+  \ControlFlowTok{if}\NormalTok{(}\FunctionTok{file.info}\NormalTok{(NTD\_ENERGY\_FILE)}\SpecialCharTok{$}\NormalTok{size }\SpecialCharTok{\textless{}} \FloatTok{1e4}\NormalTok{)\{}
+        \FunctionTok{cat}\NormalTok{(}\StringTok{"I was unable to download the NTD Energy File. Please try again.}\SpecialCharTok{\textbackslash{}n}\StringTok{"}\NormalTok{)}
+        \FunctionTok{stop}\NormalTok{(}\StringTok{"Download failed. Please delete the corrupted file by running \textasciigrave{}unlink(\textquotesingle{}data/mp02/2025\_ntd\_energy.xlsx\textquotesingle{})\textasciigrave{} and try again."}\NormalTok{)}
+\NormalTok{    \}}
+
+\NormalTok{  to\_numeric\_fill\_0 }\OtherTok{\textless{}{-}} \ControlFlowTok{function}\NormalTok{(x)\{}
+\NormalTok{    x }\OtherTok{\textless{}{-}} \FunctionTok{if\_else}\NormalTok{(x }\SpecialCharTok{==} \StringTok{"{-}"}\NormalTok{, }\ConstantTok{NA}\NormalTok{, x)}
+    \FunctionTok{replace\_na}\NormalTok{(}\FunctionTok{as.numeric}\NormalTok{(x), }\DecValTok{0}\NormalTok{)}
+\NormalTok{  \}}
+
+  \FunctionTok{read\_excel}\NormalTok{(NTD\_ENERGY\_FILE) }\SpecialCharTok{|\textgreater{}} 
+    \FunctionTok{select}\NormalTok{(}\SpecialCharTok{{-}}\FunctionTok{c}\NormalTok{(}\StringTok{\textasciigrave{}}\AttributeTok{Reporter Type}\StringTok{\textasciigrave{}}\NormalTok{, }
+              \StringTok{\textasciigrave{}}\AttributeTok{Reporting Module}\StringTok{\textasciigrave{}}\NormalTok{, }
+              \StringTok{\textasciigrave{}}\AttributeTok{Gallons of Other Fuel}\StringTok{\textasciigrave{}}\NormalTok{, }
+              \StringTok{\textasciigrave{}}\AttributeTok{Other Fuel Description}\StringTok{\textasciigrave{}}\NormalTok{)) }\SpecialCharTok{|\textgreater{}}
+    \FunctionTok{mutate}\NormalTok{(}\FunctionTok{across}\NormalTok{(}\SpecialCharTok{{-}}\FunctionTok{c}\NormalTok{(}\StringTok{\textasciigrave{}}\AttributeTok{Agency Name}\StringTok{\textasciigrave{}}\NormalTok{, }
+                     \StringTok{\textasciigrave{}}\AttributeTok{Mode}\StringTok{\textasciigrave{}}\NormalTok{,}
+                     \StringTok{\textasciigrave{}}\AttributeTok{TOS}\StringTok{\textasciigrave{}}\NormalTok{), }
+\NormalTok{                  to\_numeric\_fill\_0)) }\SpecialCharTok{|\textgreater{}}
+    \FunctionTok{group\_by}\NormalTok{(}\StringTok{\textasciigrave{}}\AttributeTok{NTD ID}\StringTok{\textasciigrave{}}\NormalTok{, }\StringTok{\textasciigrave{}}\AttributeTok{Mode}\StringTok{\textasciigrave{}}\NormalTok{, }\StringTok{\textasciigrave{}}\AttributeTok{Agency Name}\StringTok{\textasciigrave{}}\NormalTok{) }\SpecialCharTok{|\textgreater{}}
+    \FunctionTok{summarize}\NormalTok{(}\FunctionTok{across}\NormalTok{(}\FunctionTok{where}\NormalTok{(is.numeric), sum), }
+              \AttributeTok{.groups =} \StringTok{"keep"}\NormalTok{) }\SpecialCharTok{|\textgreater{}}
+    \FunctionTok{mutate}\NormalTok{(}\AttributeTok{ENERGY =} \FunctionTok{sum}\NormalTok{(}\FunctionTok{c\_across}\NormalTok{(}\FunctionTok{c}\NormalTok{(}\FunctionTok{where}\NormalTok{(is.numeric))))) }\SpecialCharTok{|\textgreater{}}
+    \FunctionTok{filter}\NormalTok{(ENERGY }\SpecialCharTok{\textgreater{}} \DecValTok{0}\NormalTok{) }\SpecialCharTok{|\textgreater{}}
+    \FunctionTok{select}\NormalTok{(}\SpecialCharTok{{-}}\NormalTok{ENERGY) }\SpecialCharTok{|\textgreater{}}
+    \FunctionTok{ungroup}\NormalTok{()}
+\NormalTok{\}}
+
+\NormalTok{NTD\_ENERGY }\OtherTok{\textless{}{-}} \FunctionTok{load\_ntd\_energy}\NormalTok{()}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\#Task 1c: Data Acquisition {-} Transit Service Provided}
+\CommentTok{\# ***Instructor\textquotesingle{}s code*** \#}
+\NormalTok{load\_ntd\_service }\OtherTok{\textless{}{-}} \ControlFlowTok{function}\NormalTok{()\{}
+  \FunctionTok{library}\NormalTok{(httr2)}
+  \FunctionTok{library}\NormalTok{(tidyverse)}
+  \FunctionTok{library}\NormalTok{(fs)}
+  
+  \CommentTok{\# Create \textquotesingle{}data/mp02\textquotesingle{} directory if not already present}
+\NormalTok{  DATA\_DIR }\OtherTok{\textless{}{-}}\NormalTok{ fs}\SpecialCharTok{::}\FunctionTok{path}\NormalTok{(}\StringTok{"data"}\NormalTok{, }\StringTok{"mp02"}\NormalTok{)}
+\NormalTok{  fs}\SpecialCharTok{::}\FunctionTok{dir\_create}\NormalTok{(DATA\_DIR, }\AttributeTok{recurse=}\ConstantTok{TRUE}\NormalTok{)}
+
+\NormalTok{  NTD\_SERVICE\_FILE }\OtherTok{\textless{}{-}}\NormalTok{ fs}\SpecialCharTok{::}\FunctionTok{path}\NormalTok{(DATA\_DIR, }\StringTok{"2025\_ntd\_service.csv"}\NormalTok{)}
+
+  \ControlFlowTok{if}\NormalTok{(}\SpecialCharTok{!}\NormalTok{fs}\SpecialCharTok{::}\FunctionTok{file\_exists}\NormalTok{(NTD\_SERVICE\_FILE))\{}
+    \FunctionTok{library}\NormalTok{(httr2)}
+  
+    \FunctionTok{request}\NormalTok{(}\StringTok{"https://data.transportation.gov/resource/4fir{-}qbim.csv"}\NormalTok{) }\SpecialCharTok{|\textgreater{}}
+      \FunctionTok{req\_url\_query}\NormalTok{(}\StringTok{\textasciigrave{}}\AttributeTok{$query}\StringTok{\textasciigrave{}}\OtherTok{=}\FunctionTok{paste}\NormalTok{(}
+        \StringTok{"SELECT  \textasciigrave{}\_5\_digit\_ntd\_id\textasciigrave{} AS \textasciigrave{}NTD\_ID\textasciigrave{}"}\NormalTok{, }
+        \StringTok{"\textasciigrave{}max\_agency\textasciigrave{} AS \textasciigrave{}AGENCY\textasciigrave{}"}\NormalTok{,}
+        \StringTok{"\textasciigrave{}max\_reporter\_type\textasciigrave{} AS \textasciigrave{}reporter\_type\textasciigrave{}"}\NormalTok{,}
+        \StringTok{"\textasciigrave{}max\_organization\_type\textasciigrave{} AS \textasciigrave{}organization\_type\textasciigrave{}"}\NormalTok{,}
+        \StringTok{"\textasciigrave{}max\_city\textasciigrave{} AS \textasciigrave{}city\textasciigrave{}"}\NormalTok{,}
+        \StringTok{"\textasciigrave{}max\_state\textasciigrave{} AS \textasciigrave{}state\textasciigrave{}"}\NormalTok{,}
+        \StringTok{"\textasciigrave{}mode\textasciigrave{}"}\NormalTok{,}
+        \StringTok{"\textasciigrave{}type\_of\_service\textasciigrave{}"}\NormalTok{,}
+        \StringTok{"\textasciigrave{}max\_primary\_uza\_code\textasciigrave{} as \textasciigrave{}uza\_code\textasciigrave{}"}\NormalTok{,}
+        \StringTok{"\textasciigrave{}max\_primary\_uza\_name\textasciigrave{} as \textasciigrave{}uza\_name\textasciigrave{}"}\NormalTok{,}
+        \StringTok{"\textasciigrave{}max\_primary\_uza\_area\_sq\_miles\textasciigrave{} as \textasciigrave{}uza\_sq\_miles\textasciigrave{}"}\NormalTok{,}
+        \StringTok{"\textasciigrave{}max\_primary\_uza\_population\textasciigrave{} as \textasciigrave{}uza\_population\textasciigrave{}"}\NormalTok{,}
+        \StringTok{"\textasciigrave{}max\_service\_area\_sq\_miles\textasciigrave{} as \textasciigrave{}service\_area\_sq\_miles\textasciigrave{}"}\NormalTok{,}
+        \StringTok{"\textasciigrave{}max\_service\_area\_population\textasciigrave{} as \textasciigrave{}service\_area\_population\textasciigrave{}"}\NormalTok{,}
+        \StringTok{"\textasciigrave{}questionable\_record\textasciigrave{} as \textasciigrave{}flagged\_likely\_inaccurate\textasciigrave{}"}\NormalTok{,}
+        \StringTok{"\textasciigrave{}sum\_unlinked\_passenger\_trips\_upt\textasciigrave{} as \textasciigrave{}total\_upt\textasciigrave{}"}\NormalTok{,}
+        \StringTok{"\textasciigrave{}sum\_passenger\_miles\textasciigrave{} WHERE caseless\_one\_of(\textasciigrave{}report\_year\textasciigrave{}, \textquotesingle{}2025\textquotesingle{}) limit 50000"}\NormalTok{, }
+        \AttributeTok{sep=}\StringTok{","}\NormalTok{)) }\SpecialCharTok{|\textgreater{}}
+      \FunctionTok{req\_headers}\NormalTok{(}
+        \StringTok{\textasciigrave{}}\AttributeTok{User{-}Agent}\StringTok{\textasciigrave{}} \OtherTok{=} \StringTok{"Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:149.0) Gecko/20100101 Firefox/149.0"}\NormalTok{) }\SpecialCharTok{|\textgreater{}} 
+      \FunctionTok{req\_perform}\NormalTok{(NTD\_SERVICE\_FILE)}
+\NormalTok{  \}}
+  
+  \ControlFlowTok{if}\NormalTok{(}\FunctionTok{file.info}\NormalTok{(NTD\_SERVICE\_FILE)}\SpecialCharTok{$}\NormalTok{size }\SpecialCharTok{\textless{}} \FloatTok{1e4}\NormalTok{)\{}
+        \FunctionTok{cat}\NormalTok{(}\StringTok{"I was unable to download the NTD Service File. Please try again.}\SpecialCharTok{\textbackslash{}n}\StringTok{"}\NormalTok{)}
+        \FunctionTok{stop}\NormalTok{(}\StringTok{"Download failed. Please delete the corrupted file by running \textasciigrave{}unlink(\textquotesingle{}data/mp02/2025\_ntd\_service.xlsx\textquotesingle{})\textasciigrave{} and try again."}\NormalTok{)}
+\NormalTok{    \}}
+
+  \FunctionTok{read\_csv}\NormalTok{(NTD\_SERVICE\_FILE) }\SpecialCharTok{|\textgreater{}}
+    \FunctionTok{mutate}\NormalTok{(}\AttributeTok{flagged\_likely\_inaccurate =} \SpecialCharTok{!}\FunctionTok{is.na}\NormalTok{(flagged\_likely\_inaccurate))}
+\NormalTok{\}}
+
+\NormalTok{NTD\_SERVICE }\OtherTok{\textless{}{-}} \FunctionTok{load\_ntd\_service}\NormalTok{()}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\#Initial exploration}
+\FunctionTok{glimpse}\NormalTok{(EIA\_SEP\_REPORT)}
+\FunctionTok{glimpse}\NormalTok{(NTD\_ENERGY)}
+\FunctionTok{glimpse}\NormalTok{(NTD\_SERVICE)}
+
+\FunctionTok{summary}\NormalTok{(EIA\_SEP\_REPORT)}
+\FunctionTok{summary}\NormalTok{(NTD\_ENERGY)}
+\FunctionTok{summary}\NormalTok{(NTD\_SERVICE)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\#Task 2: Recode Mode column}
+\CommentTok{\#Code definitions pulled from NTD glossary}
+\NormalTok{NTD\_ENERGY }\OtherTok{\textless{}{-}}\NormalTok{ NTD\_ENERGY }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{mutate}\NormalTok{(}\AttributeTok{Mode =} \FunctionTok{recode\_values}\NormalTok{(Mode, }
+    \StringTok{"HR"} \SpecialCharTok{\textasciitilde{}} \StringTok{"Heavy Rail"}\NormalTok{, }
+    \StringTok{"LR"} \SpecialCharTok{\textasciitilde{}} \StringTok{"Light Rail"}\NormalTok{,}
+    \StringTok{"CR"} \SpecialCharTok{\textasciitilde{}} \StringTok{"Commuter Rail"}\NormalTok{,}
+    \StringTok{"MG"} \SpecialCharTok{\textasciitilde{}} \StringTok{"Monorail / Automated Guideway"}\NormalTok{,}
+    \StringTok{"SR"} \SpecialCharTok{\textasciitilde{}} \StringTok{"Streetcar Rail"}\NormalTok{,}
+    \StringTok{"IP"} \SpecialCharTok{\textasciitilde{}} \StringTok{"Inclined Plane"}\NormalTok{,}
+    \StringTok{"CC"} \SpecialCharTok{\textasciitilde{}} \StringTok{"Cable Car"}\NormalTok{,}
+    \StringTok{"MB"} \SpecialCharTok{\textasciitilde{}} \StringTok{"Motorbus"}\NormalTok{,}
+    \StringTok{"CB"} \SpecialCharTok{\textasciitilde{}} \StringTok{"Commuter Bus"}\NormalTok{,}
+    \StringTok{"RB"} \SpecialCharTok{\textasciitilde{}} \StringTok{"Bus Rapid Transit"}\NormalTok{,}
+    \StringTok{"TB"} \SpecialCharTok{\textasciitilde{}} \StringTok{"Trolleybus"}\NormalTok{,}
+    \StringTok{"FB"} \SpecialCharTok{\textasciitilde{}} \StringTok{"Ferryboat"}\NormalTok{,}
+    \StringTok{"TR"} \SpecialCharTok{\textasciitilde{}} \StringTok{"Aerial Tramway"}\NormalTok{,}
+    \StringTok{"DR"} \SpecialCharTok{\textasciitilde{}} \StringTok{"Demand Response"}\NormalTok{,}
+    \StringTok{"DT"} \SpecialCharTok{\textasciitilde{}} \StringTok{"Demand Response Taxi"}\NormalTok{,}
+    \StringTok{"JT"} \SpecialCharTok{\textasciitilde{}} \StringTok{"Jitney"}\NormalTok{,}
+    \StringTok{"VP"} \SpecialCharTok{\textasciitilde{}} \StringTok{"Vanpool"}\NormalTok{,}
+    \StringTok{"PB"} \SpecialCharTok{\textasciitilde{}} \StringTok{"Publico"}\NormalTok{,}
+    \StringTok{"OR"} \SpecialCharTok{\textasciitilde{}} \StringTok{"Other Rail"}\NormalTok{,}
+    \AttributeTok{default =} \StringTok{"Unknown"}
+\NormalTok{  ))}
+
+\NormalTok{NTD\_SERVICE }\OtherTok{\textless{}{-}}\NormalTok{ NTD\_SERVICE }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{mutate}\NormalTok{(}\AttributeTok{Mode =} \FunctionTok{recode\_values}\NormalTok{(mode, }
+    \StringTok{"HR"} \SpecialCharTok{\textasciitilde{}} \StringTok{"Heavy Rail"}\NormalTok{, }
+    \StringTok{"LR"} \SpecialCharTok{\textasciitilde{}} \StringTok{"Light Rail"}\NormalTok{,}
+    \StringTok{"CR"} \SpecialCharTok{\textasciitilde{}} \StringTok{"Commuter Rail"}\NormalTok{,}
+    \StringTok{"MG"} \SpecialCharTok{\textasciitilde{}} \StringTok{"Monorail / Automated Guideway"}\NormalTok{,}
+    \StringTok{"SR"} \SpecialCharTok{\textasciitilde{}} \StringTok{"Streetcar Rail"}\NormalTok{,}
+    \StringTok{"IP"} \SpecialCharTok{\textasciitilde{}} \StringTok{"Inclined Plane"}\NormalTok{,}
+    \StringTok{"CC"} \SpecialCharTok{\textasciitilde{}} \StringTok{"Cable Car"}\NormalTok{,}
+    \StringTok{"MB"} \SpecialCharTok{\textasciitilde{}} \StringTok{"Motorbus"}\NormalTok{,}
+    \StringTok{"CB"} \SpecialCharTok{\textasciitilde{}} \StringTok{"Commuter Bus"}\NormalTok{,}
+    \StringTok{"RB"} \SpecialCharTok{\textasciitilde{}} \StringTok{"Bus Rapid Transit"}\NormalTok{,}
+    \StringTok{"TB"} \SpecialCharTok{\textasciitilde{}} \StringTok{"Trolleybus"}\NormalTok{,}
+    \StringTok{"FB"} \SpecialCharTok{\textasciitilde{}} \StringTok{"Ferryboat"}\NormalTok{,}
+    \StringTok{"TR"} \SpecialCharTok{\textasciitilde{}} \StringTok{"Aerial Tramway"}\NormalTok{,}
+    \StringTok{"DR"} \SpecialCharTok{\textasciitilde{}} \StringTok{"Demand Response"}\NormalTok{,}
+    \StringTok{"DT"} \SpecialCharTok{\textasciitilde{}} \StringTok{"Demand Response Taxi"}\NormalTok{,}
+    \StringTok{"JT"} \SpecialCharTok{\textasciitilde{}} \StringTok{"Jitney"}\NormalTok{,}
+    \StringTok{"VP"} \SpecialCharTok{\textasciitilde{}} \StringTok{"Vanpool"}\NormalTok{,}
+    \StringTok{"PB"} \SpecialCharTok{\textasciitilde{}} \StringTok{"Publico"}\NormalTok{,}
+    \StringTok{"OR"} \SpecialCharTok{\textasciitilde{}} \StringTok{"Other Rail"}\NormalTok{,}
+    \AttributeTok{default =} \StringTok{"Unknown"}
+\NormalTok{  ))}
+\end{Highlighting}
+\end{Shaded}
+
+\subsection{Exploratory Data Analysis}\label{exploratory-data-analysis}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\#Task 3a: Initial Analysis of SEP Data}
+\CommentTok{\#Question 1}
+\FunctionTok{library}\NormalTok{(tidyverse)}
+
+\CommentTok{\# 1. Filter out the top 5 most expensive states}
+\NormalTok{top\_5\_expensive }\OtherTok{\textless{}{-}}\NormalTok{ EIA\_SEP\_REPORT }\SpecialCharTok{|\textgreater{}} 
+  \FunctionTok{slice\_max}\NormalTok{(electricity\_price\_MWh, }\AttributeTok{n =} \DecValTok{5}\NormalTok{)}
+
+\CommentTok{\# 2. Build the bar chart}
+\FunctionTok{ggplot}\NormalTok{(top\_5\_expensive, }\FunctionTok{aes}\NormalTok{(}\AttributeTok{x =}\NormalTok{ electricity\_price\_MWh, }\AttributeTok{y =} \FunctionTok{reorder}\NormalTok{(state, electricity\_price\_MWh))) }\SpecialCharTok{+}
+  \FunctionTok{geom\_col}\NormalTok{(}\AttributeTok{fill =} \StringTok{"darkgreen"}\NormalTok{) }\SpecialCharTok{+}
+  \CommentTok{\# Add labels to the ends of the bars formatted as currency}
+  \FunctionTok{geom\_text}\NormalTok{(}\FunctionTok{aes}\NormalTok{(}\AttributeTok{label =}\NormalTok{ scales}\SpecialCharTok{::}\FunctionTok{dollar}\NormalTok{(electricity\_price\_MWh)), }
+            \AttributeTok{hjust =} \SpecialCharTok{{-}}\FloatTok{0.1}\NormalTok{, }\AttributeTok{fontface =} \StringTok{"bold"}\NormalTok{) }\SpecialCharTok{+}
+  \CommentTok{\# Expand the x{-}axis limits slightly to ensure labels don\textquotesingle{}t get cut off}
+  \FunctionTok{scale\_x\_continuous}\NormalTok{(}\AttributeTok{labels =}\NormalTok{ scales}\SpecialCharTok{::}\FunctionTok{dollar\_format}\NormalTok{(), }\AttributeTok{expand =} \FunctionTok{expansion}\NormalTok{(}\AttributeTok{mult =} \FunctionTok{c}\NormalTok{(}\DecValTok{0}\NormalTok{, }\FloatTok{0.15}\NormalTok{))) }\SpecialCharTok{+}
+  \FunctionTok{labs}\NormalTok{(}
+    \AttributeTok{title =} \StringTok{"Top 5 States with the Most Expensive Electricity Prices"}\NormalTok{,}
+    \AttributeTok{x =} \StringTok{"Average Retail Price (per MWh)"}\NormalTok{,}
+    \AttributeTok{y =} \StringTok{"State"}
+\NormalTok{  ) }\SpecialCharTok{+}
+  \FunctionTok{theme\_minimal}\NormalTok{() }\SpecialCharTok{+}
+  \FunctionTok{theme}\NormalTok{(}
+    \AttributeTok{plot.title =} \FunctionTok{element\_text}\NormalTok{(}\AttributeTok{face =} \StringTok{"bold"}\NormalTok{, }\AttributeTok{size =} \DecValTok{14}\NormalTok{),}
+    \AttributeTok{axis.text =} \FunctionTok{element\_text}\NormalTok{(}\AttributeTok{size =} \DecValTok{11}\NormalTok{)}
+\NormalTok{  )}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{mp02_files/figure-pdf/unnamed-chunk-6-1.pdf}}
+
+Here, we can clearly see Hawaii tops the chart by far as the most
+expensive place to charge your phone.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\#Question 2}
+\FunctionTok{library}\NormalTok{(tidyverse)}
+\FunctionTok{library}\NormalTok{(gt)}
+
+\CommentTok{\# 1. Filter top 5 states and calculate row{-}wide color hex codes}
+\NormalTok{top\_5\_dirty }\OtherTok{\textless{}{-}}\NormalTok{ EIA\_SEP\_REPORT }\SpecialCharTok{|\textgreater{}} 
+  \FunctionTok{slice\_max}\NormalTok{(CO2\_MWh, }\AttributeTok{n =} \DecValTok{5}\NormalTok{) }\SpecialCharTok{|\textgreater{}} 
+  \FunctionTok{mutate}\NormalTok{(}
+    \AttributeTok{State =} \FunctionTok{paste0}\NormalTok{(state, }\StringTok{", ("}\NormalTok{, abbreviation, }\StringTok{")"}\NormalTok{),}
+    \AttributeTok{row\_color =}\NormalTok{ scales}\SpecialCharTok{::}\FunctionTok{col\_numeric}\NormalTok{(}\AttributeTok{palette =} \FunctionTok{c}\NormalTok{(}\StringTok{"\#F5F5DC"}\NormalTok{, }\StringTok{"\#8B4513"}\NormalTok{), }\AttributeTok{domain =} \ConstantTok{NULL}\NormalTok{)(CO2\_MWh)}
+\NormalTok{  ) }\SpecialCharTok{|\textgreater{}} 
+  \FunctionTok{select}\NormalTok{(}
+    \StringTok{\textasciigrave{}}\AttributeTok{CO2 Emitted Per MWh of Electricity Produced (lbs)}\StringTok{\textasciigrave{}} \OtherTok{=}\NormalTok{ CO2\_MWh,}
+    \StringTok{\textasciigrave{}}\AttributeTok{Primary Source of Electricity Generation}\StringTok{\textasciigrave{}} \OtherTok{=}\NormalTok{ primary\_source,}
+    \StringTok{\textasciigrave{}}\AttributeTok{Average Retail Price (per MWh)}\StringTok{\textasciigrave{}} \OtherTok{=}\NormalTok{ electricity\_price\_MWh,}
+    \StringTok{\textasciigrave{}}\AttributeTok{Total Generation Capacity (MWh)}\StringTok{\textasciigrave{}} \OtherTok{=}\NormalTok{ generation\_MWh,}
+\NormalTok{    State,}
+\NormalTok{    row\_color}
+\NormalTok{  )}
+
+\CommentTok{\# 2. Build table structure and apply text/number formatting}
+\NormalTok{dirty\_table }\OtherTok{\textless{}{-}}\NormalTok{ top\_5\_dirty }\SpecialCharTok{|\textgreater{}} 
+  \FunctionTok{select}\NormalTok{(}\SpecialCharTok{{-}}\NormalTok{row\_color) }\SpecialCharTok{|\textgreater{}} 
+  \FunctionTok{gt}\NormalTok{() }\SpecialCharTok{|\textgreater{}} 
+  \FunctionTok{tab\_header}\NormalTok{(}
+    \AttributeTok{title =} \FunctionTok{md}\NormalTok{(}\StringTok{"**Top 5 States with the Dirtiest Electricity Mixes**"}\NormalTok{), }\CommentTok{\# Bold Title}
+    \AttributeTok{subtitle =} \FunctionTok{md}\NormalTok{(}\StringTok{"*Ranked by highest pounds of CO2 emitted per Megawatthour (MWh)*"}\NormalTok{) }\CommentTok{\# Italic Subtitle}
+\NormalTok{  ) }\SpecialCharTok{|\textgreater{}} 
+  \FunctionTok{fmt\_currency}\NormalTok{(}\AttributeTok{columns =} \StringTok{\textasciigrave{}}\AttributeTok{Average Retail Price (per MWh)}\StringTok{\textasciigrave{}}\NormalTok{, }\AttributeTok{decimals =} \DecValTok{2}\NormalTok{) }\SpecialCharTok{|\textgreater{}} 
+  \FunctionTok{fmt\_integer}\NormalTok{(}\AttributeTok{columns =} \FunctionTok{c}\NormalTok{(}\StringTok{\textasciigrave{}}\AttributeTok{Total Generation Capacity (MWh)}\StringTok{\textasciigrave{}}\NormalTok{, }\StringTok{\textasciigrave{}}\AttributeTok{CO2 Emitted Per MWh of Electricity Produced (lbs)}\StringTok{\textasciigrave{}}\NormalTok{), }\AttributeTok{use\_seps =} \ConstantTok{TRUE}\NormalTok{) }\SpecialCharTok{|\textgreater{}} 
+  
+  \CommentTok{\# 3. Style Header Block (Grey background and bold labels)}
+  \FunctionTok{tab\_style}\NormalTok{(}
+    \AttributeTok{style =} \FunctionTok{list}\NormalTok{(}
+      \FunctionTok{cell\_fill}\NormalTok{(}\AttributeTok{color =} \StringTok{"\#EFEFEF"}\NormalTok{), }\CommentTok{\# Clean light grey background}
+      \FunctionTok{cell\_text}\NormalTok{(}\AttributeTok{weight =} \StringTok{"bold"}\NormalTok{)    }\CommentTok{\# Bold lettering}
+\NormalTok{    ),}
+    \AttributeTok{locations =} \FunctionTok{list}\NormalTok{(}
+      \FunctionTok{cells\_column\_labels}\NormalTok{(}\AttributeTok{columns =} \FunctionTok{everything}\NormalTok{()), }\CommentTok{\# Bold all column labels}
+      \FunctionTok{cells\_title}\NormalTok{(}\AttributeTok{groups =} \StringTok{"title"}\NormalTok{)                }\CommentTok{\# Apply to title block}
+\NormalTok{    )}
+\NormalTok{  )}
+
+\CommentTok{\# 4. Apply the synchronized brown colors to each body row}
+\ControlFlowTok{for}\NormalTok{(i }\ControlFlowTok{in} \DecValTok{1}\SpecialCharTok{:}\FunctionTok{nrow}\NormalTok{(top\_5\_dirty)) \{}
+\NormalTok{  dirty\_table }\OtherTok{\textless{}{-}}\NormalTok{ dirty\_table }\SpecialCharTok{|\textgreater{}} 
+    \FunctionTok{tab\_style}\NormalTok{(}
+      \AttributeTok{style =} \FunctionTok{cell\_fill}\NormalTok{(}\AttributeTok{color =}\NormalTok{ top\_5\_dirty}\SpecialCharTok{$}\NormalTok{row\_color[i], }\AttributeTok{alpha =} \FloatTok{0.5}\NormalTok{),}
+      \AttributeTok{locations =} \FunctionTok{cells\_body}\NormalTok{(}\AttributeTok{rows =}\NormalTok{ i)}
+\NormalTok{    )}
+\NormalTok{\}}
+
+\CommentTok{\# Display the styled table}
+\NormalTok{dirty\_table}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{table}
+\caption*{
+{\fontsize{20}{25}\selectfont  \textbf{Top 5 States with the Dirtiest Electricity Mixes}\fontsize{12}{15}\selectfont } \\ 
+{\fontsize{14}{17}\selectfont  \emph{Ranked by highest pounds of CO2 emitted per Megawatthour (MWh)}\fontsize{12}{15}\selectfont }
+} 
+\fontsize{12.0pt}{14.0pt}\selectfont
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rlrrl}
+\toprule
+{\bfseries \cellcolor[HTML]{EFEFEF}{CO2 Emitted Per MWh of Electricity Produced (lbs)}} & {\bfseries \cellcolor[HTML]{EFEFEF}{Primary Source of Electricity Generation}} & {\bfseries \cellcolor[HTML]{EFEFEF}{Average Retail Price (per MWh)}} & {\bfseries \cellcolor[HTML]{EFEFEF}{Total Generation Capacity (MWh)}} & {\bfseries \cellcolor[HTML]{EFEFEF}{State}} \\ 
+\midrule\addlinespace[2.5pt]
+{\cellcolor[HTML]{rgba(139,69,19,0.5)}{1,912}} & {\cellcolor[HTML]{rgba(139,69,19,0.5)}{Coal}} & {\cellcolor[HTML]{rgba(139,69,19,0.5)}{\$110.50}} & {\cellcolor[HTML]{rgba(139,69,19,0.5)}{50,594,818}} & {\cellcolor[HTML]{rgba(139,69,19,0.5)}{West Virginia, (WV)}} \\ 
+{\cellcolor[HTML]{rgba(181,127,85,0.5)}{1,744}} & {\cellcolor[HTML]{rgba(181,127,85,0.5)}{Coal}} & {\cellcolor[HTML]{rgba(181,127,85,0.5)}{\$100.70}} & {\cellcolor[HTML]{rgba(181,127,85,0.5)}{66,950,848}} & {\cellcolor[HTML]{rgba(181,127,85,0.5)}{Kentucky, (KY)}} \\ 
+{\cellcolor[HTML]{rgba(185,134,93,0.5)}{1,724}} & {\cellcolor[HTML]{rgba(185,134,93,0.5)}{Coal}} & {\cellcolor[HTML]{rgba(185,134,93,0.5)}{\$91.40}} & {\cellcolor[HTML]{rgba(185,134,93,0.5)}{40,709,150}} & {\cellcolor[HTML]{rgba(185,134,93,0.5)}{Wyoming, (WY)}} \\ 
+{\cellcolor[HTML]{rgba(240,233,207,0.5)}{1,456}} & {\cellcolor[HTML]{rgba(240,233,207,0.5)}{Coal}} & {\cellcolor[HTML]{rgba(240,233,207,0.5)}{\$110.60}} & {\cellcolor[HTML]{rgba(240,233,207,0.5)}{66,875,710}} & {\cellcolor[HTML]{rgba(240,233,207,0.5)}{Missouri, (MO)}} \\ 
+{\cellcolor[HTML]{rgba(245,245,220,0.5)}{1,426}} & {\cellcolor[HTML]{rgba(245,245,220,0.5)}{Petroleum}} & {\cellcolor[HTML]{rgba(245,245,220,0.5)}{\$380.00}} & {\cellcolor[HTML]{rgba(245,245,220,0.5)}{9,160,979}} & {\cellcolor[HTML]{rgba(245,245,220,0.5)}{Hawaii, (HI)}} \\ 
+\bottomrule
+\end{tabular*}
+\end{table}
+
+Surprisingly, Hawaii strikes again! It would seem that high prices
+aren't always a sign of luxury or quality.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\#Question 3}
+\FunctionTok{library}\NormalTok{(tidyverse)}
+
+\CommentTok{\# Calculate the weighted national average}
+\NormalTok{us\_weighted\_co2 }\OtherTok{\textless{}{-}}\NormalTok{ EIA\_SEP\_REPORT }\SpecialCharTok{|\textgreater{}} 
+  \FunctionTok{summarize}\NormalTok{(}
+    \AttributeTok{total\_emissions\_lbs =} \FunctionTok{sum}\NormalTok{(CO2\_MWh }\SpecialCharTok{*}\NormalTok{ generation\_MWh, }\AttributeTok{na.rm =} \ConstantTok{TRUE}\NormalTok{),}
+    \AttributeTok{total\_generation\_MWh =} \FunctionTok{sum}\NormalTok{(generation\_MWh, }\AttributeTok{na.rm =} \ConstantTok{TRUE}\NormalTok{),}
+    \AttributeTok{weighted\_avg\_lbs\_MWh =}\NormalTok{ total\_emissions\_lbs }\SpecialCharTok{/}\NormalTok{ total\_generation\_MWh}
+\NormalTok{  ) }\SpecialCharTok{|\textgreater{}} 
+  \FunctionTok{pull}\NormalTok{(weighted\_avg\_lbs\_MWh)}
+\end{Highlighting}
+\end{Shaded}
+
+On average, \textbf{784.9} pounds of CO2 are emitted per MWh of
+electricity produced in the US. Multiply that by the total number of MWh
+produced annually and you can start to see why climate scientists have
+been sounding the alarm for decades. Yikes!
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\#Task 3b: Explore NTD Energy Data}
+\CommentTok{\#Question 1}
+\FunctionTok{library}\NormalTok{(tidyverse)}
+\FunctionTok{library}\NormalTok{(gt)}
+
+\CommentTok{\# 1. Identify fuel gallon columns, calculate row{-}wide totals, and find top 5 agencies}
+\NormalTok{top\_5\_fuel\_agencies }\OtherTok{\textless{}{-}}\NormalTok{ NTD\_ENERGY }\SpecialCharTok{|\textgreater{}}
+  \CommentTok{\# Compute total physical gallons per row across all fuel columns containing "Gallons"}
+  \FunctionTok{rowwise}\NormalTok{() }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{mutate}\NormalTok{(}
+    \AttributeTok{row\_total\_gallons =} \FunctionTok{sum}\NormalTok{(}\FunctionTok{c\_across}\NormalTok{(}\FunctionTok{contains}\NormalTok{(}\StringTok{"Gallons"}\NormalTok{)), }\AttributeTok{na.rm =} \ConstantTok{TRUE}\NormalTok{)}
+\NormalTok{  ) }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{ungroup}\NormalTok{() }\SpecialCharTok{|\textgreater{}}
+  \CommentTok{\# Group strictly by agency name to combine modes (e.g., combining their Motorbus \& Vanpool)}
+  \FunctionTok{group\_by}\NormalTok{(}\StringTok{\textasciigrave{}}\AttributeTok{Agency Name}\StringTok{\textasciigrave{}}\NormalTok{) }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{summarize}\NormalTok{(}
+    \StringTok{\textasciigrave{}}\AttributeTok{Diesel (Gallons)}\StringTok{\textasciigrave{}}           \OtherTok{=} \FunctionTok{sum}\NormalTok{(}\StringTok{\textasciigrave{}}\AttributeTok{Gallons of Diesel Fuel}\StringTok{\textasciigrave{}}\NormalTok{, }\AttributeTok{na.rm =} \ConstantTok{TRUE}\NormalTok{),}
+    \StringTok{\textasciigrave{}}\AttributeTok{Gasoline (Gallons)}\StringTok{\textasciigrave{}}         \OtherTok{=} \FunctionTok{sum}\NormalTok{(}\StringTok{\textasciigrave{}}\AttributeTok{Gallons of Gasoline}\StringTok{\textasciigrave{}}\NormalTok{, }\AttributeTok{na.rm =} \ConstantTok{TRUE}\NormalTok{),}
+    \StringTok{\textasciigrave{}}\AttributeTok{Compressed Nat. Gas (CNG)}\StringTok{\textasciigrave{}}  \OtherTok{=} \FunctionTok{sum}\NormalTok{(}\StringTok{\textasciigrave{}}\AttributeTok{Gallons of Compressed Natural Gas}\StringTok{\textasciigrave{}}\NormalTok{, }\AttributeTok{na.rm =} \ConstantTok{TRUE}\NormalTok{),}
+    \StringTok{\textasciigrave{}}\AttributeTok{Total Gallons (All Fuel)}\StringTok{\textasciigrave{}}   \OtherTok{=} \FunctionTok{sum}\NormalTok{(row\_total\_gallons, }\AttributeTok{na.rm =} \ConstantTok{TRUE}\NormalTok{),}
+    \AttributeTok{.groups =} \StringTok{"drop"}
+\NormalTok{  ) }\SpecialCharTok{|\textgreater{}}
+  \CommentTok{\# Isolate the top 5 highest consumers}
+  \FunctionTok{slice\_max}\NormalTok{(}\StringTok{\textasciigrave{}}\AttributeTok{Total Gallons (All Fuel)}\StringTok{\textasciigrave{}}\NormalTok{, }\AttributeTok{n =} \DecValTok{5}\NormalTok{) }\SpecialCharTok{|\textgreater{}}
+  \CommentTok{\# Assign blue gradient row{-}by{-}row based on fuel intensity}
+  \FunctionTok{mutate}\NormalTok{(}
+    \AttributeTok{row\_color =}\NormalTok{ scales}\SpecialCharTok{::}\FunctionTok{col\_numeric}\NormalTok{(}\AttributeTok{palette =} \StringTok{"Blues"}\NormalTok{, }\AttributeTok{domain =} \ConstantTok{NULL}\NormalTok{)(}\StringTok{\textasciigrave{}}\AttributeTok{Total Gallons (All Fuel)}\StringTok{\textasciigrave{}}\NormalTok{)}
+\NormalTok{  )}
+
+\CommentTok{\# 2. Render the formatted gt table}
+\NormalTok{fuel\_table }\OtherTok{\textless{}{-}}\NormalTok{ top\_5\_fuel\_agencies }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{select}\NormalTok{(}\SpecialCharTok{{-}}\NormalTok{row\_color) }\SpecialCharTok{|\textgreater{}} \CommentTok{\# Drop helper column from visual layout}
+  \FunctionTok{gt}\NormalTok{() }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{tab\_header}\NormalTok{(}
+    \AttributeTok{title =} \FunctionTok{md}\NormalTok{(}\StringTok{"**Top 5 Transit Agencies by Total Fuel Consumption**"}\NormalTok{),}
+    \AttributeTok{subtitle =} \FunctionTok{md}\NormalTok{(}\StringTok{"*Consumption breakdown for gallons of liquid fuel and natural gas*"}\NormalTok{)}
+\NormalTok{  ) }\SpecialCharTok{|\textgreater{}}
+  \CommentTok{\# Add comma formatting for all numeric columns}
+  \FunctionTok{fmt\_integer}\NormalTok{(}
+    \AttributeTok{columns =} \FunctionTok{where}\NormalTok{(is.numeric),}
+    \AttributeTok{use\_seps =} \ConstantTok{TRUE}
+\NormalTok{  ) }\SpecialCharTok{|\textgreater{}}
+  \CommentTok{\# Style header block: Bold labels with light grey background}
+  \FunctionTok{tab\_style}\NormalTok{(}
+    \AttributeTok{style =} \FunctionTok{list}\NormalTok{(}
+      \FunctionTok{cell\_fill}\NormalTok{(}\AttributeTok{color =} \StringTok{"\#EFEFEF"}\NormalTok{),}
+      \FunctionTok{cell\_text}\NormalTok{(}\AttributeTok{weight =} \StringTok{"bold"}\NormalTok{)}
+\NormalTok{    ),}
+    \AttributeTok{locations =} \FunctionTok{list}\NormalTok{(}
+      \FunctionTok{cells\_column\_labels}\NormalTok{(}\AttributeTok{columns =} \FunctionTok{everything}\NormalTok{()),}
+      \FunctionTok{cells\_title}\NormalTok{(}\AttributeTok{groups =} \StringTok{"title"}\NormalTok{)}
+\NormalTok{    )}
+\NormalTok{  )}
+
+\CommentTok{\# 3. Apply uniform row{-}wide colors with light opacity for readability}
+\ControlFlowTok{for}\NormalTok{(i }\ControlFlowTok{in} \DecValTok{1}\SpecialCharTok{:}\FunctionTok{nrow}\NormalTok{(top\_5\_fuel\_agencies)) \{}
+\NormalTok{  fuel\_table }\OtherTok{\textless{}{-}}\NormalTok{ fuel\_table }\SpecialCharTok{|\textgreater{}}
+    \FunctionTok{tab\_style}\NormalTok{(}
+      \AttributeTok{style =} \FunctionTok{cell\_fill}\NormalTok{(}\AttributeTok{color =}\NormalTok{ top\_5\_fuel\_agencies}\SpecialCharTok{$}\NormalTok{row\_color[i], }\AttributeTok{alpha =} \FloatTok{0.5}\NormalTok{),}
+      \AttributeTok{locations =} \FunctionTok{cells\_body}\NormalTok{(}\AttributeTok{rows =}\NormalTok{ i)}
+\NormalTok{    )}
+\NormalTok{\}}
+
+\CommentTok{\# Display the final table}
+\NormalTok{fuel\_table}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{table}
+\caption*{
+{\fontsize{20}{25}\selectfont  \textbf{Top 5 Transit Agencies by Total Fuel Consumption}\fontsize{12}{15}\selectfont } \\ 
+{\fontsize{14}{17}\selectfont  \emph{Consumption breakdown for gallons of liquid fuel and natural gas}\fontsize{12}{15}\selectfont }
+} 
+\fontsize{12.0pt}{14.0pt}\selectfont
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr}
+\toprule
+{\bfseries \cellcolor[HTML]{EFEFEF}{Agency Name}} & {\bfseries \cellcolor[HTML]{EFEFEF}{Diesel (Gallons)}} & {\bfseries \cellcolor[HTML]{EFEFEF}{Gasoline (Gallons)}} & {\bfseries \cellcolor[HTML]{EFEFEF}{Compressed Nat. Gas (CNG)}} & {\bfseries \cellcolor[HTML]{EFEFEF}{Total Gallons (All Fuel)}} \\ 
+\midrule\addlinespace[2.5pt]
+{\cellcolor[HTML]{rgba(8,48,107,0.5)}{New Jersey Transit Corporation}} & {\cellcolor[HTML]{rgba(8,48,107,0.5)}{38,144,027}} & {\cellcolor[HTML]{rgba(8,48,107,0.5)}{2,055,895}} & {\cellcolor[HTML]{rgba(8,48,107,0.5)}{1,521,492}} & {\cellcolor[HTML]{rgba(8,48,107,0.5)}{41,721,414}} \\ 
+{\cellcolor[HTML]{rgba(9,61,126,0.5)}{MTA New York City Transit}} & {\cellcolor[HTML]{rgba(9,61,126,0.5)}{30,217,934}} & {\cellcolor[HTML]{rgba(9,61,126,0.5)}{4,270,146}} & {\cellcolor[HTML]{rgba(9,61,126,0.5)}{6,328,381}} & {\cellcolor[HTML]{rgba(9,61,126,0.5)}{40,816,461}} \\ 
+{\cellcolor[HTML]{rgba(134,188,220,0.5)}{Los Angeles County Metropolitan Transportation Authority}} & {\cellcolor[HTML]{rgba(134,188,220,0.5)}{0}} & {\cellcolor[HTML]{rgba(134,188,220,0.5)}{994,810}} & {\cellcolor[HTML]{rgba(134,188,220,0.5)}{30,410,141}} & {\cellcolor[HTML]{rgba(134,188,220,0.5)}{31,404,951}} \\ 
+{\cellcolor[HTML]{rgba(211,227,243,0.5)}{Northeast Illinois Regional Commuter Railroad Corporation}} & {\cellcolor[HTML]{rgba(211,227,243,0.5)}{26,829,691}} & {\cellcolor[HTML]{rgba(211,227,243,0.5)}{0}} & {\cellcolor[HTML]{rgba(211,227,243,0.5)}{0}} & {\cellcolor[HTML]{rgba(211,227,243,0.5)}{26,829,691}} \\ 
+{\cellcolor[HTML]{rgba(247,251,255,0.5)}{Massachusetts Bay Transportation Authority}} & {\cellcolor[HTML]{rgba(247,251,255,0.5)}{20,627,960}} & {\cellcolor[HTML]{rgba(247,251,255,0.5)}{1,290,452}} & {\cellcolor[HTML]{rgba(247,251,255,0.5)}{1,534,123}} & {\cellcolor[HTML]{rgba(247,251,255,0.5)}{23,452,535}} \\ 
+\bottomrule
+\end{tabular*}
+\end{table}
+
+Nothing too unusual here. Dense population centers tend to have complex
+transit systems that are more robustly used, so these numbers seem
+pretty reasonable.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\#Task 3c: Explore NTD Service Data}
+\CommentTok{\#Question 1}
+\FunctionTok{library}\NormalTok{(tidyverse)}
+\FunctionTok{library}\NormalTok{(scales)}
+
+\CommentTok{\# 1. Filter for the top 5 services by UPT}
+\NormalTok{top\_5\_upt }\OtherTok{\textless{}{-}}\NormalTok{ NTD\_SERVICE }\SpecialCharTok{|\textgreater{}} 
+  \CommentTok{\# FIX: Correct Brooklyn to New York City if it matches the main MTA agency entries}
+  \FunctionTok{mutate}\NormalTok{(}
+    \AttributeTok{city =} \FunctionTok{if\_else}\NormalTok{(city }\SpecialCharTok{==} \StringTok{"Brooklyn"} \SpecialCharTok{\&} \FunctionTok{str\_detect}\NormalTok{(AGENCY, }\StringTok{"Transit"}\NormalTok{), }\StringTok{"New York City"}\NormalTok{, city),}
+    \AttributeTok{Service\_Name =} \FunctionTok{paste0}\NormalTok{(city, }\StringTok{" {-} "}\NormalTok{, mode)}
+\NormalTok{  ) }\SpecialCharTok{|\textgreater{}} 
+  \FunctionTok{slice\_max}\NormalTok{(total\_upt, }\AttributeTok{n =} \DecValTok{5}\NormalTok{, }\AttributeTok{with\_ties =} \ConstantTok{FALSE}\NormalTok{)}
+
+\CommentTok{\# 2. Plot the graph in Millions}
+\FunctionTok{ggplot}\NormalTok{(top\_5\_upt, }\FunctionTok{aes}\NormalTok{(}\AttributeTok{x =}\NormalTok{ total\_upt }\SpecialCharTok{/} \FloatTok{1e6}\NormalTok{, }\AttributeTok{y =} \FunctionTok{reorder}\NormalTok{(Service\_Name, total\_upt))) }\SpecialCharTok{+}
+  \FunctionTok{geom\_col}\NormalTok{(}\AttributeTok{fill =} \StringTok{"darkcyan"}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{geom\_text}\NormalTok{(}\FunctionTok{aes}\NormalTok{(}\AttributeTok{label =} \FunctionTok{sprintf}\NormalTok{(}\StringTok{"\%.2fM"}\NormalTok{, total\_upt }\SpecialCharTok{/} \FloatTok{1e6}\NormalTok{)), }
+            \AttributeTok{hjust =} \SpecialCharTok{{-}}\FloatTok{0.1}\NormalTok{, }\AttributeTok{fontface =} \StringTok{"bold"}\NormalTok{, }\AttributeTok{size =} \FloatTok{3.5}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{scale\_x\_continuous}\NormalTok{(}\AttributeTok{expand =} \FunctionTok{expansion}\NormalTok{(}\AttributeTok{mult =} \FunctionTok{c}\NormalTok{(}\DecValTok{0}\NormalTok{, }\FloatTok{0.2}\NormalTok{))) }\SpecialCharTok{+}
+  \FunctionTok{labs}\NormalTok{(}
+    \AttributeTok{title =} \StringTok{"Top 5 Transit Services by Annual Unlinked Passenger Trips (UPT)"}\NormalTok{,}
+    \AttributeTok{x =} \StringTok{"Annual Passenger Trips (in Millions)"}\NormalTok{,}
+    \AttributeTok{y =} \StringTok{"Transit Service"}
+\NormalTok{  ) }\SpecialCharTok{+}
+  \FunctionTok{theme\_minimal}\NormalTok{() }\SpecialCharTok{+}
+  \FunctionTok{theme}\NormalTok{(}\AttributeTok{plot.title =} \FunctionTok{element\_text}\NormalTok{(}\AttributeTok{face =} \StringTok{"bold"}\NormalTok{, }\AttributeTok{size =} \DecValTok{12}\NormalTok{))}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{mp02_files/figure-pdf/unnamed-chunk-10-1.pdf}}
+
+New York has the densest population with the lowest proportion of
+vehicle owners among these four cities. It's no wonder they dominate in
+trip volume.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\#Question 2}
+\CommentTok{\# Calculate the overall average trip length for MTA NYC}
+\NormalTok{mta\_nyc\_length }\OtherTok{\textless{}{-}}\NormalTok{ NTD\_SERVICE }\SpecialCharTok{|\textgreater{}} 
+  \FunctionTok{filter}\NormalTok{(}\FunctionTok{str\_detect}\NormalTok{(AGENCY, }\StringTok{"New York City Transit|MTA New York City"}\NormalTok{)) }\SpecialCharTok{|\textgreater{}} 
+  \FunctionTok{summarize}\NormalTok{(}
+    \AttributeTok{avg\_length =} \FunctionTok{sum}\NormalTok{(sum\_passenger\_miles, }\AttributeTok{na.rm =} \ConstantTok{TRUE}\NormalTok{) }\SpecialCharTok{/} \FunctionTok{sum}\NormalTok{(total\_upt, }\AttributeTok{na.rm =} \ConstantTok{TRUE}\NormalTok{)}
+\NormalTok{  ) }\SpecialCharTok{|\textgreater{}} 
+  \FunctionTok{pull}\NormalTok{(avg\_length)}
+\end{Highlighting}
+\end{Shaded}
+
+The average trip length for a passenger using MTA NYC Transit is
+\textbf{3.18 miles.} In any other city, that would be a very short trip.
+But in the Big Apple, it takes a little while to go a mile. This is
+probably a good indicator for the proportion of New Yorkers who live in
+the outer boroughs but work in Manhattan.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\#Question 3}
+\CommentTok{\# Find the specific service with the longest average trip length in NYC}
+\NormalTok{longest\_nyc\_service }\OtherTok{\textless{}{-}}\NormalTok{ NTD\_SERVICE }\SpecialCharTok{|\textgreater{}} 
+  \FunctionTok{filter}\NormalTok{(state }\SpecialCharTok{==} \StringTok{"NY"} \SpecialCharTok{\&} \FunctionTok{str\_detect}\NormalTok{(AGENCY, }\StringTok{"New York City|MTA|Transit"}\NormalTok{)) }\SpecialCharTok{|\textgreater{}} 
+  \FunctionTok{mutate}\NormalTok{(}\AttributeTok{avg\_trip\_length =}\NormalTok{ sum\_passenger\_miles }\SpecialCharTok{/}\NormalTok{ total\_upt) }\SpecialCharTok{|\textgreater{}} 
+  \FunctionTok{filter}\NormalTok{(}\SpecialCharTok{!}\FunctionTok{is.infinite}\NormalTok{(avg\_trip\_length) }\SpecialCharTok{\&} \SpecialCharTok{!}\FunctionTok{is.na}\NormalTok{(avg\_trip\_length)) }\SpecialCharTok{|\textgreater{}} 
+  \FunctionTok{slice\_max}\NormalTok{(avg\_trip\_length, }\AttributeTok{n =} \DecValTok{1}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+The transit service in NYC with the longest average trip length is the
+\textbf{Adirondack Transit Lines, Inc., dba: Adirondack Trailways (CB)},
+with an average trip distance of \textbf{87.34 miles} per passenger.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\#Question 4}
+\CommentTok{\# 1. Create a quick lookup data frame for state names}
+\NormalTok{state\_lookup }\OtherTok{\textless{}{-}} \FunctionTok{tibble}\NormalTok{(}
+  \AttributeTok{state =}\NormalTok{ state.abb,}
+  \AttributeTok{state\_full =}\NormalTok{ state.name}
+\NormalTok{)}
+
+\CommentTok{\# 2. Aggregate and find the 5 states with the lowest transit miles}
+\NormalTok{fewest\_miles\_states }\OtherTok{\textless{}{-}}\NormalTok{ NTD\_SERVICE }\SpecialCharTok{|\textgreater{}} 
+  \FunctionTok{group\_by}\NormalTok{(state) }\SpecialCharTok{|\textgreater{}} 
+  \FunctionTok{summarize}\NormalTok{(}\AttributeTok{total\_miles =} \FunctionTok{sum}\NormalTok{(sum\_passenger\_miles, }\AttributeTok{na.rm =} \ConstantTok{TRUE}\NormalTok{)) }\SpecialCharTok{|\textgreater{}} 
+  \FunctionTok{filter}\NormalTok{(}\SpecialCharTok{!}\FunctionTok{is.na}\NormalTok{(state) }\SpecialCharTok{\&}\NormalTok{ total\_miles }\SpecialCharTok{\textgreater{}} \DecValTok{0}\NormalTok{) }\SpecialCharTok{|\textgreater{}} 
+  \CommentTok{\# Match abbreviations with full state names}
+  \FunctionTok{left\_join}\NormalTok{(state\_lookup, }\AttributeTok{by =} \StringTok{"state"}\NormalTok{) }\SpecialCharTok{|\textgreater{}} 
+  \CommentTok{\# Handle any non{-}standard region codes (like DC or PR) safely if they appear}
+  \FunctionTok{mutate}\NormalTok{(}\AttributeTok{state\_full =} \FunctionTok{coalesce}\NormalTok{(state\_full, state)) }\SpecialCharTok{|\textgreater{}} 
+  \FunctionTok{slice\_min}\NormalTok{(total\_miles, }\AttributeTok{n =} \DecValTok{5}\NormalTok{)}
+
+\CommentTok{\# 3. Build the chart in Millions using the full state names}
+\FunctionTok{ggplot}\NormalTok{(fewest\_miles\_states, }\FunctionTok{aes}\NormalTok{(}\AttributeTok{x =}\NormalTok{ total\_miles }\SpecialCharTok{/} \FloatTok{1e6}\NormalTok{, }\AttributeTok{y =} \FunctionTok{reorder}\NormalTok{(state\_full, }\SpecialCharTok{{-}}\NormalTok{total\_miles))) }\SpecialCharTok{+}
+  \FunctionTok{geom\_col}\NormalTok{(}\AttributeTok{fill =} \StringTok{"darkblue"}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{geom\_text}\NormalTok{(}\FunctionTok{aes}\NormalTok{(}\AttributeTok{label =} \FunctionTok{sprintf}\NormalTok{(}\StringTok{"\%.2fM"}\NormalTok{, total\_miles }\SpecialCharTok{/} \FloatTok{1e6}\NormalTok{)), }
+            \AttributeTok{hjust =} \SpecialCharTok{{-}}\FloatTok{0.1}\NormalTok{, }\AttributeTok{fontface =} \StringTok{"bold"}\NormalTok{, }\AttributeTok{size =} \FloatTok{3.5}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{scale\_x\_continuous}\NormalTok{(}\AttributeTok{expand =} \FunctionTok{expansion}\NormalTok{(}\AttributeTok{mult =} \FunctionTok{c}\NormalTok{(}\DecValTok{0}\NormalTok{, }\FloatTok{0.2}\NormalTok{))) }\SpecialCharTok{+}
+  \FunctionTok{labs}\NormalTok{(}
+    \AttributeTok{title =} \StringTok{"Top 5 States with the Fewest Total Miles Travelled"}\NormalTok{,}
+    \AttributeTok{subtitle =} \StringTok{"Aggregated annual passenger miles by state"}\NormalTok{,}
+    \AttributeTok{x =} \StringTok{"Total Passenger Miles (in Millions)"}\NormalTok{,}
+    \AttributeTok{y =} \StringTok{"State"}
+\NormalTok{  ) }\SpecialCharTok{+}
+  \FunctionTok{theme\_minimal}\NormalTok{() }\SpecialCharTok{+}
+  \FunctionTok{theme}\NormalTok{(}
+    \AttributeTok{plot.title =} \FunctionTok{element\_text}\NormalTok{(}\AttributeTok{face =} \StringTok{"bold"}\NormalTok{, }\AttributeTok{size =} \DecValTok{12}\NormalTok{)}
+\NormalTok{  )}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{mp02_files/figure-pdf/unnamed-chunk-13-1.pdf}}
+
+Here we see again, transit as a function of population density. These
+are some of the most sparesly populated states in the Union. \#\# Data
+Analysis \textbf{Calculate Total Emissions}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\#Task 5: Calculate Emissions}
+\CommentTok{\#MASTER\_TABLE set up}
+\FunctionTok{library}\NormalTok{(tidyverse)}
+
+\CommentTok{\# 1. Prepare NTD\_SERVICE anchor data (Agency + Mode Pair + State)}
+\NormalTok{service\_anchor }\OtherTok{\textless{}{-}}\NormalTok{ NTD\_SERVICE }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{select}\NormalTok{(NTD\_ID, AGENCY, state, mode) }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{distinct}\NormalTok{()}
+
+\CommentTok{\# 2. Prepare NTD\_ENERGY data, fix the ID type mismatch, and DROP the duplicate agency column}
+\NormalTok{energy\_clean }\OtherTok{\textless{}{-}}\NormalTok{ NTD\_ENERGY }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{rename}\NormalTok{(}\AttributeTok{NTD\_ID =} \StringTok{\textasciigrave{}}\AttributeTok{NTD ID}\StringTok{\textasciigrave{}}\NormalTok{, }\AttributeTok{mode =}\NormalTok{ Mode) }\SpecialCharTok{|\textgreater{}}
+  \CommentTok{\# Convert ID from double to character to match NTD\_SERVICE string type}
+  \FunctionTok{mutate}\NormalTok{(}\AttributeTok{NTD\_ID =} \FunctionTok{as.character}\NormalTok{(NTD\_ID)) }\SpecialCharTok{|\textgreater{}} 
+  \CommentTok{\# FIX: Drop the extra Agency Name column so it doesn\textquotesingle{}t conflict during the join}
+  \FunctionTok{select}\NormalTok{(}\SpecialCharTok{{-}}\StringTok{\textasciigrave{}}\AttributeTok{Agency Name}\StringTok{\textasciigrave{}}\NormalTok{)}
+
+\CommentTok{\# 3. Prepare EIA\_SEP\_REPORT data }
+\NormalTok{eia\_clean }\OtherTok{\textless{}{-}}\NormalTok{ EIA\_SEP\_REPORT }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{select}\NormalTok{(}
+    \AttributeTok{state\_abb =}\NormalTok{ abbreviation, }
+    \StringTok{\textasciigrave{}}\AttributeTok{EIA CO2 Emitted (lbs/MWh)}\StringTok{\textasciigrave{}} \OtherTok{=}\NormalTok{ CO2\_MWh}
+\NormalTok{  )}
+
+\CommentTok{\# 4. Execute the multi{-}stage Master Table join pipeline}
+\NormalTok{MASTER\_TABLE }\OtherTok{\textless{}{-}}\NormalTok{ service\_anchor }\SpecialCharTok{|\textgreater{}}
+  \CommentTok{\# Step A: Connect fuel metrics using the paired matching keys}
+  \FunctionTok{left\_join}\NormalTok{(energy\_clean, }\AttributeTok{by =} \FunctionTok{c}\NormalTok{(}\StringTok{"NTD\_ID"}\NormalTok{, }\StringTok{"mode"}\NormalTok{)) }\SpecialCharTok{|\textgreater{}}
+  
+  \CommentTok{\# Step B: Connect EIA CO2 emissions by matching the transit state to EIA state}
+  \FunctionTok{left\_join}\NormalTok{(eia\_clean, }\AttributeTok{by =} \FunctionTok{c}\NormalTok{(}\StringTok{"state"} \OtherTok{=} \StringTok{"state\_abb"}\NormalTok{)) }\SpecialCharTok{|\textgreater{}}
+  
+  \CommentTok{\# Step C: Refine layout structure}
+  \FunctionTok{select}\NormalTok{(}
+    \StringTok{\textasciigrave{}}\AttributeTok{Agency Name}\StringTok{\textasciigrave{}} \OtherTok{=}\NormalTok{ AGENCY,}
+    \AttributeTok{Mode =}\NormalTok{ mode,}
+    \StringTok{\textasciigrave{}}\AttributeTok{State Location}\StringTok{\textasciigrave{}} \OtherTok{=}\NormalTok{ state,}
+    \FunctionTok{everything}\NormalTok{()}
+\NormalTok{  ) }\SpecialCharTok{|\textgreater{}}
+  \CommentTok{\# Keep only pairs that have valid recording inputs}
+  \FunctionTok{filter}\NormalTok{(}\SpecialCharTok{!}\FunctionTok{is.na}\NormalTok{(}\StringTok{\textasciigrave{}}\AttributeTok{Agency Name}\StringTok{\textasciigrave{}}\NormalTok{))}
+
+\CommentTok{\#Add total emissions}
+\FunctionTok{library}\NormalTok{(tidyverse)}
+
+\CommentTok{\# Helper function to safely fetch a column by string pattern without crashing if missing}
+\NormalTok{get\_fuel\_val }\OtherTok{\textless{}{-}} \ControlFlowTok{function}\NormalTok{(df, pattern) \{}
+\NormalTok{  cols }\OtherTok{\textless{}{-}}\NormalTok{ df }\SpecialCharTok{|\textgreater{}} \FunctionTok{select}\NormalTok{(}\FunctionTok{matches}\NormalTok{(pattern))}
+  \ControlFlowTok{if}\NormalTok{ (}\FunctionTok{ncol}\NormalTok{(cols) }\SpecialCharTok{\textgreater{}} \DecValTok{0}\NormalTok{) }\FunctionTok{rowSums}\NormalTok{(cols, }\AttributeTok{na.rm =} \ConstantTok{TRUE}\NormalTok{) }\ControlFlowTok{else} \DecValTok{0}
+\NormalTok{\}}
+
+\CommentTok{\# Execute master table emissions calculations using pattern matching}
+\NormalTok{MASTER\_TABLE\_WITH\_EMISSIONS }\OtherTok{\textless{}{-}}\NormalTok{ MASTER\_TABLE }\SpecialCharTok{|\textgreater{}}
+  \CommentTok{\# 1. First replace all NA values globally across numeric fields with 0}
+  \FunctionTok{mutate}\NormalTok{(}\FunctionTok{across}\NormalTok{(}\FunctionTok{where}\NormalTok{(is.numeric), }\SpecialCharTok{\textasciitilde{}}\FunctionTok{replace\_na}\NormalTok{(.x, }\DecValTok{0}\NormalTok{))) }\SpecialCharTok{|\textgreater{}}
+  
+  \CommentTok{\# 2. Add total emissions using safe pattern searches}
+  \FunctionTok{mutate}\NormalTok{(}
+    \StringTok{\textasciigrave{}}\AttributeTok{Total CO2 Emissions (lbs)}\StringTok{\textasciigrave{}} \OtherTok{=} 
+\NormalTok{      (}\FunctionTok{get\_fuel\_val}\NormalTok{(}\FunctionTok{pick}\NormalTok{(}\FunctionTok{everything}\NormalTok{()), }\StringTok{"Diesel"}\NormalTok{) }\SpecialCharTok{*} \FloatTok{22.45}\NormalTok{) }\SpecialCharTok{+} 
+\NormalTok{      (}\FunctionTok{get\_fuel\_val}\NormalTok{(}\FunctionTok{pick}\NormalTok{(}\FunctionTok{everything}\NormalTok{()), }\StringTok{"Gasoline"}\NormalTok{) }\SpecialCharTok{*} \FloatTok{18.73}\NormalTok{) }\SpecialCharTok{+} 
+\NormalTok{      (}\FunctionTok{get\_fuel\_val}\NormalTok{(}\FunctionTok{pick}\NormalTok{(}\FunctionTok{everything}\NormalTok{()), }\StringTok{"Petroleum|LPG"}\NormalTok{) }\SpecialCharTok{*} \FloatTok{12.68}\NormalTok{) }\SpecialCharTok{+} 
+\NormalTok{      (}\FunctionTok{get\_fuel\_val}\NormalTok{(}\FunctionTok{pick}\NormalTok{(}\FunctionTok{everything}\NormalTok{()), }\StringTok{"Liquefied Natural Gas|LNG"}\NormalTok{) }\SpecialCharTok{*} \FloatTok{10.15}\NormalTok{) }\SpecialCharTok{+} 
+\NormalTok{      (}\FunctionTok{get\_fuel\_val}\NormalTok{(}\FunctionTok{pick}\NormalTok{(}\FunctionTok{everything}\NormalTok{()), }\StringTok{"Compressed|CNG"}\NormalTok{) }\SpecialCharTok{*} \FloatTok{0.12}\NormalTok{) }\SpecialCharTok{+} 
+\NormalTok{      (}\FunctionTok{get\_fuel\_val}\NormalTok{(}\FunctionTok{pick}\NormalTok{(}\FunctionTok{everything}\NormalTok{()), }\StringTok{"Kilowatt|Electricity|kWh"}\NormalTok{) }\SpecialCharTok{*}\NormalTok{ (}\StringTok{\textasciigrave{}}\AttributeTok{EIA CO2 Emitted (lbs/MWh)}\StringTok{\textasciigrave{}} \SpecialCharTok{/} \DecValTok{1000}\NormalTok{))}
+\NormalTok{  )}
+\end{Highlighting}
+\end{Shaded}
+
+\textbf{Relate Total Emissions and Passenger Service}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\#Task 6: Normalize Emissions to Transit Usage}
+\FunctionTok{library}\NormalTok{(tidyverse)}
+
+\CommentTok{\# 1. Prepare NTD\_SERVICE anchor data and align the mode codes to full text names}
+\NormalTok{service\_anchor }\OtherTok{\textless{}{-}}\NormalTok{ NTD\_SERVICE }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{mutate}\NormalTok{(}
+    \AttributeTok{NTD\_ID =} \FunctionTok{as.numeric}\NormalTok{(NTD\_ID),}
+    \CommentTok{\# FIX: Recode mode here too so it matches NTD\_ENERGY perfectly!}
+    \AttributeTok{mode =} \FunctionTok{recode\_values}\NormalTok{(mode, }
+                         \StringTok{"HR"} \SpecialCharTok{\textasciitilde{}} \StringTok{"Heavy Rail"}\NormalTok{, }
+                         \StringTok{"LR"} \SpecialCharTok{\textasciitilde{}} \StringTok{"Light Rail"}\NormalTok{,}
+                         \StringTok{"CR"} \SpecialCharTok{\textasciitilde{}} \StringTok{"Commuter Rail"}\NormalTok{,}
+                         \StringTok{"MG"} \SpecialCharTok{\textasciitilde{}} \StringTok{"Monorail / Automated Guideway"}\NormalTok{,}
+                         \StringTok{"SR"} \SpecialCharTok{\textasciitilde{}} \StringTok{"Streetcar Rail"}\NormalTok{,}
+                         \StringTok{"IP"} \SpecialCharTok{\textasciitilde{}} \StringTok{"Inclined Plane"}\NormalTok{,}
+                         \StringTok{"CC"} \SpecialCharTok{\textasciitilde{}} \StringTok{"Cable Car"}\NormalTok{,}
+                         \StringTok{"MB"} \SpecialCharTok{\textasciitilde{}} \StringTok{"Motorbus"}\NormalTok{,}
+                         \StringTok{"CB"} \SpecialCharTok{\textasciitilde{}} \StringTok{"Commuter Bus"}\NormalTok{,}
+                         \StringTok{"RB"} \SpecialCharTok{\textasciitilde{}} \StringTok{"Bus Rapid Transit"}\NormalTok{,}
+                         \StringTok{"TB"} \SpecialCharTok{\textasciitilde{}} \StringTok{"Trolleybus"}\NormalTok{,}
+                         \StringTok{"FB"} \SpecialCharTok{\textasciitilde{}} \StringTok{"Ferryboat"}\NormalTok{,}
+                         \StringTok{"TR"} \SpecialCharTok{\textasciitilde{}} \StringTok{"Aerial Tramway"}\NormalTok{,}
+                         \StringTok{"DR"} \SpecialCharTok{\textasciitilde{}} \StringTok{"Demand Response"}\NormalTok{,}
+                         \StringTok{"DT"} \SpecialCharTok{\textasciitilde{}} \StringTok{"Demand Response Taxi"}\NormalTok{,}
+                         \StringTok{"JT"} \SpecialCharTok{\textasciitilde{}} \StringTok{"Jitney"}\NormalTok{,}
+                         \StringTok{"VP"} \SpecialCharTok{\textasciitilde{}} \StringTok{"Vanpool"}\NormalTok{,}
+                         \StringTok{"PB"} \SpecialCharTok{\textasciitilde{}} \StringTok{"Publico"}\NormalTok{,}
+                         \StringTok{"OR"} \SpecialCharTok{\textasciitilde{}} \StringTok{"Other Rail"}\NormalTok{,}
+                         \AttributeTok{default =} \StringTok{"Unknown"}
+\NormalTok{    )}
+\NormalTok{  ) }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{select}\NormalTok{(NTD\_ID, AGENCY, state, mode) }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{distinct}\NormalTok{()}
+
+\CommentTok{\# 2. Prepare NTD\_ENERGY data}
+\NormalTok{energy\_clean }\OtherTok{\textless{}{-}}\NormalTok{ NTD\_ENERGY }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{rename}\NormalTok{(}\AttributeTok{NTD\_ID =} \StringTok{\textasciigrave{}}\AttributeTok{NTD ID}\StringTok{\textasciigrave{}}\NormalTok{, }\AttributeTok{mode =}\NormalTok{ Mode) }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{mutate}\NormalTok{(}\AttributeTok{NTD\_ID =} \FunctionTok{as.numeric}\NormalTok{(NTD\_ID)) }\SpecialCharTok{|\textgreater{}} 
+  \FunctionTok{select}\NormalTok{(}\SpecialCharTok{{-}}\StringTok{\textasciigrave{}}\AttributeTok{Agency Name}\StringTok{\textasciigrave{}}\NormalTok{)}
+
+\CommentTok{\# 3. Prepare EIA\_SEP\_REPORT data }
+\NormalTok{eia\_clean }\OtherTok{\textless{}{-}}\NormalTok{ EIA\_SEP\_REPORT }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{select}\NormalTok{(}
+    \AttributeTok{state\_abb =}\NormalTok{ abbreviation, }
+    \StringTok{\textasciigrave{}}\AttributeTok{EIA CO2 Emitted (lbs/MWh)}\StringTok{\textasciigrave{}} \OtherTok{=}\NormalTok{ CO2\_MWh}
+\NormalTok{  )}
+
+\CommentTok{\# 4. Re{-}join the Master Table with synchronized keys}
+\NormalTok{MASTER\_TABLE }\OtherTok{\textless{}{-}}\NormalTok{ service\_anchor }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{left\_join}\NormalTok{(energy\_clean, }\AttributeTok{by =} \FunctionTok{c}\NormalTok{(}\StringTok{"NTD\_ID"}\NormalTok{, }\StringTok{"mode"}\NormalTok{)) }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{left\_join}\NormalTok{(eia\_clean, }\AttributeTok{by =} \FunctionTok{c}\NormalTok{(}\StringTok{"state"} \OtherTok{=} \StringTok{"state\_abb"}\NormalTok{)) }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{select}\NormalTok{(}
+    \StringTok{\textasciigrave{}}\AttributeTok{Agency Name}\StringTok{\textasciigrave{}} \OtherTok{=}\NormalTok{ AGENCY,}
+    \AttributeTok{Mode =}\NormalTok{ mode,}
+    \StringTok{\textasciigrave{}}\AttributeTok{State Location}\StringTok{\textasciigrave{}} \OtherTok{=}\NormalTok{ state,}
+    \FunctionTok{everything}\NormalTok{()}
+\NormalTok{  ) }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{filter}\NormalTok{(}\SpecialCharTok{!}\FunctionTok{is.na}\NormalTok{(}\StringTok{\textasciigrave{}}\AttributeTok{Agency Name}\StringTok{\textasciigrave{}}\NormalTok{))}
+
+\CommentTok{\# 5. Clean up NAs globally across the matched numeric fields}
+\NormalTok{MASTER\_TABLE\_WITH\_EMISSIONS }\OtherTok{\textless{}{-}}\NormalTok{ MASTER\_TABLE }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{mutate}\NormalTok{(}\FunctionTok{across}\NormalTok{(}\FunctionTok{where}\NormalTok{(is.numeric), }\SpecialCharTok{\textasciitilde{}}\FunctionTok{replace\_na}\NormalTok{(.x, }\DecValTok{0}\NormalTok{)))}
+
+\CommentTok{\# Helper column index finder for safety}
+\NormalTok{safe\_col }\OtherTok{\textless{}{-}} \ControlFlowTok{function}\NormalTok{(df, pattern) \{}
+\NormalTok{  col\_idx }\OtherTok{\textless{}{-}} \FunctionTok{grep}\NormalTok{(pattern, }\FunctionTok{colnames}\NormalTok{(df), }\AttributeTok{ignore.case =} \ConstantTok{TRUE}\NormalTok{)}
+  \ControlFlowTok{if}\NormalTok{ (}\FunctionTok{length}\NormalTok{(col\_idx) }\SpecialCharTok{\textgreater{}} \DecValTok{0}\NormalTok{) \{}
+    \ControlFlowTok{if}\NormalTok{ (}\FunctionTok{length}\NormalTok{(col\_idx) }\SpecialCharTok{\textgreater{}} \DecValTok{1}\NormalTok{) }\FunctionTok{rowSums}\NormalTok{(df[, col\_idx], }\AttributeTok{na.rm =} \ConstantTok{TRUE}\NormalTok{) }\ControlFlowTok{else}\NormalTok{ df[[col\_idx]]}
+\NormalTok{  \} }\ControlFlowTok{else}\NormalTok{ \{}
+    \FunctionTok{rep}\NormalTok{(}\DecValTok{0}\NormalTok{, }\FunctionTok{nrow}\NormalTok{(df))}
+\NormalTok{  \}}
+\NormalTok{\}}
+
+\CommentTok{\# 6. Re{-}calculate row{-}wide total emissions}
+\NormalTok{MASTER\_TABLE\_WITH\_EMISSIONS}\SpecialCharTok{$}\StringTok{\textasciigrave{}}\AttributeTok{Total CO2 Emissions (lbs)}\StringTok{\textasciigrave{}} \OtherTok{\textless{}{-}} 
+\NormalTok{  (}\FunctionTok{safe\_col}\NormalTok{(MASTER\_TABLE\_WITH\_EMISSIONS, }\StringTok{"Diesel"}\NormalTok{) }\SpecialCharTok{*} \FloatTok{22.45}\NormalTok{) }\SpecialCharTok{+} 
+\NormalTok{  (}\FunctionTok{safe\_col}\NormalTok{(MASTER\_TABLE\_WITH\_EMISSIONS, }\StringTok{"Gasoline"}\NormalTok{) }\SpecialCharTok{*} \FloatTok{18.73}\NormalTok{) }\SpecialCharTok{+} 
+\NormalTok{  (}\FunctionTok{safe\_col}\NormalTok{(MASTER\_TABLE\_WITH\_EMISSIONS, }\StringTok{"Petroleum|LPG"}\NormalTok{) }\SpecialCharTok{*} \FloatTok{12.68}\NormalTok{) }\SpecialCharTok{+} 
+\NormalTok{  (}\FunctionTok{safe\_col}\NormalTok{(MASTER\_TABLE\_WITH\_EMISSIONS, }\StringTok{"Liquefied Natural Gas|LNG"}\NormalTok{) }\SpecialCharTok{*} \FloatTok{10.15}\NormalTok{) }\SpecialCharTok{+} 
+\NormalTok{  (}\FunctionTok{safe\_col}\NormalTok{(MASTER\_TABLE\_WITH\_EMISSIONS, }\StringTok{"Compressed|CNG"}\NormalTok{) }\SpecialCharTok{*} \FloatTok{0.12}\NormalTok{) }\SpecialCharTok{+} 
+\NormalTok{  (}\FunctionTok{safe\_col}\NormalTok{(MASTER\_TABLE\_WITH\_EMISSIONS, }\StringTok{"Kilowatt|Electricity|kWh"}\NormalTok{) }\SpecialCharTok{*} 
+\NormalTok{     (MASTER\_TABLE\_WITH\_EMISSIONS}\SpecialCharTok{$}\StringTok{\textasciigrave{}}\AttributeTok{EIA CO2 Emitted (lbs/MWh)}\StringTok{\textasciigrave{}} \SpecialCharTok{/} \DecValTok{1000}\NormalTok{))}
+\DocumentationTok{\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#}
+\FunctionTok{library}\NormalTok{(gt)}
+
+\CommentTok{\# 1. Aggregate emissions by Agency and capture State Location}
+\NormalTok{agency\_efficiency }\OtherTok{\textless{}{-}}\NormalTok{ MASTER\_TABLE\_WITH\_EMISSIONS }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{group\_by}\NormalTok{(}\StringTok{\textasciigrave{}}\AttributeTok{Agency Name}\StringTok{\textasciigrave{}}\NormalTok{) }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{summarize}\NormalTok{(}
+    \AttributeTok{State =} \FunctionTok{first}\NormalTok{(}\StringTok{\textasciigrave{}}\AttributeTok{State Location}\StringTok{\textasciigrave{}}\NormalTok{),}
+    \AttributeTok{Total\_Emissions\_lbs =} \FunctionTok{sum}\NormalTok{(}\StringTok{\textasciigrave{}}\AttributeTok{Total CO2 Emissions (lbs)}\StringTok{\textasciigrave{}}\NormalTok{, }\AttributeTok{na.rm =} \ConstantTok{TRUE}\NormalTok{),}
+    \AttributeTok{.groups =} \StringTok{"drop"}
+\NormalTok{  ) }\SpecialCharTok{|\textgreater{}}
+  \CommentTok{\# 2. Join with transit metrics from NTD\_SERVICE}
+  \FunctionTok{inner\_join}\NormalTok{(}
+\NormalTok{    NTD\_SERVICE }\SpecialCharTok{|\textgreater{}}
+      \FunctionTok{group\_by}\NormalTok{(AGENCY) }\SpecialCharTok{|\textgreater{}}
+      \FunctionTok{summarize}\NormalTok{(}
+        \AttributeTok{Total\_UPT =} \FunctionTok{sum}\NormalTok{(total\_upt, }\AttributeTok{na.rm =} \ConstantTok{TRUE}\NormalTok{),}
+        \AttributeTok{Total\_Passenger\_Miles =} \FunctionTok{sum}\NormalTok{(sum\_passenger\_miles, }\AttributeTok{na.rm =} \ConstantTok{TRUE}\NormalTok{),}
+        \AttributeTok{.groups =} \StringTok{"drop"}
+\NormalTok{      ),}
+    \AttributeTok{by =} \FunctionTok{c}\NormalTok{(}\StringTok{"Agency Name"} \OtherTok{=} \StringTok{"AGENCY"}\NormalTok{)}
+\NormalTok{  ) }\SpecialCharTok{|\textgreater{}}
+  \CommentTok{\# Filter out non{-}operational entries and ensure emissions are tracked}
+  \FunctionTok{filter}\NormalTok{(Total\_UPT }\SpecialCharTok{\textgreater{}} \DecValTok{1000} \SpecialCharTok{\&}\NormalTok{ Total\_Passenger\_Miles }\SpecialCharTok{\textgreater{}} \DecValTok{1000} \SpecialCharTok{\&}\NormalTok{ Total\_Emissions\_lbs }\SpecialCharTok{\textgreater{}} \DecValTok{0}\NormalTok{) }\SpecialCharTok{|\textgreater{}}
+  
+  \CommentTok{\# 3. Compute efficiency metrics and apply size brackets}
+  \FunctionTok{mutate}\NormalTok{(}
+    \AttributeTok{Emissions\_Per\_UPT  =}\NormalTok{ Total\_Emissions\_lbs }\SpecialCharTok{/}\NormalTok{ Total\_UPT,}
+    \AttributeTok{Emissions\_Per\_Mile =}\NormalTok{ Total\_Emissions\_lbs }\SpecialCharTok{/}\NormalTok{ Total\_Passenger\_Miles,}
+    
+    \AttributeTok{Agency\_Size =} \FunctionTok{case\_when}\NormalTok{(}
+\NormalTok{      Total\_UPT }\SpecialCharTok{\textless{}} \FloatTok{1e6}                     \SpecialCharTok{\textasciitilde{}} \StringTok{"Small (\textless{} 1M annual trips)"}\NormalTok{,}
+\NormalTok{      Total\_UPT }\SpecialCharTok{\textgreater{}=} \FloatTok{1e6} \SpecialCharTok{\&}\NormalTok{ Total\_UPT }\SpecialCharTok{\textless{}} \FloatTok{10e6} \SpecialCharTok{\textasciitilde{}} \StringTok{"Medium (1M {-} 10M annual trips)"}\NormalTok{,}
+\NormalTok{      Total\_UPT }\SpecialCharTok{\textgreater{}=} \FloatTok{10e6}                   \SpecialCharTok{\textasciitilde{}} \StringTok{"Large (\textgreater{} 10M annual trips)"}
+\NormalTok{    )}
+\NormalTok{  )}
+
+\CommentTok{\# 4. Isolate the most efficient winner per category tier}
+\NormalTok{efficiency\_awards }\OtherTok{\textless{}{-}}\NormalTok{ agency\_efficiency }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{group\_by}\NormalTok{(Agency\_Size) }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{slice\_min}\NormalTok{(Emissions\_Per\_UPT, }\AttributeTok{n =} \DecValTok{1}\NormalTok{, }\AttributeTok{with\_ties =} \ConstantTok{FALSE}\NormalTok{) }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{ungroup}\NormalTok{() }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{select}\NormalTok{(}
+    \StringTok{\textasciigrave{}}\AttributeTok{Agency Size}\StringTok{\textasciigrave{}} \OtherTok{=}\NormalTok{ Agency\_Size,}
+    \StringTok{\textasciigrave{}}\AttributeTok{Agency Name}\StringTok{\textasciigrave{}}\NormalTok{,}
+\NormalTok{    State,}
+    \StringTok{\textasciigrave{}}\AttributeTok{Total Annual Trips (UPT)}\StringTok{\textasciigrave{}} \OtherTok{=}\NormalTok{ Total\_UPT,}
+    \StringTok{\textasciigrave{}}\AttributeTok{Lbs CO2 Per Trip}\StringTok{\textasciigrave{}} \OtherTok{=}\NormalTok{ Emissions\_Per\_UPT,}
+    \StringTok{\textasciigrave{}}\AttributeTok{Lbs CO2 Per Passenger Mile}\StringTok{\textasciigrave{}} \OtherTok{=}\NormalTok{ Emissions\_Per\_Mile}
+\NormalTok{  ) }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{arrange}\NormalTok{(}\FunctionTok{desc}\NormalTok{(}\StringTok{\textasciigrave{}}\AttributeTok{Total Annual Trips (UPT)}\StringTok{\textasciigrave{}}\NormalTok{))}
+
+\CommentTok{\# 5. Render the final styled award table}
+\NormalTok{efficiency\_awards }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{gt}\NormalTok{() }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{tab\_header}\NormalTok{(}
+    \AttributeTok{title =} \FunctionTok{md}\NormalTok{(}\StringTok{"**Transit Efficiency Awards by Agency Size**"}\NormalTok{),}
+    \AttributeTok{subtitle =} \FunctionTok{md}\NormalTok{(}\StringTok{"*Most efficient networks based on lowest CO2 emissions per Unlinked Passenger Trip (UPT)*"}\NormalTok{)}
+\NormalTok{  ) }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{tab\_style}\NormalTok{(}
+    \AttributeTok{style =} \FunctionTok{list}\NormalTok{(}
+      \FunctionTok{cell\_fill}\NormalTok{(}\AttributeTok{color =} \StringTok{"\#EFEFEF"}\NormalTok{),}
+      \FunctionTok{cell\_text}\NormalTok{(}\AttributeTok{weight =} \StringTok{"bold"}\NormalTok{)}
+\NormalTok{    ),}
+    \AttributeTok{locations =} \FunctionTok{list}\NormalTok{(}
+      \FunctionTok{cells\_column\_labels}\NormalTok{(}\AttributeTok{columns =} \FunctionTok{everything}\NormalTok{()),}
+      \FunctionTok{cells\_title}\NormalTok{(}\AttributeTok{groups =} \StringTok{"title"}\NormalTok{)}
+\NormalTok{    )}
+\NormalTok{  ) }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{fmt\_integer}\NormalTok{(}\AttributeTok{columns =} \StringTok{\textasciigrave{}}\AttributeTok{Total Annual Trips (UPT)}\StringTok{\textasciigrave{}}\NormalTok{, }\AttributeTok{use\_seps =} \ConstantTok{TRUE}\NormalTok{) }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{fmt\_number}\NormalTok{(}\AttributeTok{columns =} \FunctionTok{c}\NormalTok{(}\StringTok{\textasciigrave{}}\AttributeTok{Lbs CO2 Per Trip}\StringTok{\textasciigrave{}}\NormalTok{, }\StringTok{\textasciigrave{}}\AttributeTok{Lbs CO2 Per Passenger Mile}\StringTok{\textasciigrave{}}\NormalTok{), }\AttributeTok{decimals =} \DecValTok{4}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{table}
+\caption*{
+{\fontsize{20}{25}\selectfont  \textbf{Transit Efficiency Awards by Agency Size}\fontsize{12}{15}\selectfont } \\ 
+{\fontsize{14}{17}\selectfont  \emph{Most efficient networks based on lowest CO2 emissions per Unlinked Passenger Trip (UPT)}\fontsize{12}{15}\selectfont }
+} 
+\fontsize{12.0pt}{14.0pt}\selectfont
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lllrrr}
+\toprule
+{\bfseries \cellcolor[HTML]{EFEFEF}{Agency Size}} & {\bfseries \cellcolor[HTML]{EFEFEF}{Agency Name}} & {\bfseries \cellcolor[HTML]{EFEFEF}{State}} & {\bfseries \cellcolor[HTML]{EFEFEF}{Total Annual Trips (UPT)}} & {\bfseries \cellcolor[HTML]{EFEFEF}{Lbs CO2 Per Trip}} & {\bfseries \cellcolor[HTML]{EFEFEF}{Lbs CO2 Per Passenger Mile}} \\ 
+\midrule\addlinespace[2.5pt]
+Large (> 10M annual trips) & City of Santa Monica, dba: Big Blue Bus & CA & 10,123,253 & 0.0523 & 0.0159 \\ 
+Medium (1M - 10M annual trips) & City of Culver City, dba: Culver CityBus & CA & 3,311,864 & 0.0340 & 0.0101 \\ 
+Small (< 1M annual trips) & City of Redondo Beach, dba: Beach Cities Transit & CA & 265,919 & 0.0618 & 0.0152 \\ 
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\textbf{`Greenest' Transit Agencies}
+
+As we can see here, California sweeps gold in all three categories! From
+largest to smallest by annual trips: Santa Monica, Culver City, and
+Redondo Beach have the greenest transit systems in the nation. Cowabunga
+dudes!
+
+\textbf{`Brownest' Transit Agencies}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{library}\NormalTok{(tidyverse)}
+\FunctionTok{library}\NormalTok{(scales)}
+
+\CommentTok{\# 1. Isolate the absolute highest efficiency winner (1 per size tier)}
+\NormalTok{green\_winners }\OtherTok{\textless{}{-}}\NormalTok{ agency\_efficiency }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{group\_by}\NormalTok{(Agency\_Size) }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{slice\_min}\NormalTok{(Emissions\_Per\_UPT, }\AttributeTok{n =} \DecValTok{1}\NormalTok{, }\AttributeTok{with\_ties =} \ConstantTok{FALSE}\NormalTok{) }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{ungroup}\NormalTok{() }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{mutate}\NormalTok{(}\AttributeTok{Award\_Type =} \StringTok{"Green Award (Most Efficient)"}\NormalTok{)}
+
+\CommentTok{\# 2. Isolate the single worst absolute emitter (CHANGED: 1 per size tier instead of 3)}
+\NormalTok{brown\_winners }\OtherTok{\textless{}{-}}\NormalTok{ agency\_efficiency }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{group\_by}\NormalTok{(Agency\_Size) }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{slice\_max}\NormalTok{(Emissions\_Per\_UPT, }\AttributeTok{n =} \DecValTok{1}\NormalTok{, }\AttributeTok{with\_ties =} \ConstantTok{FALSE}\NormalTok{) }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{ungroup}\NormalTok{() }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{mutate}\NormalTok{(}\AttributeTok{Award\_Type =} \StringTok{"Brown Award (Highest Emissions)"}\NormalTok{)}
+
+\CommentTok{\# 3. Combine the 1{-}vs{-}1 matchups}
+\NormalTok{all\_winners\_1v1 }\OtherTok{\textless{}{-}} \FunctionTok{bind\_rows}\NormalTok{(green\_winners, brown\_winners) }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{mutate}\NormalTok{(}
+    \AttributeTok{Graph\_Label =} \FunctionTok{paste0}\NormalTok{(}\StringTok{\textasciigrave{}}\AttributeTok{Agency Name}\StringTok{\textasciigrave{}}\NormalTok{, }\StringTok{" ("}\NormalTok{, State, }\StringTok{")"}\NormalTok{)}
+\NormalTok{  )}
+
+\CommentTok{\# 4. Plot a highly legible Dot Plot with a Logarithmic Axis}
+\FunctionTok{ggplot}\NormalTok{(all\_winners\_1v1, }\FunctionTok{aes}\NormalTok{(}\AttributeTok{x =}\NormalTok{ Emissions\_Per\_UPT, }\AttributeTok{y =}\NormalTok{ Agency\_Size, }\AttributeTok{color =}\NormalTok{ Award\_Type)) }\SpecialCharTok{+}
+  \CommentTok{\# Draw a subtle background connector line between the two dots for each size group}
+  \FunctionTok{geom\_line}\NormalTok{(}\FunctionTok{aes}\NormalTok{(}\AttributeTok{group =}\NormalTok{ Agency\_Size), }\AttributeTok{color =} \StringTok{"grey70"}\NormalTok{, }\AttributeTok{linewidth =} \DecValTok{1}\NormalTok{) }\SpecialCharTok{+}
+  
+  \CommentTok{\# Place large, crisp comparative dots}
+  \FunctionTok{geom\_point}\NormalTok{(}\AttributeTok{size =} \DecValTok{5}\NormalTok{, }\AttributeTok{alpha =} \FloatTok{0.9}\NormalTok{) }\SpecialCharTok{+}
+  
+  \CommentTok{\# Add exact numeric text labels floating right above each dot (your original code)}
+  \FunctionTok{geom\_text}\NormalTok{(}\FunctionTok{aes}\NormalTok{(}\AttributeTok{label =} \FunctionTok{sprintf}\NormalTok{(}\StringTok{"\%.4f"}\NormalTok{, Emissions\_Per\_UPT)), }
+            \AttributeTok{vjust =} \SpecialCharTok{{-}}\FloatTok{1.2}\NormalTok{, }\AttributeTok{fontface =} \StringTok{"bold"}\NormalTok{, }\AttributeTok{size =} \FloatTok{3.2}\NormalTok{, }\AttributeTok{show.legend =} \ConstantTok{FALSE}\NormalTok{, }\AttributeTok{color =} \StringTok{"black"}\NormalTok{) }\SpecialCharTok{+}
+  
+  \CommentTok{\# FIX / ADDED: Places the Brown Agency Name and State off to the right of the brown dots}
+  \FunctionTok{geom\_text}\NormalTok{(}\AttributeTok{data =} \FunctionTok{filter}\NormalTok{(all\_winners\_1v1, Award\_Type }\SpecialCharTok{==} \StringTok{"Brown Award (Highest Emissions)"}\NormalTok{),}
+            \FunctionTok{aes}\NormalTok{(}\AttributeTok{label =}\NormalTok{ Graph\_Label),}
+            \AttributeTok{hjust =} \SpecialCharTok{{-}}\FloatTok{0.1}\NormalTok{, }\AttributeTok{vjust =} \FloatTok{0.4}\NormalTok{, }\AttributeTok{fontface =} \StringTok{"italic"}\NormalTok{, }\AttributeTok{size =} \DecValTok{3}\NormalTok{, }\AttributeTok{color =} \StringTok{"\#8B4513"}\NormalTok{, }\AttributeTok{show.legend =} \ConstantTok{FALSE}\NormalTok{) }\SpecialCharTok{+}
+  
+  \CommentTok{\# Logarithmic scale allows both huge and tiny numbers to share the same axis beautifully}
+  \FunctionTok{scale\_x\_log10}\NormalTok{(}\AttributeTok{labels =}\NormalTok{ scales}\SpecialCharTok{::}\FunctionTok{label\_log}\NormalTok{(), }\AttributeTok{expand =} \FunctionTok{expansion}\NormalTok{(}\AttributeTok{mult =} \FunctionTok{c}\NormalTok{(}\DecValTok{0}\NormalTok{, }\FloatTok{0.4}\NormalTok{))) }\SpecialCharTok{+} \CommentTok{\# Expanded right margin for text padding}
+  
+  \CommentTok{\# Map your exact custom green and brown color choices}
+  \FunctionTok{scale\_color\_manual}\NormalTok{(}\AttributeTok{values =} \FunctionTok{c}\NormalTok{(}\StringTok{"Green Award (Most Efficient)"} \OtherTok{=} \StringTok{"\#2E8B57"}\NormalTok{, }
+                                \StringTok{"Brown Award (Highest Emissions)"} \OtherTok{=} \StringTok{"\#8B4513"}\NormalTok{)) }\SpecialCharTok{+}
+  \FunctionTok{labs}\NormalTok{(}
+    \AttributeTok{title =} \StringTok{"The Transit Efficiency Chasm: Green vs. Brown Winners"}\NormalTok{,}
+    \AttributeTok{subtitle =} \StringTok{"Comparing the 1{-}vs{-}1 extremes on a Logarithmic Scale (lbs CO2 per trip)"}\NormalTok{,}
+    \AttributeTok{x =} \StringTok{"Lbs CO2 Per Passenger Trip (Logarithmic)"}\NormalTok{,}
+    \AttributeTok{y =} \StringTok{""}\NormalTok{,}
+    \AttributeTok{color =} \StringTok{""}
+\NormalTok{  ) }\SpecialCharTok{+}
+  \FunctionTok{theme\_minimal}\NormalTok{() }\SpecialCharTok{+}
+  \FunctionTok{theme}\NormalTok{(}
+    \AttributeTok{plot.title =} \FunctionTok{element\_text}\NormalTok{(}\AttributeTok{face =} \StringTok{"bold"}\NormalTok{, }\AttributeTok{size =} \DecValTok{13}\NormalTok{),}
+    \AttributeTok{plot.subtitle =} \FunctionTok{element\_text}\NormalTok{(}\AttributeTok{style =} \StringTok{"italic"}\NormalTok{, }\AttributeTok{size =} \DecValTok{10}\NormalTok{),}
+    \AttributeTok{legend.position =} \StringTok{"top"}\NormalTok{,}
+    \AttributeTok{legend.title =} \FunctionTok{element\_text}\NormalTok{(}\AttributeTok{face =} \StringTok{"bold"}\NormalTok{),}
+    \AttributeTok{axis.text =} \FunctionTok{element\_text}\NormalTok{(}\AttributeTok{size =} \DecValTok{10}\NormalTok{, }\AttributeTok{face =} \StringTok{"bold"}\NormalTok{),}
+    \AttributeTok{panel.grid.minor =} \FunctionTok{element\_blank}\NormalTok{() }\CommentTok{\# Clean up logarithmic grid clutter}
+\NormalTok{  )}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{mp02_files/figure-pdf/unnamed-chunk-16-1.pdf}}
+
+On the other end of the spectrum we have states like Alaska, Washington,
+and (of course) New Jersey doing everything they can to hasten
+humanity's demise. Like the great humanitarian Thanos once said:
+``Perfectly balanced, as all things should be.''
+
+\subsection{Transit Award Press
+Release}\label{transit-award-press-release}
+
+GTA used annual Unlinked Passenger Trips as a basis for how much CO2
+agencies are emitting per trip and per passenger mile. By categorizing
+agencies according to ridership, GTA was able to find the three best and
+three worst performers in the nation. Coming in at the lowest CO2
+Emissions per passenger trip and representing the medium size category
+is CityBus out of Culver City, CA (0.0340 lbs CO2 per passenger mile).
+Next, we have the large agency Big Blue Bus from Santa Monica, CA (0.053
+lbs CO2 per passenger mile). To finish out the Green Awards, we have the
+small agency of Beach Cities Transit, out of Redondo Beach, CA (0.0618
+lbs CO2 per passenger mile). Continuing our ascent through the smog, we
+have our third place Brown Award recipient, Washington State Ferries
+pumping a whopping 17.8405 lbs of CO2 into the atmosphere per passenger
+mile. Next highest is medium-sized Seastreak from New Jersey, leaving
+43.7696 streaks of brown in the water for every passenger they carry one
+mile. Finally, the dirtiest dog on the block: the large and in charge
+Alaska Railroad Corporation with a massive \textbf{\emph{96.7474 lbs of
+CO2 per passenger mile!}} For reference on just how insane that number
+is, the Alaska Railroad Corporation emits almost 200x more CO2 than the
+median large agency (0.511 lbs CO2 per passenger mile). On the other
+end, our winner Culver CityBus emits nearly 30x \textbf{\emph{less}}
+than the median for medium-sized agencies (0.925 lbs CO2 per passenger
+mile)
+
+\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-note-color!10!white, colframe=quarto-callout-note-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-note-color}{\faInfo}\hspace{0.5em}{AI Usage Statement}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+
+Google Gemini was used to help write some of the code in this project,
+but all non-code text was created without the use of any Generative AI
+tools.
+
+\end{tcolorbox}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+This work ©2025 by Philip Lopez Jr was initially prepared as a
+Mini-Project for STA 9750 at Baruch College. More details about this
+course can be found at \href{https://michael-weylandt.com/STA9750}{the
+course site} and instructions for this assignment can be found at
+\href{https://michael-weylandt.com/STA9750/mini/mini02.html}{MP \#02}
+
+
+
+
+\end{document}
