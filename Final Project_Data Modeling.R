@@ -104,9 +104,6 @@ print(p_permits_smooth)
 print(p_cut_smooth)
 print(p_listings_smooth)
 
-library(tidyverse)
-library(tidyverse)
-
 ggsave("01_zhvi_ppt.png",     p_zhvi_smooth,     width = 12, height = 6.75, dpi = 300, bg = "white")
 ggsave("02_permits_ppt.png",  p_permits_smooth,  width = 12, height = 6.75, dpi = 300, bg = "white")
 ggsave("03_pricecut_ppt.png", p_cut_smooth,      width = 12, height = 6.75, dpi = 300, bg = "white")

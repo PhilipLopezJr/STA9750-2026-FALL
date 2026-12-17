@@ -1,4 +1,5 @@
 library(tidyverse)
+library(dplyr)
 
 #Zillow Home Value Index by County****************************
 
@@ -63,10 +64,7 @@ listings_long <- listings |>
     month = month(date) # Use month(date, label = TRUE) for "Jan", "Feb", etc.
   )
 
-# Inspect the result
-head(listings_long)
-glimpse(listings_long)
-
+# Inspect the results so far
 glimpse(zhvi_long)
 glimpse(price_cut_long)
 glimpse(listings_long)
@@ -149,17 +147,19 @@ noaa_pinellas <- noaa_pinellas |>
 #Combine into one data frame
 noaa_all <- bind_rows(noaa_collier, noaa_bay, noaa_pinellas)
 glimpse(noaa_all)
+glimpse(zillow_noaa)
 
 #Join to 'Zillow' by county, state, year, and month
+zillow <- zillow |> rename_with(tolower)
 zillow_noaa <- zillow |>
   left_join(
     noaa_all,
-    by = c("RegionName" = "county", "state", "year", "month")
+    by = c("regionname" = "county", "state", "year", "month")
     ) |>
-  filter(RegionName %in% c("Collier County", "Bay County", "Pinellas County"), state == "FL")
+  filter(regionname %in% c("Collier County", "Bay County", "Pinellas County"), state == "FL")
 
 zillow_noaa |>
-  group_by(RegionName) |>
+  group_by(regionname) |>
   summarise(
     total_rows = n(),
     matched_noaa_rows = sum(!is.na(total_precip)),
@@ -262,7 +262,7 @@ print(bps_sf_monthly, n = 24)
 #make all columns lowercase and remove duplicate
 zillow_noaa <- zillow_noaa |>
   mutate(mean_precip = total_precip)|>
-  select(-RegionType, -SizeRank, -StateName, -date, -State,)
+  select(-regiontype, -sizerank, -statename, -date, -state,)
 zillow_noaa <- zillow_noaa %>%
   rename_with(tolower)
 glimpse(zillow_noaa)
