@@ -8,3 +8,24 @@ format:
         theme: solar
         code-fold: true
 ---
+## Introduction
+
+## Data Acquisition and Preparation
+```{r}
+#| output: false
+#| message: false
+#| warning: false
+#| 
+```
+
+
+## Data Analysis and Visualization 
+```{r}
+#| output: false
+#| message: false
+#| warning: false
+#| 
+```
+
+
+## Communication and Presentation of Results
