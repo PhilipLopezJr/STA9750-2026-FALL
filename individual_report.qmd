@@ -294,6 +294,12 @@ glimpse(bps_noaa)
 
 
 ## Data Analysis and Visualization 
+
+I conducted separate time series trend analyses on ZHVI, median price cuts as a percentage, new monthly listings, and new permit contracts—all as individual response variables. The two predictor variables for each analysis were average rainfall and single-day maximums to highlight particular months or seasons for which there were significant precipitation events (i.e., hurricanes, severe storms, tropical depressions, etc.). The data ranges from January 2022 to October 2026, is standardized across each type by z-score transformation and separated by county. The vertical dotted lines on each graph denote named hurricanes that made landfall in that season.
+
+Using the raw data made a very noisy graph, so I smoothed the signal to highlight the general trends. The blue line is average precipitation, the red line is single day maximum precipitation, and the solid black line is the response variable. The changes we would expect to see vary according to the response variable. For ZHVI and new construction permits, we would expect to see an inverse relationship; however, for median price cut and new monthly listings, we would expect to see a positive relationship. These expectations are based on the assumption that climate change is negatively affecting the housing market. However, what we observe for ZHVI, median price cuts, and new construction permits does not align with that assumption. For each of these response variables, the predictors show little to no affect, but there seemed to be a possible pattern in new monthly listings. 
+
+
 ```{r}
 #| output: false
 #| message: false
@@ -404,12 +410,29 @@ p_listings_smooth <- plot_hurricane_zscore_smooth(
 ```{r}
 #| message: false
 #| warning: false
+
+#| label: fig-zhvi
+#| fig-cap: "Smoothed Zillow Home Value Index (ZHVI) vs. monthly precipitation across Bay, Collier, and Pinellas counties (2022–2026)."
 print(p_zhvi_smooth)
+
+#| label: fig-permits
+#| fig-cap: "Smoothed New Construction Permits vs. monthly precipitation across Bay, Collier, and Pinellas counties (2022–2026)."
 print(p_permits_smooth)
+
+#| label: fig-cut
+#| fig-cap: "Smoothed Median Price Cut (%) vs. monthly precipitation across Bay, Collier, and Pinellas counties (2022–2026)."
 print(p_cut_smooth)
+
+#| label: fig-listings
+#| fig-cap: "Smoothed New Listings vs. monthly precipitation across Bay, Collier, and Pinellas counties (2022–2026)."
 print(p_listings_smooth)
 ```
+
+
 ```{r}
+#| output: false
+#| message: false
+#| warning: false
 library(dplyr)
 library(fixest)
 
