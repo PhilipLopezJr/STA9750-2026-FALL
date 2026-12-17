@@ -295,7 +295,7 @@ glimpse(bps_noaa)
 
 ## Data Analysis and Visualization 
 ```{r}
-#| output: false
+#| output: true
 #| message: false
 #| warning: false
 
