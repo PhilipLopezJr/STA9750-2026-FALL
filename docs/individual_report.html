@@ -642,84 +642,147 @@ Figure&nbsp;4: Smoothed New Listings vs.&nbsp;monthly precipitation across Bay, 
 <span id="cb7-17"><a href="#cb7-17" aria-hidden="true" tabindex="-1"></a>model_listings <span class="ot">&lt;-</span> <span class="fu">feols</span>(</span>
 <span id="cb7-18"><a href="#cb7-18" aria-hidden="true" tabindex="-1"></a>  n_listings <span class="sc">~</span> mean_total_precip <span class="sc">+</span> rain_lag1 <span class="sc">+</span> rain_lag2 <span class="sc">|</span> county_name <span class="sc">+</span> month, </span>
 <span id="cb7-19"><a href="#cb7-19" aria-hidden="true" tabindex="-1"></a>  <span class="at">data =</span> model_df</span>
-<span id="cb7-20"><a href="#cb7-20" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb7-21"><a href="#cb7-21" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-22"><a href="#cb7-22" aria-hidden="true" tabindex="-1"></a><span class="co"># 3. Print clean coefficients, standard errors, and p-values</span></span>
-<span id="cb7-23"><a href="#cb7-23" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(model_listings)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb7-20"><a href="#cb7-20" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(broom)</span>
-<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(dplyr)</span>
-<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(gt)</span>
-<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a><span class="fu">tidy</span>(model_listings, <span class="at">conf.int =</span> <span class="cn">TRUE</span>) <span class="sc">|&gt;</span></span>
-<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
-<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">term =</span> <span class="fu">recode</span>(</span>
-<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>      term,</span>
-<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>      <span class="st">"mean_total_precip"</span> <span class="ot">=</span> <span class="st">"Monthly Precipitation (in.)"</span>,</span>
-<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a>      <span class="st">"rain_lag1"</span>         <span class="ot">=</span> <span class="st">"Precipitation (1-Month Lag)"</span>,</span>
-<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a>      <span class="st">"rain_lag2"</span>         <span class="ot">=</span> <span class="st">"Precipitation (2-Month Lag)"</span></span>
-<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a>    )</span>
-<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
-<span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(term, estimate, std.error, statistic, p.value, conf.low, conf.high) <span class="sc">|&gt;</span></span>
-<span id="cb8-15"><a href="#cb8-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">gt</span>() <span class="sc">|&gt;</span></span>
-<span id="cb8-16"><a href="#cb8-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tab_header</span>(</span>
-<span id="cb8-17"><a href="#cb8-17" aria-hidden="true" tabindex="-1"></a>    <span class="at">title    =</span> <span class="fu">md</span>(<span class="st">"**Panel Regression: New Monthly Listings**"</span>),</span>
-<span id="cb8-18"><a href="#cb8-18" aria-hidden="true" tabindex="-1"></a>    <span class="at">subtitle =</span> <span class="st">"County and Calendar-Month Fixed Effects (n = 168)"</span></span>
-<span id="cb8-19"><a href="#cb8-19" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
-<span id="cb8-20"><a href="#cb8-20" aria-hidden="true" tabindex="-1"></a>  <span class="fu">cols_label</span>(</span>
-<span id="cb8-21"><a href="#cb8-21" aria-hidden="true" tabindex="-1"></a>    <span class="at">term      =</span> <span class="st">"Predictor"</span>,</span>
-<span id="cb8-22"><a href="#cb8-22" aria-hidden="true" tabindex="-1"></a>    <span class="at">estimate  =</span> <span class="st">"Estimate"</span>,</span>
-<span id="cb8-23"><a href="#cb8-23" aria-hidden="true" tabindex="-1"></a>    <span class="at">std.error =</span> <span class="st">"Std. Error"</span>,</span>
-<span id="cb8-24"><a href="#cb8-24" aria-hidden="true" tabindex="-1"></a>    <span class="at">statistic =</span> <span class="st">"t-Statistic"</span>,</span>
-<span id="cb8-25"><a href="#cb8-25" aria-hidden="true" tabindex="-1"></a>    <span class="at">p.value   =</span> <span class="st">"p-Value"</span>,</span>
-<span id="cb8-26"><a href="#cb8-26" aria-hidden="true" tabindex="-1"></a>    <span class="at">conf.low  =</span> <span class="st">"95% CI Lower"</span>,</span>
-<span id="cb8-27"><a href="#cb8-27" aria-hidden="true" tabindex="-1"></a>    <span class="at">conf.high =</span> <span class="st">"95% CI Upper"</span></span>
-<span id="cb8-28"><a href="#cb8-28" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
-<span id="cb8-29"><a href="#cb8-29" aria-hidden="true" tabindex="-1"></a>  <span class="fu">fmt_number</span>(</span>
-<span id="cb8-30"><a href="#cb8-30" aria-hidden="true" tabindex="-1"></a>    <span class="at">columns  =</span> <span class="fu">c</span>(estimate, std.error, statistic, conf.low, conf.high),</span>
-<span id="cb8-31"><a href="#cb8-31" aria-hidden="true" tabindex="-1"></a>    <span class="at">decimals =</span> <span class="dv">2</span></span>
-<span id="cb8-32"><a href="#cb8-32" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
-<span id="cb8-33"><a href="#cb8-33" aria-hidden="true" tabindex="-1"></a>  <span class="fu">fmt_number</span>(</span>
-<span id="cb8-34"><a href="#cb8-34" aria-hidden="true" tabindex="-1"></a>    <span class="at">columns  =</span> p.value,</span>
-<span id="cb8-35"><a href="#cb8-35" aria-hidden="true" tabindex="-1"></a>    <span class="at">decimals =</span> <span class="dv">3</span></span>
-<span id="cb8-36"><a href="#cb8-36" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
-<span id="cb8-37"><a href="#cb8-37" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tab_source_note</span>(</span>
-<span id="cb8-38"><a href="#cb8-38" aria-hidden="true" tabindex="-1"></a>    <span class="at">source_note =</span> <span class="fu">sprintf</span>(</span>
-<span id="cb8-39"><a href="#cb8-39" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Adj. R² = %.3f | Within R² = %.4f | RMSE = %.1f"</span>,</span>
-<span id="cb8-40"><a href="#cb8-40" aria-hidden="true" tabindex="-1"></a>      <span class="fu">r2</span>(model_listings, <span class="st">"ar2"</span>),</span>
-<span id="cb8-41"><a href="#cb8-41" aria-hidden="true" tabindex="-1"></a>      <span class="fu">r2</span>(model_listings, <span class="st">"wr2"</span>),</span>
-<span id="cb8-42"><a href="#cb8-42" aria-hidden="true" tabindex="-1"></a>      <span class="fu">fitstat</span>(model_listings, <span class="st">"rmse"</span>)[[<span class="dv">1</span>]]</span>
-<span id="cb8-43"><a href="#cb8-43" aria-hidden="true" tabindex="-1"></a>    )</span>
-<span id="cb8-44"><a href="#cb8-44" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(dplyr)</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyr)</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(purrr)</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(broom)</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(gt)</span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a><span class="co"># 1. Prepare lagged precipitation variables by county</span></span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>model_df <span class="ot">&lt;-</span> bps_noaa <span class="sc">|&gt;</span></span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(county_name, year, month) <span class="sc">|&gt;</span></span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(county_name) <span class="sc">|&gt;</span></span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a>    <span class="at">rain_lag1 =</span> <span class="fu">lag</span>(mean_total_precip, <span class="dv">1</span>),</span>
+<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a>    <span class="at">rain_lag2 =</span> <span class="fu">lag</span>(mean_total_precip, <span class="dv">2</span>),</span>
+<span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a>    <span class="at">max_lag1  =</span> <span class="fu">lag</span>(max_single_precip, <span class="dv">1</span>),</span>
+<span id="cb8-15"><a href="#cb8-15" aria-hidden="true" tabindex="-1"></a>    <span class="at">max_lag2  =</span> <span class="fu">lag</span>(max_single_precip, <span class="dv">2</span>),</span>
+<span id="cb8-16"><a href="#cb8-16" aria-hidden="true" tabindex="-1"></a>    <span class="at">log_zhvi  =</span> <span class="fu">log</span>(zhvi)</span>
+<span id="cb8-17"><a href="#cb8-17" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb8-18"><a href="#cb8-18" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ungroup</span>()</span>
+<span id="cb8-19"><a href="#cb8-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-20"><a href="#cb8-20" aria-hidden="true" tabindex="-1"></a><span class="co"># 2. Fit the three fixed-effects specifications using base lm()</span></span>
+<span id="cb8-21"><a href="#cb8-21" aria-hidden="true" tabindex="-1"></a>models <span class="ot">&lt;-</span> <span class="fu">list</span>(</span>
+<span id="cb8-22"><a href="#cb8-22" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Model 1: Mean Rain"</span> <span class="ot">=</span> <span class="fu">lm</span>(</span>
+<span id="cb8-23"><a href="#cb8-23" aria-hidden="true" tabindex="-1"></a>    n_listings <span class="sc">~</span> mean_total_precip <span class="sc">+</span> rain_lag1 <span class="sc">+</span> rain_lag2 <span class="sc">+</span> <span class="fu">factor</span>(county_name) <span class="sc">+</span> <span class="fu">factor</span>(month),</span>
+<span id="cb8-24"><a href="#cb8-24" aria-hidden="true" tabindex="-1"></a>    <span class="at">data =</span> model_df</span>
+<span id="cb8-25"><a href="#cb8-25" aria-hidden="true" tabindex="-1"></a>  ),</span>
+<span id="cb8-26"><a href="#cb8-26" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Model 2: Max 1-Day"</span> <span class="ot">=</span> <span class="fu">lm</span>(</span>
+<span id="cb8-27"><a href="#cb8-27" aria-hidden="true" tabindex="-1"></a>    n_listings <span class="sc">~</span> max_single_precip <span class="sc">+</span> max_lag1 <span class="sc">+</span> max_lag2 <span class="sc">+</span> <span class="fu">factor</span>(county_name) <span class="sc">+</span> <span class="fu">factor</span>(month),</span>
+<span id="cb8-28"><a href="#cb8-28" aria-hidden="true" tabindex="-1"></a>    <span class="at">data =</span> model_df</span>
+<span id="cb8-29"><a href="#cb8-29" aria-hidden="true" tabindex="-1"></a>  ),</span>
+<span id="cb8-30"><a href="#cb8-30" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Model 3: Combined"</span>  <span class="ot">=</span> <span class="fu">lm</span>(</span>
+<span id="cb8-31"><a href="#cb8-31" aria-hidden="true" tabindex="-1"></a>    n_listings <span class="sc">~</span> mean_total_precip <span class="sc">+</span> rain_lag1 <span class="sc">+</span> rain_lag2 <span class="sc">+</span></span>
+<span id="cb8-32"><a href="#cb8-32" aria-hidden="true" tabindex="-1"></a>      max_single_precip <span class="sc">+</span> max_lag1 <span class="sc">+</span> max_lag2 <span class="sc">+</span> <span class="fu">factor</span>(county_name) <span class="sc">+</span> <span class="fu">factor</span>(month),</span>
+<span id="cb8-33"><a href="#cb8-33" aria-hidden="true" tabindex="-1"></a>    <span class="at">data =</span> model_df</span>
+<span id="cb8-34"><a href="#cb8-34" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb8-35"><a href="#cb8-35" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb8-36"><a href="#cb8-36" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-37"><a href="#cb8-37" aria-hidden="true" tabindex="-1"></a><span class="co"># 3. Clean term labels (excludes fixed-effect dummy rows from display)</span></span>
+<span id="cb8-38"><a href="#cb8-38" aria-hidden="true" tabindex="-1"></a>term_labels <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
+<span id="cb8-39"><a href="#cb8-39" aria-hidden="true" tabindex="-1"></a>  <span class="st">"mean_total_precip"</span> <span class="ot">=</span> <span class="st">"Mean Monthly Precip (in.)"</span>,</span>
+<span id="cb8-40"><a href="#cb8-40" aria-hidden="true" tabindex="-1"></a>  <span class="st">"rain_lag1"</span>         <span class="ot">=</span> <span class="st">"Mean Precip (1-Month Lag)"</span>,</span>
+<span id="cb8-41"><a href="#cb8-41" aria-hidden="true" tabindex="-1"></a>  <span class="st">"rain_lag2"</span>         <span class="ot">=</span> <span class="st">"Mean Precip (2-Month Lag)"</span>,</span>
+<span id="cb8-42"><a href="#cb8-42" aria-hidden="true" tabindex="-1"></a>  <span class="st">"max_single_precip"</span> <span class="ot">=</span> <span class="st">"Max 1-Day Precip (in.)"</span>,</span>
+<span id="cb8-43"><a href="#cb8-43" aria-hidden="true" tabindex="-1"></a>  <span class="st">"max_lag1"</span>          <span class="ot">=</span> <span class="st">"Max 1-Day Precip (1-Month Lag)"</span>,</span>
+<span id="cb8-44"><a href="#cb8-44" aria-hidden="true" tabindex="-1"></a>  <span class="st">"max_lag2"</span>          <span class="ot">=</span> <span class="st">"Max 1-Day Precip (2-Month Lag)"</span></span>
+<span id="cb8-45"><a href="#cb8-45" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb8-46"><a href="#cb8-46" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-47"><a href="#cb8-47" aria-hidden="true" tabindex="-1"></a><span class="co"># 4. Extract formatted estimates, standard errors, and p-values</span></span>
+<span id="cb8-48"><a href="#cb8-48" aria-hidden="true" tabindex="-1"></a>coef_table <span class="ot">&lt;-</span> <span class="fu">imap_dfr</span>(models, <span class="cf">function</span>(mod, mod_name) {</span>
+<span id="cb8-49"><a href="#cb8-49" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tidy</span>(mod) <span class="sc">|&gt;</span></span>
+<span id="cb8-50"><a href="#cb8-50" aria-hidden="true" tabindex="-1"></a>    <span class="fu">filter</span>(term <span class="sc">%in%</span> <span class="fu">names</span>(term_labels)) <span class="sc">|&gt;</span></span>
+<span id="cb8-51"><a href="#cb8-51" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(</span>
+<span id="cb8-52"><a href="#cb8-52" aria-hidden="true" tabindex="-1"></a>      <span class="at">model =</span> mod_name,</span>
+<span id="cb8-53"><a href="#cb8-53" aria-hidden="true" tabindex="-1"></a>      <span class="at">stars =</span> <span class="fu">case_when</span>(</span>
+<span id="cb8-54"><a href="#cb8-54" aria-hidden="true" tabindex="-1"></a>        p.value <span class="sc">&lt;</span> <span class="fl">0.001</span> <span class="sc">~</span> <span class="st">"***"</span>,</span>
+<span id="cb8-55"><a href="#cb8-55" aria-hidden="true" tabindex="-1"></a>        p.value <span class="sc">&lt;</span> <span class="fl">0.01</span>  <span class="sc">~</span> <span class="st">"**"</span>,</span>
+<span id="cb8-56"><a href="#cb8-56" aria-hidden="true" tabindex="-1"></a>        p.value <span class="sc">&lt;</span> <span class="fl">0.05</span>  <span class="sc">~</span> <span class="st">"*"</span>,</span>
+<span id="cb8-57"><a href="#cb8-57" aria-hidden="true" tabindex="-1"></a>        <span class="cn">TRUE</span>            <span class="sc">~</span> <span class="st">""</span></span>
+<span id="cb8-58"><a href="#cb8-58" aria-hidden="true" tabindex="-1"></a>      ),</span>
+<span id="cb8-59"><a href="#cb8-59" aria-hidden="true" tabindex="-1"></a>      <span class="at">p_fmt =</span> <span class="fu">if_else</span>(p.value <span class="sc">&lt;</span> <span class="fl">0.001</span>, <span class="st">"&lt; 0.001"</span>, <span class="fu">sprintf</span>(<span class="st">"%.3f"</span>, p.value)),</span>
+<span id="cb8-60"><a href="#cb8-60" aria-hidden="true" tabindex="-1"></a>      <span class="at">cell  =</span> <span class="fu">sprintf</span>(<span class="st">"%.2f%s&lt;br&gt;(%.2f)&lt;br&gt;[p = %s]"</span>, estimate, stars, std.error, p_fmt)</span>
+<span id="cb8-61"><a href="#cb8-61" aria-hidden="true" tabindex="-1"></a>    ) <span class="sc">|&gt;</span></span>
+<span id="cb8-62"><a href="#cb8-62" aria-hidden="true" tabindex="-1"></a>    <span class="fu">select</span>(term, model, cell)</span>
+<span id="cb8-63"><a href="#cb8-63" aria-hidden="true" tabindex="-1"></a>}) <span class="sc">|&gt;</span></span>
+<span id="cb8-64"><a href="#cb8-64" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_wider</span>(<span class="at">names_from =</span> model, <span class="at">values_from =</span> cell, <span class="at">values_fill =</span> <span class="st">"—"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb8-65"><a href="#cb8-65" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb8-66"><a href="#cb8-66" aria-hidden="true" tabindex="-1"></a>    <span class="at">term =</span> <span class="fu">factor</span>(term, <span class="at">levels =</span> <span class="fu">names</span>(term_labels), <span class="at">labels =</span> term_labels)</span>
+<span id="cb8-67"><a href="#cb8-67" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb8-68"><a href="#cb8-68" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(term) <span class="sc">|&gt;</span></span>
+<span id="cb8-69"><a href="#cb8-69" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">term =</span> <span class="fu">as.character</span>(term))</span>
+<span id="cb8-70"><a href="#cb8-70" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-71"><a href="#cb8-71" aria-hidden="true" tabindex="-1"></a><span class="co"># 5. Extract model fit statistics (Observations, Adjusted R², RMSE)</span></span>
+<span id="cb8-72"><a href="#cb8-72" aria-hidden="true" tabindex="-1"></a>gof_table <span class="ot">&lt;-</span> <span class="fu">imap_dfr</span>(models, <span class="cf">function</span>(mod, mod_name) {</span>
+<span id="cb8-73"><a href="#cb8-73" aria-hidden="true" tabindex="-1"></a>  g <span class="ot">&lt;-</span> <span class="fu">glance</span>(mod)</span>
+<span id="cb8-74"><a href="#cb8-74" aria-hidden="true" tabindex="-1"></a>  rmse_val <span class="ot">&lt;-</span> <span class="fu">sqrt</span>(<span class="fu">mean</span>(<span class="fu">residuals</span>(mod)<span class="sc">^</span><span class="dv">2</span>))</span>
+<span id="cb8-75"><a href="#cb8-75" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tibble</span>(</span>
+<span id="cb8-76"><a href="#cb8-76" aria-hidden="true" tabindex="-1"></a>    <span class="at">model         =</span> mod_name,</span>
+<span id="cb8-77"><a href="#cb8-77" aria-hidden="true" tabindex="-1"></a>    <span class="st">`</span><span class="at">County FE</span><span class="st">`</span>   <span class="ot">=</span> <span class="st">"Yes"</span>,</span>
+<span id="cb8-78"><a href="#cb8-78" aria-hidden="true" tabindex="-1"></a>    <span class="st">`</span><span class="at">Month FE</span><span class="st">`</span>    <span class="ot">=</span> <span class="st">"Yes"</span>,</span>
+<span id="cb8-79"><a href="#cb8-79" aria-hidden="true" tabindex="-1"></a>    <span class="at">Observations  =</span> <span class="fu">as.character</span>(g<span class="sc">$</span>nobs),</span>
+<span id="cb8-80"><a href="#cb8-80" aria-hidden="true" tabindex="-1"></a>    <span class="st">`</span><span class="at">Adjusted R²</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">sprintf</span>(<span class="st">"%.3f"</span>, g<span class="sc">$</span>adj.r.squared),</span>
+<span id="cb8-81"><a href="#cb8-81" aria-hidden="true" tabindex="-1"></a>    <span class="at">RMSE          =</span> <span class="fu">sprintf</span>(<span class="st">"%.1f"</span>, rmse_val)</span>
+<span id="cb8-82"><a href="#cb8-82" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb8-83"><a href="#cb8-83" aria-hidden="true" tabindex="-1"></a>}) <span class="sc">|&gt;</span></span>
+<span id="cb8-84"><a href="#cb8-84" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_longer</span>(<span class="sc">-</span>model, <span class="at">names_to =</span> <span class="st">"term"</span>, <span class="at">values_to =</span> <span class="st">"val"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb8-85"><a href="#cb8-85" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_wider</span>(<span class="at">names_from =</span> model, <span class="at">values_from =</span> val)</span>
+<span id="cb8-86"><a href="#cb8-86" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-87"><a href="#cb8-87" aria-hidden="true" tabindex="-1"></a><span class="co"># 6. Combine and render publication-ready gt table</span></span>
+<span id="cb8-88"><a href="#cb8-88" aria-hidden="true" tabindex="-1"></a><span class="fu">bind_rows</span>(coef_table, gof_table) <span class="sc">|&gt;</span></span>
+<span id="cb8-89"><a href="#cb8-89" aria-hidden="true" tabindex="-1"></a>  <span class="fu">gt</span>() <span class="sc">|&gt;</span></span>
+<span id="cb8-90"><a href="#cb8-90" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tab_header</span>(</span>
+<span id="cb8-91"><a href="#cb8-91" aria-hidden="true" tabindex="-1"></a>    <span class="at">title    =</span> <span class="fu">md</span>(<span class="st">"**Panel Regression: Average vs. Extreme Rainfall on New Listings**"</span>),</span>
+<span id="cb8-92"><a href="#cb8-92" aria-hidden="true" tabindex="-1"></a>    <span class="at">subtitle =</span> <span class="st">"Bay, Collier, and Pinellas Counties (2022–2026)"</span></span>
+<span id="cb8-93"><a href="#cb8-93" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb8-94"><a href="#cb8-94" aria-hidden="true" tabindex="-1"></a>  <span class="fu">cols_label</span>(<span class="at">term =</span> <span class="st">"Predictor"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb8-95"><a href="#cb8-95" aria-hidden="true" tabindex="-1"></a>  <span class="fu">fmt_markdown</span>(<span class="at">columns =</span> <span class="sc">-</span>term) <span class="sc">|&gt;</span></span>
+<span id="cb8-96"><a href="#cb8-96" aria-hidden="true" tabindex="-1"></a>  <span class="fu">cols_align</span>(<span class="at">align =</span> <span class="st">"left"</span>, <span class="at">columns =</span> term) <span class="sc">|&gt;</span></span>
+<span id="cb8-97"><a href="#cb8-97" aria-hidden="true" tabindex="-1"></a>  <span class="fu">cols_align</span>(<span class="at">align =</span> <span class="st">"center"</span>, <span class="at">columns =</span> <span class="sc">-</span>term) <span class="sc">|&gt;</span></span>
+<span id="cb8-98"><a href="#cb8-98" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tab_row_group</span>(</span>
+<span id="cb8-99"><a href="#cb8-99" aria-hidden="true" tabindex="-1"></a>    <span class="at">label =</span> <span class="st">"Model Fit &amp; Fixed Effects"</span>,</span>
+<span id="cb8-100"><a href="#cb8-100" aria-hidden="true" tabindex="-1"></a>    <span class="at">rows  =</span> term <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"County FE"</span>, <span class="st">"Month FE"</span>, <span class="st">"Observations"</span>, <span class="st">"Adjusted R²"</span>, <span class="st">"RMSE"</span>)</span>
+<span id="cb8-101"><a href="#cb8-101" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb8-102"><a href="#cb8-102" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tab_row_group</span>(</span>
+<span id="cb8-103"><a href="#cb8-103" aria-hidden="true" tabindex="-1"></a>    <span class="at">label =</span> <span class="st">"Precipitation Predictors"</span>,</span>
+<span id="cb8-104"><a href="#cb8-104" aria-hidden="true" tabindex="-1"></a>    <span class="at">rows  =</span> <span class="sc">!</span>(term <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"County FE"</span>, <span class="st">"Month FE"</span>, <span class="st">"Observations"</span>, <span class="st">"Adjusted R²"</span>, <span class="st">"RMSE"</span>))</span>
+<span id="cb8-105"><a href="#cb8-105" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb8-106"><a href="#cb8-106" aria-hidden="true" tabindex="-1"></a>  <span class="fu">row_group_order</span>(<span class="at">groups =</span> <span class="fu">c</span>(<span class="st">"Precipitation Predictors"</span>, <span class="st">"Model Fit &amp; Fixed Effects"</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb8-107"><a href="#cb8-107" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tab_source_note</span>(</span>
+<span id="cb8-108"><a href="#cb8-108" aria-hidden="true" tabindex="-1"></a>    <span class="at">source_note =</span> <span class="st">"Note: OLS estimates with county and calendar-month fixed effects. Standard errors in parentheses; p-values in brackets. * p &lt; 0.05, ** p &lt; 0.01, *** p &lt; 0.001."</span></span>
+<span id="cb8-109"><a href="#cb8-109" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb8-110"><a href="#cb8-110" aria-hidden="true" tabindex="-1"></a>  <span class="fu">opt_stylize</span>(<span class="at">style =</span> <span class="dv">1</span>, <span class="at">color =</span> <span class="st">"gray"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
-<div id="tbl-listings-reg" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<div id="tbl-listings-weather-models" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
-<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-listings-reg-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;1: Fixed-Effects Regression Results for New Monthly Single-Family Listings
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-listings-weather-models-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;1: Fixed-Effects Panel Regressions: Average Monthly vs.&nbsp;Single-Day Maximum Precipitation on New Listings (2022–2026)
 </figcaption>
-<div aria-describedby="tbl-listings-reg-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div aria-describedby="tbl-listings-weather-models-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<div id="xlaxykuuox" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#xlaxykuuox table {
+<div id="ofzkucrzks" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#ofzkucrzks table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#xlaxykuuox thead, #xlaxykuuox tbody, #xlaxykuuox tfoot, #xlaxykuuox tr, #xlaxykuuox td, #xlaxykuuox th {
+#ofzkucrzks thead, #ofzkucrzks tbody, #ofzkucrzks tfoot, #ofzkucrzks tr, #ofzkucrzks td, #ofzkucrzks th {
   border-style: none;
 }
 
-#xlaxykuuox p {
+#ofzkucrzks p {
   margin: 0;
   padding: 0;
 }
 
-#xlaxykuuox .gt_table {
+#ofzkucrzks .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -733,24 +796,24 @@ Table&nbsp;1: Fixed-Effects Regression Results for New Monthly Single-Family Lis
   width: auto;
   border-top-style: solid;
   border-top-width: 2px;
-  border-top-color: #A8A8A8;
+  border-top-color: #000000;
   border-right-style: none;
   border-right-width: 2px;
   border-right-color: #D3D3D3;
   border-bottom-style: solid;
   border-bottom-width: 2px;
-  border-bottom-color: #A8A8A8;
+  border-bottom-color: #000000;
   border-left-style: none;
   border-left-width: 2px;
   border-left-color: #D3D3D3;
 }
 
-#xlaxykuuox .gt_caption {
+#ofzkucrzks .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#xlaxykuuox .gt_title {
+#ofzkucrzks .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -762,7 +825,7 @@ Table&nbsp;1: Fixed-Effects Regression Results for New Monthly Single-Family Lis
   border-bottom-width: 0;
 }
 
-#xlaxykuuox .gt_subtitle {
+#ofzkucrzks .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -774,7 +837,7 @@ Table&nbsp;1: Fixed-Effects Regression Results for New Monthly Single-Family Lis
   border-top-width: 0;
 }
 
-#xlaxykuuox .gt_heading {
+#ofzkucrzks .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -786,19 +849,19 @@ Table&nbsp;1: Fixed-Effects Regression Results for New Monthly Single-Family Lis
   border-right-color: #D3D3D3;
 }
 
-#xlaxykuuox .gt_bottom_border {
+#ofzkucrzks .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
-  border-bottom-color: #D3D3D3;
+  border-bottom-color: #5F5F5F;
 }
 
-#xlaxykuuox .gt_col_headings {
+#ofzkucrzks .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
-  border-top-color: #D3D3D3;
+  border-top-color: #5F5F5F;
   border-bottom-style: solid;
   border-bottom-width: 2px;
-  border-bottom-color: #D3D3D3;
+  border-bottom-color: #5F5F5F;
   border-left-style: none;
   border-left-width: 1px;
   border-left-color: #D3D3D3;
@@ -807,7 +870,7 @@ Table&nbsp;1: Fixed-Effects Regression Results for New Monthly Single-Family Lis
   border-right-color: #D3D3D3;
 }
 
-#xlaxykuuox .gt_col_heading {
+#ofzkucrzks .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -827,7 +890,7 @@ Table&nbsp;1: Fixed-Effects Regression Results for New Monthly Single-Family Lis
   overflow-x: hidden;
 }
 
-#xlaxykuuox .gt_column_spanner_outer {
+#ofzkucrzks .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -839,18 +902,18 @@ Table&nbsp;1: Fixed-Effects Regression Results for New Monthly Single-Family Lis
   padding-right: 4px;
 }
 
-#xlaxykuuox .gt_column_spanner_outer:first-child {
+#ofzkucrzks .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#xlaxykuuox .gt_column_spanner_outer:last-child {
+#ofzkucrzks .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#xlaxykuuox .gt_column_spanner {
+#ofzkucrzks .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
-  border-bottom-color: #D3D3D3;
+  border-bottom-color: #5F5F5F;
   vertical-align: bottom;
   padding-top: 5px;
   padding-bottom: 5px;
@@ -859,11 +922,11 @@ Table&nbsp;1: Fixed-Effects Regression Results for New Monthly Single-Family Lis
   width: 100%;
 }
 
-#xlaxykuuox .gt_spanner_row {
+#ofzkucrzks .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#xlaxykuuox .gt_group_heading {
+#ofzkucrzks .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -875,10 +938,10 @@ Table&nbsp;1: Fixed-Effects Regression Results for New Monthly Single-Family Lis
   text-transform: inherit;
   border-top-style: solid;
   border-top-width: 2px;
-  border-top-color: #D3D3D3;
+  border-top-color: #5F5F5F;
   border-bottom-style: solid;
   border-bottom-width: 2px;
-  border-bottom-color: #D3D3D3;
+  border-bottom-color: #5F5F5F;
   border-left-style: none;
   border-left-width: 1px;
   border-left-color: #D3D3D3;
@@ -889,7 +952,7 @@ Table&nbsp;1: Fixed-Effects Regression Results for New Monthly Single-Family Lis
   text-align: left;
 }
 
-#xlaxykuuox .gt_empty_group_heading {
+#ofzkucrzks .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -897,54 +960,54 @@ Table&nbsp;1: Fixed-Effects Regression Results for New Monthly Single-Family Lis
   font-weight: initial;
   border-top-style: solid;
   border-top-width: 2px;
-  border-top-color: #D3D3D3;
+  border-top-color: #5F5F5F;
   border-bottom-style: solid;
   border-bottom-width: 2px;
-  border-bottom-color: #D3D3D3;
+  border-bottom-color: #5F5F5F;
   vertical-align: middle;
 }
 
-#xlaxykuuox .gt_from_md > :first-child {
+#ofzkucrzks .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#xlaxykuuox .gt_from_md > :last-child {
+#ofzkucrzks .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#xlaxykuuox .gt_row {
+#ofzkucrzks .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
   padding-right: 5px;
   margin: 10px;
-  border-top-style: solid;
+  border-top-style: none;
   border-top-width: 1px;
-  border-top-color: #D3D3D3;
+  border-top-color: #D5D5D5;
   border-left-style: none;
   border-left-width: 1px;
-  border-left-color: #D3D3D3;
+  border-left-color: #D5D5D5;
   border-right-style: none;
   border-right-width: 1px;
-  border-right-color: #D3D3D3;
+  border-right-color: #D5D5D5;
   vertical-align: middle;
   overflow-x: hidden;
 }
 
-#xlaxykuuox .gt_stub {
-  color: #333333;
-  background-color: #FFFFFF;
+#ofzkucrzks .gt_stub {
+  color: #FFFFFF;
+  background-color: #5F5F5F;
   font-size: 100%;
   font-weight: initial;
   text-transform: inherit;
   border-right-style: solid;
   border-right-width: 2px;
-  border-right-color: #D3D3D3;
+  border-right-color: #5F5F5F;
   padding-left: 5px;
   padding-right: 5px;
 }
 
-#xlaxykuuox .gt_stub_row_group {
+#ofzkucrzks .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -958,15 +1021,15 @@ Table&nbsp;1: Fixed-Effects Regression Results for New Monthly Single-Family Lis
   vertical-align: top;
 }
 
-#xlaxykuuox .gt_row_group_first td {
+#ofzkucrzks .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#xlaxykuuox .gt_row_group_first th {
+#ofzkucrzks .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#xlaxykuuox .gt_summary_row {
+#ofzkucrzks .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -976,28 +1039,28 @@ Table&nbsp;1: Fixed-Effects Regression Results for New Monthly Single-Family Lis
   padding-right: 5px;
 }
 
-#xlaxykuuox .gt_first_summary_row {
+#ofzkucrzks .gt_first_summary_row {
   border-top-style: solid;
-  border-top-color: #D3D3D3;
+  border-top-color: #5F5F5F;
 }
 
-#xlaxykuuox .gt_first_summary_row.thick {
+#ofzkucrzks .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#xlaxykuuox .gt_last_summary_row {
+#ofzkucrzks .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
   padding-right: 5px;
   border-bottom-style: solid;
   border-bottom-width: 2px;
-  border-bottom-color: #D3D3D3;
+  border-bottom-color: #5F5F5F;
 }
 
-#xlaxykuuox .gt_grand_summary_row {
+#ofzkucrzks .gt_grand_summary_row {
   color: #333333;
-  background-color: #FFFFFF;
+  background-color: #D5D5D5;
   text-transform: inherit;
   padding-top: 8px;
   padding-bottom: 8px;
@@ -1005,40 +1068,40 @@ Table&nbsp;1: Fixed-Effects Regression Results for New Monthly Single-Family Lis
   padding-right: 5px;
 }
 
-#xlaxykuuox .gt_first_grand_summary_row {
+#ofzkucrzks .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
   padding-right: 5px;
   border-top-style: double;
   border-top-width: 6px;
-  border-top-color: #D3D3D3;
+  border-top-color: #5F5F5F;
 }
 
-#xlaxykuuox .gt_last_grand_summary_row_top {
+#ofzkucrzks .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
   padding-right: 5px;
   border-bottom-style: double;
   border-bottom-width: 6px;
-  border-bottom-color: #D3D3D3;
+  border-bottom-color: #5F5F5F;
 }
 
-#xlaxykuuox .gt_striped {
-  background-color: rgba(128, 128, 128, 0.05);
+#ofzkucrzks .gt_striped {
+  background-color: #F4F4F4;
 }
 
-#xlaxykuuox .gt_table_body {
+#ofzkucrzks .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
-  border-top-color: #D3D3D3;
+  border-top-color: #5F5F5F;
   border-bottom-style: solid;
   border-bottom-width: 2px;
-  border-bottom-color: #D3D3D3;
+  border-bottom-color: #5F5F5F;
 }
 
-#xlaxykuuox .gt_footnotes {
+#ofzkucrzks .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1052,7 +1115,7 @@ Table&nbsp;1: Fixed-Effects Regression Results for New Monthly Single-Family Lis
   border-right-color: #D3D3D3;
 }
 
-#xlaxykuuox .gt_footnote {
+#ofzkucrzks .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -1061,7 +1124,7 @@ Table&nbsp;1: Fixed-Effects Regression Results for New Monthly Single-Family Lis
   padding-right: 5px;
 }
 
-#xlaxykuuox .gt_sourcenotes {
+#ofzkucrzks .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1075,7 +1138,7 @@ Table&nbsp;1: Fixed-Effects Regression Results for New Monthly Single-Family Lis
   border-right-color: #D3D3D3;
 }
 
-#xlaxykuuox .gt_sourcenote {
+#ofzkucrzks .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -1083,125 +1146,173 @@ Table&nbsp;1: Fixed-Effects Regression Results for New Monthly Single-Family Lis
   padding-right: 5px;
 }
 
-#xlaxykuuox .gt_left {
+#ofzkucrzks .gt_left {
   text-align: left;
 }
 
-#xlaxykuuox .gt_center {
+#ofzkucrzks .gt_center {
   text-align: center;
 }
 
-#xlaxykuuox .gt_right {
+#ofzkucrzks .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#xlaxykuuox .gt_font_normal {
+#ofzkucrzks .gt_font_normal {
   font-weight: normal;
 }
 
-#xlaxykuuox .gt_font_bold {
+#ofzkucrzks .gt_font_bold {
   font-weight: bold;
 }
 
-#xlaxykuuox .gt_font_italic {
+#ofzkucrzks .gt_font_italic {
   font-style: italic;
 }
 
-#xlaxykuuox .gt_super {
+#ofzkucrzks .gt_super {
   font-size: 65%;
 }
 
-#xlaxykuuox .gt_footnote_marks {
+#ofzkucrzks .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#xlaxykuuox .gt_asterisk {
+#ofzkucrzks .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#xlaxykuuox .gt_indent_1 {
+#ofzkucrzks .gt_indent_1 {
   text-indent: 5px;
 }
 
-#xlaxykuuox .gt_indent_2 {
+#ofzkucrzks .gt_indent_2 {
   text-indent: 10px;
 }
 
-#xlaxykuuox .gt_indent_3 {
+#ofzkucrzks .gt_indent_3 {
   text-indent: 15px;
 }
 
-#xlaxykuuox .gt_indent_4 {
+#ofzkucrzks .gt_indent_4 {
   text-indent: 20px;
 }
 
-#xlaxykuuox .gt_indent_5 {
+#ofzkucrzks .gt_indent_5 {
   text-indent: 25px;
 }
 
-#xlaxykuuox .katex-display {
+#ofzkucrzks .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#xlaxykuuox div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#ofzkucrzks div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
 
 <table class="gt_table cell caption-top table table-sm table-striped small" data-quarto-bootstrap="false">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
 <thead>
 <tr class="gt_heading header">
-<td colspan="7" class="gt_heading gt_title gt_font_normal"><strong>Panel Regression: New Monthly Listings</strong></td>
+<td colspan="4" class="gt_heading gt_title gt_font_normal"><strong>Panel Regression: Average vs.&nbsp;Extreme Rainfall on New Listings</strong></td>
 </tr>
 <tr class="gt_heading even">
-<td colspan="7" class="gt_heading gt_subtitle gt_font_normal gt_bottom_border">County and Calendar-Month Fixed Effects (n = 168)</td>
+<td colspan="4" class="gt_heading gt_subtitle gt_font_normal gt_bottom_border">Bay, Collier, and Pinellas Counties (2022–2026)</td>
 </tr>
 <tr class="gt_col_headings header">
 <th id="term" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" scope="col">Predictor</th>
-<th id="estimate" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">Estimate</th>
-<th id="std.error" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">Std. Error</th>
-<th id="statistic" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">t-Statistic</th>
-<th id="p.value" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">p-Value</th>
-<th id="conf.low" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">95% CI Lower</th>
-<th id="conf.high" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">95% CI Upper</th>
+<th id="Model-1:-Mean-Rain" class="gt_col_heading gt_columns_bottom_border gt_center" data-quarto-table-cell-role="th" scope="col">Model 1: Mean Rain</th>
+<th id="Model-2:-Max-1-Day" class="gt_col_heading gt_columns_bottom_border gt_center" data-quarto-table-cell-role="th" scope="col">Model 2: Max 1-Day</th>
+<th id="Model-3:-Combined" class="gt_col_heading gt_columns_bottom_border gt_center" data-quarto-table-cell-role="th" scope="col">Model 3: Combined</th>
 </tr>
 </thead>
 <tbody class="gt_table_body">
+<tr class="gt_group_heading_row odd">
+<th colspan="4" id="Precipitation-Predictors" class="gt_group_heading" data-quarto-table-cell-role="th" scope="colgroup">Precipitation Predictors</th>
+</tr>
+<tr class="gt_row_group_first even">
+<td class="gt_row gt_left" headers="Precipitation-Predictors  term">Mean Monthly Precip (in.)</td>
+<td class="gt_row gt_center" headers="Precipitation-Predictors  Model-1:-Mean-Rain">24.90<br>(58.82)<br>[p = 0.673]</td>
+<td class="gt_row gt_center" headers="Precipitation-Predictors  Model-2:-Max-1-Day">—</td>
+<td class="gt_row gt_center" headers="Precipitation-Predictors  Model-3:-Combined">-8.61<br>(92.66)<br>[p = 0.926]</td>
+</tr>
 <tr class="odd">
-<td class="gt_row gt_left" headers="term">Monthly Precipitation (in.)</td>
-<td class="gt_row gt_right" headers="estimate">24.90</td>
-<td class="gt_row gt_right" headers="std.error">58.82</td>
-<td class="gt_row gt_right" headers="statistic">0.42</td>
-<td class="gt_row gt_right" headers="p.value">0.673</td>
-<td class="gt_row gt_right" headers="conf.low">−91.31</td>
-<td class="gt_row gt_right" headers="conf.high">141.11</td>
+<td class="gt_row gt_left gt_striped" headers="Precipitation-Predictors  term">Mean Precip (1-Month Lag)</td>
+<td class="gt_row gt_center gt_striped" headers="Precipitation-Predictors  Model-1:-Mean-Rain">13.93<br>(59.00)<br>[p = 0.814]</td>
+<td class="gt_row gt_center gt_striped" headers="Precipitation-Predictors  Model-2:-Max-1-Day">—</td>
+<td class="gt_row gt_center gt_striped" headers="Precipitation-Predictors  Model-3:-Combined">-50.81<br>(95.59)<br>[p = 0.596]</td>
 </tr>
 <tr class="even">
-<td class="gt_row gt_left" headers="term">Precipitation (1-Month Lag)</td>
-<td class="gt_row gt_right" headers="estimate">13.93</td>
-<td class="gt_row gt_right" headers="std.error">59.00</td>
-<td class="gt_row gt_right" headers="statistic">0.24</td>
-<td class="gt_row gt_right" headers="p.value">0.814</td>
-<td class="gt_row gt_right" headers="conf.low">−102.65</td>
-<td class="gt_row gt_right" headers="conf.high">130.50</td>
+<td class="gt_row gt_left" headers="Precipitation-Predictors  term">Mean Precip (2-Month Lag)</td>
+<td class="gt_row gt_center" headers="Precipitation-Predictors  Model-1:-Mean-Rain">4.00<br>(60.34)<br>[p = 0.947]</td>
+<td class="gt_row gt_center" headers="Precipitation-Predictors  Model-2:-Max-1-Day">—</td>
+<td class="gt_row gt_center" headers="Precipitation-Predictors  Model-3:-Combined">-12.99<br>(96.25)<br>[p = 0.893]</td>
 </tr>
 <tr class="odd">
-<td class="gt_row gt_left" headers="term">Precipitation (2-Month Lag)</td>
-<td class="gt_row gt_right" headers="estimate">4.00</td>
-<td class="gt_row gt_right" headers="std.error">60.34</td>
-<td class="gt_row gt_right" headers="statistic">0.07</td>
-<td class="gt_row gt_right" headers="p.value">0.947</td>
-<td class="gt_row gt_right" headers="conf.low">−115.22</td>
-<td class="gt_row gt_right" headers="conf.high">123.23</td>
+<td class="gt_row gt_left gt_striped" headers="Precipitation-Predictors  term">Max 1-Day Precip (in.)</td>
+<td class="gt_row gt_center gt_striped" headers="Precipitation-Predictors  Model-1:-Mean-Rain">—</td>
+<td class="gt_row gt_center gt_striped" headers="Precipitation-Predictors  Model-2:-Max-1-Day">60.46<br>(96.76)<br>[p = 0.533]</td>
+<td class="gt_row gt_center gt_striped" headers="Precipitation-Predictors  Model-3:-Combined">67.34<br>(153.68)<br>[p = 0.662]</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Precipitation-Predictors  term">Max 1-Day Precip (1-Month Lag)</td>
+<td class="gt_row gt_center" headers="Precipitation-Predictors  Model-1:-Mean-Rain">—</td>
+<td class="gt_row gt_center" headers="Precipitation-Predictors  Model-2:-Max-1-Day">78.02<br>(95.60)<br>[p = 0.416]</td>
+<td class="gt_row gt_center" headers="Precipitation-Predictors  Model-3:-Combined">141.54<br>(155.11)<br>[p = 0.363]</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left gt_striped" headers="Precipitation-Predictors  term">Max 1-Day Precip (2-Month Lag)</td>
+<td class="gt_row gt_center gt_striped" headers="Precipitation-Predictors  Model-1:-Mean-Rain">—</td>
+<td class="gt_row gt_center gt_striped" headers="Precipitation-Predictors  Model-2:-Max-1-Day">29.19<br>(97.07)<br>[p = 0.764]</td>
+<td class="gt_row gt_center gt_striped" headers="Precipitation-Predictors  Model-3:-Combined">49.19<br>(154.28)<br>[p = 0.750]</td>
+</tr>
+<tr class="gt_group_heading_row even">
+<th colspan="4" id="Model-Fit-&amp;amp;-Fixed-Effects" class="gt_group_heading" data-quarto-table-cell-role="th" scope="colgroup">Model Fit &amp; Fixed Effects</th>
+</tr>
+<tr class="gt_row_group_first odd">
+<td class="gt_row gt_left" headers="Model-Fit-&amp;-Fixed-Effects  term">County FE</td>
+<td class="gt_row gt_center" headers="Model-Fit-&amp;-Fixed-Effects  Model-1:-Mean-Rain">Yes</td>
+<td class="gt_row gt_center" headers="Model-Fit-&amp;-Fixed-Effects  Model-2:-Max-1-Day">Yes</td>
+<td class="gt_row gt_center" headers="Model-Fit-&amp;-Fixed-Effects  Model-3:-Combined">Yes</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left gt_striped" headers="Model-Fit-&amp;-Fixed-Effects  term">Month FE</td>
+<td class="gt_row gt_center gt_striped" headers="Model-Fit-&amp;-Fixed-Effects  Model-1:-Mean-Rain">Yes</td>
+<td class="gt_row gt_center gt_striped" headers="Model-Fit-&amp;-Fixed-Effects  Model-2:-Max-1-Day">Yes</td>
+<td class="gt_row gt_center gt_striped" headers="Model-Fit-&amp;-Fixed-Effects  Model-3:-Combined">Yes</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Model-Fit-&amp;-Fixed-Effects  term">Observations</td>
+<td class="gt_row gt_center" headers="Model-Fit-&amp;-Fixed-Effects  Model-1:-Mean-Rain">168</td>
+<td class="gt_row gt_center" headers="Model-Fit-&amp;-Fixed-Effects  Model-2:-Max-1-Day">168</td>
+<td class="gt_row gt_center" headers="Model-Fit-&amp;-Fixed-Effects  Model-3:-Combined">168</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left gt_striped" headers="Model-Fit-&amp;-Fixed-Effects  term">Adjusted R²</td>
+<td class="gt_row gt_center gt_striped" headers="Model-Fit-&amp;-Fixed-Effects  Model-1:-Mean-Rain">0.877</td>
+<td class="gt_row gt_center gt_striped" headers="Model-Fit-&amp;-Fixed-Effects  Model-2:-Max-1-Day">0.878</td>
+<td class="gt_row gt_center gt_striped" headers="Model-Fit-&amp;-Fixed-Effects  Model-3:-Combined">0.876</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Model-Fit-&amp;-Fixed-Effects  term">RMSE</td>
+<td class="gt_row gt_center" headers="Model-Fit-&amp;-Fixed-Effects  Model-1:-Mean-Rain">1955.2</td>
+<td class="gt_row gt_center" headers="Model-Fit-&amp;-Fixed-Effects  Model-2:-Max-1-Day">1948.7</td>
+<td class="gt_row gt_center" headers="Model-Fit-&amp;-Fixed-Effects  Model-3:-Combined">1946.3</td>
 </tr>
 </tbody><tfoot>
 <tr class="gt_sourcenotes odd">
-<td colspan="7" class="gt_sourcenote">Adj. R² = 0.877 | Within R² = 0.0018 | RMSE = 1955.2</td>
+<td colspan="4" class="gt_sourcenote">Note: OLS estimates with county and calendar-month fixed effects. Standard errors in parentheses; p-values in brackets. * p &lt; 0.05, ** p &lt; 0.01, *** p &lt; 0.001.</td>
 </tr>
 </tfoot>
 
