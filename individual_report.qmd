@@ -408,23 +408,35 @@ p_listings_smooth <- plot_hurricane_zscore_smooth(
 ```
 
 ```{r}
-#| message: false
-#| warning: false
 
 #| label: fig-zhvi
 #| fig-cap: "Smoothed Zillow Home Value Index (ZHVI) vs. monthly precipitation across Bay, Collier, and Pinellas counties (2022–2026)."
+#| message: false
+#| warning: false
 print(p_zhvi_smooth)
+```
 
+```{r}
 #| label: fig-permits
 #| fig-cap: "Smoothed New Construction Permits vs. monthly precipitation across Bay, Collier, and Pinellas counties (2022–2026)."
+#| message: false
+#| warning: false
 print(p_permits_smooth)
+```
 
+```{r}
 #| label: fig-cut
 #| fig-cap: "Smoothed Median Price Cut (%) vs. monthly precipitation across Bay, Collier, and Pinellas counties (2022–2026)."
+#| message: false
+#| warning: false
 print(p_cut_smooth)
+```
 
+```{r}
 #| label: fig-listings
 #| fig-cap: "Smoothed New Listings vs. monthly precipitation across Bay, Collier, and Pinellas counties (2022–2026)."
+#| message: false
+#| warning: false
 print(p_listings_smooth)
 ```
 
