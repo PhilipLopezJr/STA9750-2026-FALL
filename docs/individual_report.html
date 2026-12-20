@@ -165,7 +165,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="introduction" class="level2">
 <h2 class="anchored" data-anchor-id="introduction">Introduction</h2>
 <p>For this project, my task was to find an interesting analytical question, source data for that question, run an analysis using R, and present my results in the form of a Quarto document rendered to html format to form this website. The overarching question that I landed on was “Is climate change affecting real estate in Florida’s Gulf Coast?” The specific questions I wanted to ask were: since 2022, how has increased rainfall affected (a) new listings, (b) property values, (c) new construction permits, and (d) price cuts among single-family homes? The primary sources of data I used were Zillow, the National Oceanic and Atmospheric Administration (NOAA), and the US Census Bureau Building Permit Survey (BPS). The three counties I focused on were Bay County, Pinellas County, and Collier County, since these respectively cover northern, central, and southern portions of the coast.</p>
-<p>One of the primary motivations for this analysis stems from an interview I saw many years ago. I don’t recall who the billionaire was, but I remember his stance on climate change. He was an avid denier and his reasoning was simple: if climate change is real, why are developers still investing in the Florida Coast? I remember being simultaneously baffled at the ridiculousness of the argument (given the wealth of evidence that supports anthropogenic climate change) and impressed by the simplicity of the logic. Recalling this conversation made me wonder: why <em>are</em> people investing in coastal properties, if the data shows those properties will be worthless in a few decades? Does the financial benefit still outweigh the rising costs of maintenance? Is the real estate market being influenced by the increased frequency of flooding events or are people just accepting it as the new normal?</p>
+<p>One of the primary motivations for this analysis stems from an interview I saw many years ago from a Q&amp;A session hosted by <a href="https://www.youtube.com/watch?v=X-y3-QS72QY"><em>London Real</em></a>, featuring billionaire Dan Peña. His stance on climate change was one of avid denial and his reasoning was simple: if climate change is real, why are developers still investing in the Florida Coast and beachfront property? I remember being simultaneously baffled at the ridiculousness of the argument (given the wealth of evidence that supports anthropogenic climate change) and impressed by the simplicity of the logic. Recalling this conversation made me wonder: why <em>are</em> people investing in coastal properties, if the data shows those properties will be worthless in a few decades? Does the financial benefit still outweigh the rising costs of maintenance? Is the real estate market being influenced by the increased frequency of flooding events or are people just accepting it as the new normal?</p>
 </section>
 <section id="data-acquisition-and-preparation" class="level2">
 <h2 class="anchored" data-anchor-id="data-acquisition-and-preparation">Data Acquisition and Preparation</h2>
@@ -548,6 +548,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb2-100"><a href="#cb2-100" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
+<iframe src="https://philiplopezjr.shinyapps.io/fl-gulf-coast-climate-housing/" width="100%" height="850px" style="border: 1px solid #586e75; border-radius: 6px;" loading="lazy">
+</iframe>
+<p><a href="https://philiplopezjr.shinyapps.io/fl-gulf-coast-climate-housing/">Open Dashboard in Full Screen</a></p>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
@@ -768,23 +771,23 @@ Table&nbsp;1: Fixed-Effects Panel Regressions: Average Monthly vs.&nbsp;Single-D
 </figcaption>
 <div aria-describedby="tbl-listings-weather-models-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<div id="fsftnogsbs" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#fsftnogsbs table {
+<div id="bsjgozauld" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#bsjgozauld table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#fsftnogsbs thead, #fsftnogsbs tbody, #fsftnogsbs tfoot, #fsftnogsbs tr, #fsftnogsbs td, #fsftnogsbs th {
+#bsjgozauld thead, #bsjgozauld tbody, #bsjgozauld tfoot, #bsjgozauld tr, #bsjgozauld td, #bsjgozauld th {
   border-style: none;
 }
 
-#fsftnogsbs p {
+#bsjgozauld p {
   margin: 0;
   padding: 0;
 }
 
-#fsftnogsbs .gt_table {
+#bsjgozauld .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -810,12 +813,12 @@ Table&nbsp;1: Fixed-Effects Panel Regressions: Average Monthly vs.&nbsp;Single-D
   border-left-color: #D3D3D3;
 }
 
-#fsftnogsbs .gt_caption {
+#bsjgozauld .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#fsftnogsbs .gt_title {
+#bsjgozauld .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -827,7 +830,7 @@ Table&nbsp;1: Fixed-Effects Panel Regressions: Average Monthly vs.&nbsp;Single-D
   border-bottom-width: 0;
 }
 
-#fsftnogsbs .gt_subtitle {
+#bsjgozauld .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -839,7 +842,7 @@ Table&nbsp;1: Fixed-Effects Panel Regressions: Average Monthly vs.&nbsp;Single-D
   border-top-width: 0;
 }
 
-#fsftnogsbs .gt_heading {
+#bsjgozauld .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -851,13 +854,13 @@ Table&nbsp;1: Fixed-Effects Panel Regressions: Average Monthly vs.&nbsp;Single-D
   border-right-color: #D3D3D3;
 }
 
-#fsftnogsbs .gt_bottom_border {
+#bsjgozauld .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #5F5F5F;
 }
 
-#fsftnogsbs .gt_col_headings {
+#bsjgozauld .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #5F5F5F;
@@ -872,7 +875,7 @@ Table&nbsp;1: Fixed-Effects Panel Regressions: Average Monthly vs.&nbsp;Single-D
   border-right-color: #D3D3D3;
 }
 
-#fsftnogsbs .gt_col_heading {
+#bsjgozauld .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -892,7 +895,7 @@ Table&nbsp;1: Fixed-Effects Panel Regressions: Average Monthly vs.&nbsp;Single-D
   overflow-x: hidden;
 }
 
-#fsftnogsbs .gt_column_spanner_outer {
+#bsjgozauld .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -904,15 +907,15 @@ Table&nbsp;1: Fixed-Effects Panel Regressions: Average Monthly vs.&nbsp;Single-D
   padding-right: 4px;
 }
 
-#fsftnogsbs .gt_column_spanner_outer:first-child {
+#bsjgozauld .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#fsftnogsbs .gt_column_spanner_outer:last-child {
+#bsjgozauld .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#fsftnogsbs .gt_column_spanner {
+#bsjgozauld .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #5F5F5F;
@@ -924,11 +927,11 @@ Table&nbsp;1: Fixed-Effects Panel Regressions: Average Monthly vs.&nbsp;Single-D
   width: 100%;
 }
 
-#fsftnogsbs .gt_spanner_row {
+#bsjgozauld .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#fsftnogsbs .gt_group_heading {
+#bsjgozauld .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -954,7 +957,7 @@ Table&nbsp;1: Fixed-Effects Panel Regressions: Average Monthly vs.&nbsp;Single-D
   text-align: left;
 }
 
-#fsftnogsbs .gt_empty_group_heading {
+#bsjgozauld .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -969,15 +972,15 @@ Table&nbsp;1: Fixed-Effects Panel Regressions: Average Monthly vs.&nbsp;Single-D
   vertical-align: middle;
 }
 
-#fsftnogsbs .gt_from_md > :first-child {
+#bsjgozauld .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#fsftnogsbs .gt_from_md > :last-child {
+#bsjgozauld .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#fsftnogsbs .gt_row {
+#bsjgozauld .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -996,7 +999,7 @@ Table&nbsp;1: Fixed-Effects Panel Regressions: Average Monthly vs.&nbsp;Single-D
   overflow-x: hidden;
 }
 
-#fsftnogsbs .gt_stub {
+#bsjgozauld .gt_stub {
   color: #FFFFFF;
   background-color: #5F5F5F;
   font-size: 100%;
@@ -1009,7 +1012,7 @@ Table&nbsp;1: Fixed-Effects Panel Regressions: Average Monthly vs.&nbsp;Single-D
   padding-right: 5px;
 }
 
-#fsftnogsbs .gt_stub_row_group {
+#bsjgozauld .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1023,15 +1026,15 @@ Table&nbsp;1: Fixed-Effects Panel Regressions: Average Monthly vs.&nbsp;Single-D
   vertical-align: top;
 }
 
-#fsftnogsbs .gt_row_group_first td {
+#bsjgozauld .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#fsftnogsbs .gt_row_group_first th {
+#bsjgozauld .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#fsftnogsbs .gt_summary_row {
+#bsjgozauld .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1041,16 +1044,16 @@ Table&nbsp;1: Fixed-Effects Panel Regressions: Average Monthly vs.&nbsp;Single-D
   padding-right: 5px;
 }
 
-#fsftnogsbs .gt_first_summary_row {
+#bsjgozauld .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #5F5F5F;
 }
 
-#fsftnogsbs .gt_first_summary_row.thick {
+#bsjgozauld .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#fsftnogsbs .gt_last_summary_row {
+#bsjgozauld .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1060,7 +1063,7 @@ Table&nbsp;1: Fixed-Effects Panel Regressions: Average Monthly vs.&nbsp;Single-D
   border-bottom-color: #5F5F5F;
 }
 
-#fsftnogsbs .gt_grand_summary_row {
+#bsjgozauld .gt_grand_summary_row {
   color: #333333;
   background-color: #D5D5D5;
   text-transform: inherit;
@@ -1070,7 +1073,7 @@ Table&nbsp;1: Fixed-Effects Panel Regressions: Average Monthly vs.&nbsp;Single-D
   padding-right: 5px;
 }
 
-#fsftnogsbs .gt_first_grand_summary_row {
+#bsjgozauld .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1080,7 +1083,7 @@ Table&nbsp;1: Fixed-Effects Panel Regressions: Average Monthly vs.&nbsp;Single-D
   border-top-color: #5F5F5F;
 }
 
-#fsftnogsbs .gt_last_grand_summary_row_top {
+#bsjgozauld .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1090,11 +1093,11 @@ Table&nbsp;1: Fixed-Effects Panel Regressions: Average Monthly vs.&nbsp;Single-D
   border-bottom-color: #5F5F5F;
 }
 
-#fsftnogsbs .gt_striped {
+#bsjgozauld .gt_striped {
   background-color: #F4F4F4;
 }
 
-#fsftnogsbs .gt_table_body {
+#bsjgozauld .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #5F5F5F;
@@ -1103,7 +1106,7 @@ Table&nbsp;1: Fixed-Effects Panel Regressions: Average Monthly vs.&nbsp;Single-D
   border-bottom-color: #5F5F5F;
 }
 
-#fsftnogsbs .gt_footnotes {
+#bsjgozauld .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1117,7 +1120,7 @@ Table&nbsp;1: Fixed-Effects Panel Regressions: Average Monthly vs.&nbsp;Single-D
   border-right-color: #D3D3D3;
 }
 
-#fsftnogsbs .gt_footnote {
+#bsjgozauld .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -1126,7 +1129,7 @@ Table&nbsp;1: Fixed-Effects Panel Regressions: Average Monthly vs.&nbsp;Single-D
   padding-right: 5px;
 }
 
-#fsftnogsbs .gt_sourcenotes {
+#bsjgozauld .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1140,7 +1143,7 @@ Table&nbsp;1: Fixed-Effects Panel Regressions: Average Monthly vs.&nbsp;Single-D
   border-right-color: #D3D3D3;
 }
 
-#fsftnogsbs .gt_sourcenote {
+#bsjgozauld .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -1148,72 +1151,72 @@ Table&nbsp;1: Fixed-Effects Panel Regressions: Average Monthly vs.&nbsp;Single-D
   padding-right: 5px;
 }
 
-#fsftnogsbs .gt_left {
+#bsjgozauld .gt_left {
   text-align: left;
 }
 
-#fsftnogsbs .gt_center {
+#bsjgozauld .gt_center {
   text-align: center;
 }
 
-#fsftnogsbs .gt_right {
+#bsjgozauld .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#fsftnogsbs .gt_font_normal {
+#bsjgozauld .gt_font_normal {
   font-weight: normal;
 }
 
-#fsftnogsbs .gt_font_bold {
+#bsjgozauld .gt_font_bold {
   font-weight: bold;
 }
 
-#fsftnogsbs .gt_font_italic {
+#bsjgozauld .gt_font_italic {
   font-style: italic;
 }
 
-#fsftnogsbs .gt_super {
+#bsjgozauld .gt_super {
   font-size: 65%;
 }
 
-#fsftnogsbs .gt_footnote_marks {
+#bsjgozauld .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#fsftnogsbs .gt_asterisk {
+#bsjgozauld .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#fsftnogsbs .gt_indent_1 {
+#bsjgozauld .gt_indent_1 {
   text-indent: 5px;
 }
 
-#fsftnogsbs .gt_indent_2 {
+#bsjgozauld .gt_indent_2 {
   text-indent: 10px;
 }
 
-#fsftnogsbs .gt_indent_3 {
+#bsjgozauld .gt_indent_3 {
   text-indent: 15px;
 }
 
-#fsftnogsbs .gt_indent_4 {
+#bsjgozauld .gt_indent_4 {
   text-indent: 20px;
 }
 
-#fsftnogsbs .gt_indent_5 {
+#bsjgozauld .gt_indent_5 {
   text-indent: 25px;
 }
 
-#fsftnogsbs .katex-display {
+#bsjgozauld .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#fsftnogsbs div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#bsjgozauld div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>

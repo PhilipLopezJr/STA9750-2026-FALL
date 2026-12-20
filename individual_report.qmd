@@ -12,7 +12,7 @@ format:
 For this project, my task was to find an interesting analytical question, source data for that question, run an analysis using R, and present my results in the form of a Quarto document rendered to html format to form this website. The overarching question that I landed on was “Is climate change affecting real estate in Florida’s Gulf Coast?” The specific questions I wanted to ask were: since 2022, how has increased rainfall affected (a) new listings, (b) property values, (c) new construction permits, and (d) price cuts among single-family homes? The primary sources of data I used were Zillow, the National Oceanic and Atmospheric Administration (NOAA), and the US Census Bureau Building Permit Survey (BPS). The three counties I focused on were Bay County, Pinellas County, and Collier County, since these respectively cover northern, central, and southern portions of the coast. 
 
 
-One of the primary motivations for this analysis stems from an interview I saw many years ago. I don’t recall who the billionaire was, but I remember his stance on climate change. He was an avid denier and his reasoning was simple: if climate change is real, why are developers still investing in the Florida Coast? I remember being simultaneously baffled at the ridiculousness of the argument (given the wealth of evidence that supports anthropogenic climate change) and impressed by the simplicity of the logic. Recalling this conversation made me wonder: why *are* people investing in coastal properties, if the data shows those properties will be worthless in a few decades? Does the financial benefit still outweigh the rising costs of maintenance? Is the real estate market being influenced by the increased frequency of flooding events or are people just accepting it as the new normal? 
+One of the primary motivations for this analysis stems from an interview I saw many years ago from a Q&A session hosted by [*London Real*](https://www.youtube.com/watch?v=X-y3-QS72QY), featuring billionaire Dan Peña. His stance on climate change was one of avid denial and his reasoning was simple: if climate change is real, why are developers still investing in the Florida Coast and beachfront property? I remember being simultaneously baffled at the ridiculousness of the argument (given the wealth of evidence that supports anthropogenic climate change) and impressed by the simplicity of the logic. Recalling this conversation made me wonder: why *are* people investing in coastal properties, if the data shows those properties will be worthless in a few decades? Does the financial benefit still outweigh the rising costs of maintenance? Is the real estate market being influenced by the increased frequency of flooding events or are people just accepting it as the new normal? 
 
 
 ## Data Acquisition and Preparation
@@ -407,6 +407,17 @@ p_listings_smooth <- plot_hurricane_zscore_smooth(
 )
 ```
 
+
+<iframe 
+  src="https://philiplopezjr.shinyapps.io/fl-gulf-coast-climate-housing/" 
+  width="100%" 
+  height="850px" 
+  style="border: 1px solid #586e75; border-radius: 6px;"
+  loading="lazy">
+</iframe>
+
+
+[Open Dashboard in Full Screen](https://philiplopezjr.shinyapps.io/fl-gulf-coast-climate-housing/)
 
 ```{r}
 #| label: fig-zhvi
