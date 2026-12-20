@@ -442,7 +442,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="data-analysis-and-visualization" class="level2">
 <h2 class="anchored" data-anchor-id="data-analysis-and-visualization">Data Analysis and Visualization</h2>
 <p>I conducted separate time series trend analyses on ZHVI, median price cuts as a percentage, new monthly listings, and new permit contracts—all as individual response variables. The two predictor variables for each analysis were average rainfall and single-day maximums to highlight particular months or seasons for which there were significant precipitation events (i.e., hurricanes, severe storms, tropical depressions, etc.). The data ranges from January 2022 to October 2026, is standardized across each type by z-score transformation and separated by county. The vertical dotted lines on each graph denote named hurricanes that made landfall in that season.</p>
-<p>Using the raw data made a very noisy graph, so I smoothed the signal to highlight the general trends. The blue line is average precipitation, the red line is single day maximum precipitation, and the solid black line is the response variable. The changes we would expect to see vary according to the response variable. For ZHVI and new construction permits, we would expect to see an inverse relationship; however, for median price cut and new monthly listings, we would expect to see a positive relationship. These expectations are based on the assumption that climate change is negatively affecting the housing market. However, what we observe for ZHVI, median price cuts, and new construction permits does not align with that assumption. For each of these response variables, the predictors show little to no affect, but there seemed to be a possible pattern in new monthly listings.</p>
+<p>Using the raw data made a very noisy graph, so I smoothed the signal to highlight the general trends. The blue line is average precipitation, the red line is single day maximum precipitation, and the solid black line is the response variable. The changes we would expect to see vary according to the response variable. For ZHVI and new construction permits, we would expect to see an inverse relationship; however, for median price cut and new monthly listings, we would expect to see a positive relationship. These expectations are based on the assumption that climate change is negatively affecting the housing market.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
@@ -645,6 +645,8 @@ Figure&nbsp;4: Smoothed New Listings vs.&nbsp;monthly precipitation across Bay, 
 <span id="cb7-20"><a href="#cb7-20" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
+<p>However, what we observe for ZHVI, median price cuts, and new construction permits does not align with that assumption. For each of these response variables, the predictors show little to no effect, but there seemed to be a possible pattern in new monthly listings. Concurrent with almost every major precipitation event there were slight increases in new monthly listings. Since the visual analysis for the other three response variables proved inconclusive, I ran a panel regression just on new monthly listings vs average rainfall and single-day maximums.</p>
+<p>To account for lag effects, location differences, and seasonality, I added lagged variables and held county and month constant as fixed effect variables. To make sure there were no interaction effects, I ran three different models: one accounting only for average rainfall, one only for single-day maximums, and one for both. For each model, the results showed that average rainfall and single-day maximums have no significant effects on new listings. Taking a look at the p-values shows that each of the coefficients are insignificant (min = 0.363), however the adjusted R<sup>2</sup> (=0.877) showed that the fixed effects explain a significant amount of the variation in new monthly listings over time. This suggests that seasonality and location differences alone are sufficient to explain the increases in new listings.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
@@ -766,23 +768,23 @@ Table&nbsp;1: Fixed-Effects Panel Regressions: Average Monthly vs.&nbsp;Single-D
 </figcaption>
 <div aria-describedby="tbl-listings-weather-models-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<div id="ofzkucrzks" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#ofzkucrzks table {
+<div id="fsftnogsbs" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#fsftnogsbs table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#ofzkucrzks thead, #ofzkucrzks tbody, #ofzkucrzks tfoot, #ofzkucrzks tr, #ofzkucrzks td, #ofzkucrzks th {
+#fsftnogsbs thead, #fsftnogsbs tbody, #fsftnogsbs tfoot, #fsftnogsbs tr, #fsftnogsbs td, #fsftnogsbs th {
   border-style: none;
 }
 
-#ofzkucrzks p {
+#fsftnogsbs p {
   margin: 0;
   padding: 0;
 }
 
-#ofzkucrzks .gt_table {
+#fsftnogsbs .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -808,12 +810,12 @@ Table&nbsp;1: Fixed-Effects Panel Regressions: Average Monthly vs.&nbsp;Single-D
   border-left-color: #D3D3D3;
 }
 
-#ofzkucrzks .gt_caption {
+#fsftnogsbs .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#ofzkucrzks .gt_title {
+#fsftnogsbs .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -825,7 +827,7 @@ Table&nbsp;1: Fixed-Effects Panel Regressions: Average Monthly vs.&nbsp;Single-D
   border-bottom-width: 0;
 }
 
-#ofzkucrzks .gt_subtitle {
+#fsftnogsbs .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -837,7 +839,7 @@ Table&nbsp;1: Fixed-Effects Panel Regressions: Average Monthly vs.&nbsp;Single-D
   border-top-width: 0;
 }
 
-#ofzkucrzks .gt_heading {
+#fsftnogsbs .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -849,13 +851,13 @@ Table&nbsp;1: Fixed-Effects Panel Regressions: Average Monthly vs.&nbsp;Single-D
   border-right-color: #D3D3D3;
 }
 
-#ofzkucrzks .gt_bottom_border {
+#fsftnogsbs .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #5F5F5F;
 }
 
-#ofzkucrzks .gt_col_headings {
+#fsftnogsbs .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #5F5F5F;
@@ -870,7 +872,7 @@ Table&nbsp;1: Fixed-Effects Panel Regressions: Average Monthly vs.&nbsp;Single-D
   border-right-color: #D3D3D3;
 }
 
-#ofzkucrzks .gt_col_heading {
+#fsftnogsbs .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -890,7 +892,7 @@ Table&nbsp;1: Fixed-Effects Panel Regressions: Average Monthly vs.&nbsp;Single-D
   overflow-x: hidden;
 }
 
-#ofzkucrzks .gt_column_spanner_outer {
+#fsftnogsbs .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -902,15 +904,15 @@ Table&nbsp;1: Fixed-Effects Panel Regressions: Average Monthly vs.&nbsp;Single-D
   padding-right: 4px;
 }
 
-#ofzkucrzks .gt_column_spanner_outer:first-child {
+#fsftnogsbs .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#ofzkucrzks .gt_column_spanner_outer:last-child {
+#fsftnogsbs .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#ofzkucrzks .gt_column_spanner {
+#fsftnogsbs .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #5F5F5F;
@@ -922,11 +924,11 @@ Table&nbsp;1: Fixed-Effects Panel Regressions: Average Monthly vs.&nbsp;Single-D
   width: 100%;
 }
 
-#ofzkucrzks .gt_spanner_row {
+#fsftnogsbs .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#ofzkucrzks .gt_group_heading {
+#fsftnogsbs .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -952,7 +954,7 @@ Table&nbsp;1: Fixed-Effects Panel Regressions: Average Monthly vs.&nbsp;Single-D
   text-align: left;
 }
 
-#ofzkucrzks .gt_empty_group_heading {
+#fsftnogsbs .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -967,15 +969,15 @@ Table&nbsp;1: Fixed-Effects Panel Regressions: Average Monthly vs.&nbsp;Single-D
   vertical-align: middle;
 }
 
-#ofzkucrzks .gt_from_md > :first-child {
+#fsftnogsbs .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#ofzkucrzks .gt_from_md > :last-child {
+#fsftnogsbs .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#ofzkucrzks .gt_row {
+#fsftnogsbs .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -994,7 +996,7 @@ Table&nbsp;1: Fixed-Effects Panel Regressions: Average Monthly vs.&nbsp;Single-D
   overflow-x: hidden;
 }
 
-#ofzkucrzks .gt_stub {
+#fsftnogsbs .gt_stub {
   color: #FFFFFF;
   background-color: #5F5F5F;
   font-size: 100%;
@@ -1007,7 +1009,7 @@ Table&nbsp;1: Fixed-Effects Panel Regressions: Average Monthly vs.&nbsp;Single-D
   padding-right: 5px;
 }
 
-#ofzkucrzks .gt_stub_row_group {
+#fsftnogsbs .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1021,15 +1023,15 @@ Table&nbsp;1: Fixed-Effects Panel Regressions: Average Monthly vs.&nbsp;Single-D
   vertical-align: top;
 }
 
-#ofzkucrzks .gt_row_group_first td {
+#fsftnogsbs .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#ofzkucrzks .gt_row_group_first th {
+#fsftnogsbs .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#ofzkucrzks .gt_summary_row {
+#fsftnogsbs .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1039,16 +1041,16 @@ Table&nbsp;1: Fixed-Effects Panel Regressions: Average Monthly vs.&nbsp;Single-D
   padding-right: 5px;
 }
 
-#ofzkucrzks .gt_first_summary_row {
+#fsftnogsbs .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #5F5F5F;
 }
 
-#ofzkucrzks .gt_first_summary_row.thick {
+#fsftnogsbs .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#ofzkucrzks .gt_last_summary_row {
+#fsftnogsbs .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1058,7 +1060,7 @@ Table&nbsp;1: Fixed-Effects Panel Regressions: Average Monthly vs.&nbsp;Single-D
   border-bottom-color: #5F5F5F;
 }
 
-#ofzkucrzks .gt_grand_summary_row {
+#fsftnogsbs .gt_grand_summary_row {
   color: #333333;
   background-color: #D5D5D5;
   text-transform: inherit;
@@ -1068,7 +1070,7 @@ Table&nbsp;1: Fixed-Effects Panel Regressions: Average Monthly vs.&nbsp;Single-D
   padding-right: 5px;
 }
 
-#ofzkucrzks .gt_first_grand_summary_row {
+#fsftnogsbs .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1078,7 +1080,7 @@ Table&nbsp;1: Fixed-Effects Panel Regressions: Average Monthly vs.&nbsp;Single-D
   border-top-color: #5F5F5F;
 }
 
-#ofzkucrzks .gt_last_grand_summary_row_top {
+#fsftnogsbs .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1088,11 +1090,11 @@ Table&nbsp;1: Fixed-Effects Panel Regressions: Average Monthly vs.&nbsp;Single-D
   border-bottom-color: #5F5F5F;
 }
 
-#ofzkucrzks .gt_striped {
+#fsftnogsbs .gt_striped {
   background-color: #F4F4F4;
 }
 
-#ofzkucrzks .gt_table_body {
+#fsftnogsbs .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #5F5F5F;
@@ -1101,7 +1103,7 @@ Table&nbsp;1: Fixed-Effects Panel Regressions: Average Monthly vs.&nbsp;Single-D
   border-bottom-color: #5F5F5F;
 }
 
-#ofzkucrzks .gt_footnotes {
+#fsftnogsbs .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1115,7 +1117,7 @@ Table&nbsp;1: Fixed-Effects Panel Regressions: Average Monthly vs.&nbsp;Single-D
   border-right-color: #D3D3D3;
 }
 
-#ofzkucrzks .gt_footnote {
+#fsftnogsbs .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -1124,7 +1126,7 @@ Table&nbsp;1: Fixed-Effects Panel Regressions: Average Monthly vs.&nbsp;Single-D
   padding-right: 5px;
 }
 
-#ofzkucrzks .gt_sourcenotes {
+#fsftnogsbs .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1138,7 +1140,7 @@ Table&nbsp;1: Fixed-Effects Panel Regressions: Average Monthly vs.&nbsp;Single-D
   border-right-color: #D3D3D3;
 }
 
-#ofzkucrzks .gt_sourcenote {
+#fsftnogsbs .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -1146,72 +1148,72 @@ Table&nbsp;1: Fixed-Effects Panel Regressions: Average Monthly vs.&nbsp;Single-D
   padding-right: 5px;
 }
 
-#ofzkucrzks .gt_left {
+#fsftnogsbs .gt_left {
   text-align: left;
 }
 
-#ofzkucrzks .gt_center {
+#fsftnogsbs .gt_center {
   text-align: center;
 }
 
-#ofzkucrzks .gt_right {
+#fsftnogsbs .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#ofzkucrzks .gt_font_normal {
+#fsftnogsbs .gt_font_normal {
   font-weight: normal;
 }
 
-#ofzkucrzks .gt_font_bold {
+#fsftnogsbs .gt_font_bold {
   font-weight: bold;
 }
 
-#ofzkucrzks .gt_font_italic {
+#fsftnogsbs .gt_font_italic {
   font-style: italic;
 }
 
-#ofzkucrzks .gt_super {
+#fsftnogsbs .gt_super {
   font-size: 65%;
 }
 
-#ofzkucrzks .gt_footnote_marks {
+#fsftnogsbs .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#ofzkucrzks .gt_asterisk {
+#fsftnogsbs .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#ofzkucrzks .gt_indent_1 {
+#fsftnogsbs .gt_indent_1 {
   text-indent: 5px;
 }
 
-#ofzkucrzks .gt_indent_2 {
+#fsftnogsbs .gt_indent_2 {
   text-indent: 10px;
 }
 
-#ofzkucrzks .gt_indent_3 {
+#fsftnogsbs .gt_indent_3 {
   text-indent: 15px;
 }
 
-#ofzkucrzks .gt_indent_4 {
+#fsftnogsbs .gt_indent_4 {
   text-indent: 20px;
 }
 
-#ofzkucrzks .gt_indent_5 {
+#fsftnogsbs .gt_indent_5 {
   text-indent: 25px;
 }
 
-#ofzkucrzks .katex-display {
+#fsftnogsbs .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#ofzkucrzks div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#fsftnogsbs div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>

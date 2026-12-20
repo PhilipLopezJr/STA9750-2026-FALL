@@ -104,11 +104,6 @@ print(p_permits_smooth)
 print(p_cut_smooth)
 print(p_listings_smooth)
 
-ggsave("01_zhvi_ppt.png",     p_zhvi_smooth,     width = 12, height = 6.75, dpi = 300, bg = "white")
-ggsave("02_permits_ppt.png",  p_permits_smooth,  width = 12, height = 6.75, dpi = 300, bg = "white")
-ggsave("03_pricecut_ppt.png", p_cut_smooth,      width = 12, height = 6.75, dpi = 300, bg = "white")
-ggsave("04_listings_ppt.png", p_listings_smooth, width = 12, height = 6.75, dpi = 300, bg = "white")
-
 library(dplyr)
 library(fixest)
 
@@ -122,7 +117,7 @@ model_df <- bps_noaa %>%
     log_zhvi  = log(zhvi) # Using log() lets you interpret coefficients as % changes
   ) %>%
   ungroup()
-glimpse(bps_noaa)
+
 # 2. Run a Two-Way Fixed Effects regression (County + Year-Month fixed effects)
 # Replace 'n_listings' with permits or log_zhvi depending on your outcome
 model_listings <- feols(
@@ -132,4 +127,6 @@ model_listings <- feols(
 
 # 3. Print clean coefficients, standard errors, and p-values
 summary(model_listings)
-
+etable(model_listings, tex = FALSE)
+library(broom)
+tidy(model_listings)

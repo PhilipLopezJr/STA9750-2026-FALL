@@ -7,7 +7,7 @@ library(dplyr)
 zhvi <- read_csv("C:/Desktop/University/Grad/Fall 2026/Software Tools for Data Analysis/Final Project/Data/Zillow_ZHVI (County) .csv", show_col_types = FALSE)
 
 # 2. Pivot YYYY-MM-DD columns longer into separate year and month columns
-zhvi_long <- df |>
+zhvi_long <- zhvi |>
   pivot_longer(
     cols = matches("^\\d{4}-\\d{2}-\\d{2}$"),
     names_to = "date",
@@ -289,4 +289,4 @@ bps_noaa <- bps_sf_monthly |>
     zillow_noaa_monthly,
     by = c("fips", "year", "month")
   )
-glimpse(bps_noaa)
+

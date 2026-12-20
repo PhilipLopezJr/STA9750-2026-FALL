@@ -297,7 +297,7 @@ glimpse(bps_noaa)
 
 I conducted separate time series trend analyses on ZHVI, median price cuts as a percentage, new monthly listings, and new permit contracts—all as individual response variables. The two predictor variables for each analysis were average rainfall and single-day maximums to highlight particular months or seasons for which there were significant precipitation events (i.e., hurricanes, severe storms, tropical depressions, etc.). The data ranges from January 2022 to October 2026, is standardized across each type by z-score transformation and separated by county. The vertical dotted lines on each graph denote named hurricanes that made landfall in that season.
 
-Using the raw data made a very noisy graph, so I smoothed the signal to highlight the general trends. The blue line is average precipitation, the red line is single day maximum precipitation, and the solid black line is the response variable. The changes we would expect to see vary according to the response variable. For ZHVI and new construction permits, we would expect to see an inverse relationship; however, for median price cut and new monthly listings, we would expect to see a positive relationship. These expectations are based on the assumption that climate change is negatively affecting the housing market. However, what we observe for ZHVI, median price cuts, and new construction permits does not align with that assumption. For each of these response variables, the predictors show little to no affect, but there seemed to be a possible pattern in new monthly listings. 
+Using the raw data made a very noisy graph, so I smoothed the signal to highlight the general trends. The blue line is average precipitation, the red line is single day maximum precipitation, and the solid black line is the response variable. The changes we would expect to see vary according to the response variable. For ZHVI and new construction permits, we would expect to see an inverse relationship; however, for median price cut and new monthly listings, we would expect to see a positive relationship. These expectations are based on the assumption that climate change is negatively affecting the housing market.
 
 
 ```{r}
@@ -468,6 +468,11 @@ model_listings <- feols(
 
 
 ```
+
+However, what we observe for ZHVI, median price cuts, and new construction permits does not align with that assumption. For each of these response variables, the predictors show little to no effect, but there seemed to be a possible pattern in new monthly listings. Concurrent with almost every major precipitation event there were slight increases in new monthly listings. Since the visual analysis for the other three response variables proved inconclusive, I ran a panel regression just on new monthly listings vs average rainfall and single-day maximums. 
+
+To account for lag effects, location differences, and seasonality, I added lagged variables and held county and month constant as fixed effect variables. To make sure there were no interaction effects, I ran three different models: one accounting only for average rainfall, one only for single-day maximums, and one for both. For each model, the results showed that average rainfall and single-day maximums have no significant effects on new listings. Taking a look at the p-values shows that each of the coefficients are insignificant (min = 0.363), however the adjusted R^2^ (=0.877) showed that the fixed effects explain a significant amount of the variation in new monthly listings over time. This suggests that seasonality and location differences alone are sufficient to explain the increases in new listings. 
+
 
 
 ```{r}
