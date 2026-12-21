@@ -70,7 +70,6 @@ The type of regression I ran is called a fixed-effect panel regression. Since I 
 Although the results showed no significant effect, we cannot just conclude that the effect is not there. This study had several limitations, namely in scope and range. I only examined three of the twenty-three Gulf Coast counties in Florida and only for a small amount of time. Additionally, I narrowed my focus to just single-family homes; the effects may be more present in commercial properties since that market is more sensitive to increases in cost. Moreover, I only examined one type of climate event; including a greater variety of climate change effects may make the relationships more significant. All of the limitations in this study become considerations for further exploration in future studies. As I mentioned in the introduction to this report, there is already a foundation of research that supports the notion that climate change is affecting real estate. The goal for additional research should not be just for the sake of curiosity, but to find solutions for a potentially at-risk real estate market. 
 
 
-
 ## ***For a more in-depth technical analysis [CLICK HERE](https://philiplopezjr.github.io/STA9750-2026-FALL/individual_report.html)***
 
 
