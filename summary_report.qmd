@@ -24,7 +24,8 @@ Beachfront properties in Long Beach, CA (2026). Photo: Allen J. Schaben/TNS
 I was born and raised in New York City, then later lived for a long time in Florida, and I also have family in Puerto Rico. Needless to say, I have an intimate and personal relationship with climate change. Over the past twenty years, I’ve seen numerous major storms affect those three areas.  In 2012, New York City was devastated by hurricane Sandy, which flooded many urban areas and caused billions of dollars in damage. Since then, New York City has seen the highest frequency of flooding in its history. Since 2005, Florida has experienced three multi-hurricane seasons which wreaked havoc on both coastal and inland areas, resulting in multi-billion-dollar damage all over the state. In 2017, Puerto Rico was struck by two major hurricanes in one season and then was struck by another just a few years later in 2022. These three hurricanes resulted in thousands of deaths, destroyed or damaged millions of homes, and caused significant infrastructural upheaval that still affects people living on the island today. 
 
 
-{{< video https://youtube.com/shorts/N1YrTSivX0A?si=l_qeB48YmjZ1qom6 >}}
+{{< video https://youtube.com width="315" height="560" title="NYC Overwhelmed by Superstorm Sandy" >}}
+
 
 
 
