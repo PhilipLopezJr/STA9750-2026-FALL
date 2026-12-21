@@ -166,7 +166,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h2 class="anchored" data-anchor-id="introduction">Introduction</h2>
 <p>Anthropogenic climate change is a well-established phenomenon supported by decades of research. By some estimates, human-driven climate change is responsible for the loss of around <a href="https://onlinelibrary.wiley.com/doi/full/10.1111/brv.12816">7.5% to 13% of all known species</a> and <a href="https://www.nature.com/articles/s41598-018-30904-w">28,000 square kilometers</a> of eroded coastal land. Considering the increasing threat of land and biodiversity loss, one could intuit there should be some measure of economic impact on sectors like real estate. A study published in 2020 by the <a href="https://www.nber.org/system/files/working_papers/w27930/w27930.pdf">National Bureau of Economic Research</a> showed that sales volume and sales discounts have been negatively affected in Florida Coastal areas that have been most impacted by climate change. A study published just one year later by the <a href="https://uhero.hawaii.edu/wp-content/uploads/2021/05/UHEROwp2102.pdf">University of Hawai’i Economic Research Organization</a> showed that properties in Long Island, New York are appreciating slower than properties less exposed to climate effects. Both of these findings are supported by a more recent 2025 climate risk analysis done by <a href="https://firststreet.org/research-library/property-prices-in-peril">First Street</a>, showing that the accelerating rate of climate change has exposed the US real estate market to a potential <em>$1.47 trillion-dollar loss in value within the next thirty years.</em></p>
 <p>For this project, my task was to find an interesting analytical question, source data for that question, run an analysis using R, and present my results in the form of a Quarto document rendered to html format to form this website. Because Florida’s coastline is more exposed to hurricanes and the effects of increased rainfall due to the accelerating rate of climate change, I thought it should provide ample data for this study. The overarching question that I landed on was: <strong>Is climate change affecting real estate in Florida’s Gulf Coast?</strong> The specific questions I wanted to ask were: since 2022, how has increased rainfall affected (a) new listings, (b) property values, (c) new construction permits, and (d) price cuts among single-family homes? The primary sources of data I used were Zillow, the National Oceanic and Atmospheric Administration (NOAA), and the US Census Bureau Building Permit Survey (BPS). The three counties I focused on were Bay County, Pinellas County, and Collier County, since these respectively cover northern, central, and southern portions of the coast.</p>
-<p>One of the primary motivations for this analysis stems from an interview I saw many years ago from a Q&amp;A session hosted by <a href="https://www.youtube.com/watch?v=X-y3-QS72QY"><em>London Real</em></a>, featuring billionaire Dan Peña. His stance on climate change was one of avid denial and his reasoning was simple: if climate change is real, why are developers still investing in the Florida Coast and beachfront property? I remember being simultaneously baffled at the ridiculousness of the argument (given the wealth of evidence that supports anthropogenic climate change) and impressed by the simplicity of the logic. Recalling this conversation made me wonder: why <em>are</em> people investing in coastal properties, if the data shows those properties will be worthless in a few decades? Does the financial benefit still outweigh the rising costs of maintenance? Is the real estate market being influenced by the increased frequency of flooding events or are people just accepting it as the new normal?</p>
+<p>One of the primary motivations for this analysis stems from an interview I saw many years ago from a Q&amp;A session hosted by <a href="https://www.youtube.com/watch?v=X-y3-QS72QY"><em>London Real</em></a>, featuring billionaire Dan Peña. His stance on climate change was one of avid denial and his reasoning was simple: if climate change is real, why are developers still investing in the Florida Coast and beachfront property? I remember being simultaneously baffled at the ridiculousness of the argument (given the wealth of evidence that supports anthropogenic climate change) and impressed by the simplicity of the logic. Recalling this conversation made me wonder: why <em>are</em> people investing in coastal properties, if the data shows those properties will be worthless in a few decades? Does the financial benefit still outweigh the rising costs of maintenance? Is the real estate market being influenced by the increased frequency of flooding events or are people just accepting it as the new normal? With these many questions in mind, let’s examine the data.</p>
 </section>
 <section id="data-acquisition-and-preparation" class="level2">
 <h2 class="anchored" data-anchor-id="data-acquisition-and-preparation">Data Acquisition and Preparation</h2>
@@ -702,23 +702,23 @@ Table&nbsp;1: Fixed-Effects Panel Regressions: Average Monthly vs.&nbsp;Single-D
 </figcaption>
 <div aria-describedby="tbl-listings-weather-models-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<div id="qqtpgzkvjw" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#qqtpgzkvjw table {
+<div id="fciknjesvm" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#fciknjesvm table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#qqtpgzkvjw thead, #qqtpgzkvjw tbody, #qqtpgzkvjw tfoot, #qqtpgzkvjw tr, #qqtpgzkvjw td, #qqtpgzkvjw th {
+#fciknjesvm thead, #fciknjesvm tbody, #fciknjesvm tfoot, #fciknjesvm tr, #fciknjesvm td, #fciknjesvm th {
   border-style: none;
 }
 
-#qqtpgzkvjw p {
+#fciknjesvm p {
   margin: 0;
   padding: 0;
 }
 
-#qqtpgzkvjw .gt_table {
+#fciknjesvm .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -744,12 +744,12 @@ Table&nbsp;1: Fixed-Effects Panel Regressions: Average Monthly vs.&nbsp;Single-D
   border-left-color: #D3D3D3;
 }
 
-#qqtpgzkvjw .gt_caption {
+#fciknjesvm .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#qqtpgzkvjw .gt_title {
+#fciknjesvm .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -761,7 +761,7 @@ Table&nbsp;1: Fixed-Effects Panel Regressions: Average Monthly vs.&nbsp;Single-D
   border-bottom-width: 0;
 }
 
-#qqtpgzkvjw .gt_subtitle {
+#fciknjesvm .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -773,7 +773,7 @@ Table&nbsp;1: Fixed-Effects Panel Regressions: Average Monthly vs.&nbsp;Single-D
   border-top-width: 0;
 }
 
-#qqtpgzkvjw .gt_heading {
+#fciknjesvm .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -785,13 +785,13 @@ Table&nbsp;1: Fixed-Effects Panel Regressions: Average Monthly vs.&nbsp;Single-D
   border-right-color: #D3D3D3;
 }
 
-#qqtpgzkvjw .gt_bottom_border {
+#fciknjesvm .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #5F5F5F;
 }
 
-#qqtpgzkvjw .gt_col_headings {
+#fciknjesvm .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #5F5F5F;
@@ -806,7 +806,7 @@ Table&nbsp;1: Fixed-Effects Panel Regressions: Average Monthly vs.&nbsp;Single-D
   border-right-color: #D3D3D3;
 }
 
-#qqtpgzkvjw .gt_col_heading {
+#fciknjesvm .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -826,7 +826,7 @@ Table&nbsp;1: Fixed-Effects Panel Regressions: Average Monthly vs.&nbsp;Single-D
   overflow-x: hidden;
 }
 
-#qqtpgzkvjw .gt_column_spanner_outer {
+#fciknjesvm .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -838,15 +838,15 @@ Table&nbsp;1: Fixed-Effects Panel Regressions: Average Monthly vs.&nbsp;Single-D
   padding-right: 4px;
 }
 
-#qqtpgzkvjw .gt_column_spanner_outer:first-child {
+#fciknjesvm .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#qqtpgzkvjw .gt_column_spanner_outer:last-child {
+#fciknjesvm .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#qqtpgzkvjw .gt_column_spanner {
+#fciknjesvm .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #5F5F5F;
@@ -858,11 +858,11 @@ Table&nbsp;1: Fixed-Effects Panel Regressions: Average Monthly vs.&nbsp;Single-D
   width: 100%;
 }
 
-#qqtpgzkvjw .gt_spanner_row {
+#fciknjesvm .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#qqtpgzkvjw .gt_group_heading {
+#fciknjesvm .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -888,7 +888,7 @@ Table&nbsp;1: Fixed-Effects Panel Regressions: Average Monthly vs.&nbsp;Single-D
   text-align: left;
 }
 
-#qqtpgzkvjw .gt_empty_group_heading {
+#fciknjesvm .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -903,15 +903,15 @@ Table&nbsp;1: Fixed-Effects Panel Regressions: Average Monthly vs.&nbsp;Single-D
   vertical-align: middle;
 }
 
-#qqtpgzkvjw .gt_from_md > :first-child {
+#fciknjesvm .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#qqtpgzkvjw .gt_from_md > :last-child {
+#fciknjesvm .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#qqtpgzkvjw .gt_row {
+#fciknjesvm .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -930,7 +930,7 @@ Table&nbsp;1: Fixed-Effects Panel Regressions: Average Monthly vs.&nbsp;Single-D
   overflow-x: hidden;
 }
 
-#qqtpgzkvjw .gt_stub {
+#fciknjesvm .gt_stub {
   color: #FFFFFF;
   background-color: #5F5F5F;
   font-size: 100%;
@@ -943,7 +943,7 @@ Table&nbsp;1: Fixed-Effects Panel Regressions: Average Monthly vs.&nbsp;Single-D
   padding-right: 5px;
 }
 
-#qqtpgzkvjw .gt_stub_row_group {
+#fciknjesvm .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -957,15 +957,15 @@ Table&nbsp;1: Fixed-Effects Panel Regressions: Average Monthly vs.&nbsp;Single-D
   vertical-align: top;
 }
 
-#qqtpgzkvjw .gt_row_group_first td {
+#fciknjesvm .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#qqtpgzkvjw .gt_row_group_first th {
+#fciknjesvm .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#qqtpgzkvjw .gt_summary_row {
+#fciknjesvm .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -975,16 +975,16 @@ Table&nbsp;1: Fixed-Effects Panel Regressions: Average Monthly vs.&nbsp;Single-D
   padding-right: 5px;
 }
 
-#qqtpgzkvjw .gt_first_summary_row {
+#fciknjesvm .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #5F5F5F;
 }
 
-#qqtpgzkvjw .gt_first_summary_row.thick {
+#fciknjesvm .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#qqtpgzkvjw .gt_last_summary_row {
+#fciknjesvm .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -994,7 +994,7 @@ Table&nbsp;1: Fixed-Effects Panel Regressions: Average Monthly vs.&nbsp;Single-D
   border-bottom-color: #5F5F5F;
 }
 
-#qqtpgzkvjw .gt_grand_summary_row {
+#fciknjesvm .gt_grand_summary_row {
   color: #333333;
   background-color: #D5D5D5;
   text-transform: inherit;
@@ -1004,7 +1004,7 @@ Table&nbsp;1: Fixed-Effects Panel Regressions: Average Monthly vs.&nbsp;Single-D
   padding-right: 5px;
 }
 
-#qqtpgzkvjw .gt_first_grand_summary_row {
+#fciknjesvm .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1014,7 +1014,7 @@ Table&nbsp;1: Fixed-Effects Panel Regressions: Average Monthly vs.&nbsp;Single-D
   border-top-color: #5F5F5F;
 }
 
-#qqtpgzkvjw .gt_last_grand_summary_row_top {
+#fciknjesvm .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1024,11 +1024,11 @@ Table&nbsp;1: Fixed-Effects Panel Regressions: Average Monthly vs.&nbsp;Single-D
   border-bottom-color: #5F5F5F;
 }
 
-#qqtpgzkvjw .gt_striped {
+#fciknjesvm .gt_striped {
   background-color: #F4F4F4;
 }
 
-#qqtpgzkvjw .gt_table_body {
+#fciknjesvm .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #5F5F5F;
@@ -1037,7 +1037,7 @@ Table&nbsp;1: Fixed-Effects Panel Regressions: Average Monthly vs.&nbsp;Single-D
   border-bottom-color: #5F5F5F;
 }
 
-#qqtpgzkvjw .gt_footnotes {
+#fciknjesvm .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1051,7 +1051,7 @@ Table&nbsp;1: Fixed-Effects Panel Regressions: Average Monthly vs.&nbsp;Single-D
   border-right-color: #D3D3D3;
 }
 
-#qqtpgzkvjw .gt_footnote {
+#fciknjesvm .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -1060,7 +1060,7 @@ Table&nbsp;1: Fixed-Effects Panel Regressions: Average Monthly vs.&nbsp;Single-D
   padding-right: 5px;
 }
 
-#qqtpgzkvjw .gt_sourcenotes {
+#fciknjesvm .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1074,7 +1074,7 @@ Table&nbsp;1: Fixed-Effects Panel Regressions: Average Monthly vs.&nbsp;Single-D
   border-right-color: #D3D3D3;
 }
 
-#qqtpgzkvjw .gt_sourcenote {
+#fciknjesvm .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -1082,72 +1082,72 @@ Table&nbsp;1: Fixed-Effects Panel Regressions: Average Monthly vs.&nbsp;Single-D
   padding-right: 5px;
 }
 
-#qqtpgzkvjw .gt_left {
+#fciknjesvm .gt_left {
   text-align: left;
 }
 
-#qqtpgzkvjw .gt_center {
+#fciknjesvm .gt_center {
   text-align: center;
 }
 
-#qqtpgzkvjw .gt_right {
+#fciknjesvm .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#qqtpgzkvjw .gt_font_normal {
+#fciknjesvm .gt_font_normal {
   font-weight: normal;
 }
 
-#qqtpgzkvjw .gt_font_bold {
+#fciknjesvm .gt_font_bold {
   font-weight: bold;
 }
 
-#qqtpgzkvjw .gt_font_italic {
+#fciknjesvm .gt_font_italic {
   font-style: italic;
 }
 
-#qqtpgzkvjw .gt_super {
+#fciknjesvm .gt_super {
   font-size: 65%;
 }
 
-#qqtpgzkvjw .gt_footnote_marks {
+#fciknjesvm .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#qqtpgzkvjw .gt_asterisk {
+#fciknjesvm .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#qqtpgzkvjw .gt_indent_1 {
+#fciknjesvm .gt_indent_1 {
   text-indent: 5px;
 }
 
-#qqtpgzkvjw .gt_indent_2 {
+#fciknjesvm .gt_indent_2 {
   text-indent: 10px;
 }
 
-#qqtpgzkvjw .gt_indent_3 {
+#fciknjesvm .gt_indent_3 {
   text-indent: 15px;
 }
 
-#qqtpgzkvjw .gt_indent_4 {
+#fciknjesvm .gt_indent_4 {
   text-indent: 20px;
 }
 
-#qqtpgzkvjw .gt_indent_5 {
+#fciknjesvm .gt_indent_5 {
   text-indent: 25px;
 }
 
-#qqtpgzkvjw .katex-display {
+#fciknjesvm .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#qqtpgzkvjw div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#fciknjesvm div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -1263,7 +1263,8 @@ Table&nbsp;1: Fixed-Effects Panel Regressions: Average Monthly vs.&nbsp;Single-D
 </section>
 <section id="concluding-remarks" class="level2">
 <h2 class="anchored" data-anchor-id="concluding-remarks">Concluding Remarks</h2>
-<p>These results showed that extreme precipitation events have no significant effect on ZHVI, median price cuts, new construction permits, or new listings. However, that doesn’t necessarily mean climate change is not affecting real estate in the Florida Gulf Coast. There were several limitations to this study: (1) the data was limited to a very short period of time, (2) the predictors only accounted for the effects of rain and excluded erosion, wind, heat index, and other climatological shifts, (3) the response variables were limited to single-family homes, and (4) the scope was limited to only three counties. Considering that Florida’s Gulf Coast has <a href="https://floridadep.gov/sites/default/files/CPI-coastal-Florida-map.pdf">twenty-three counties</a>, additional study would benefit from analysis of a greater portion of the coast. Expanding the scope of the response variables to include other types of real estate (i.e.&nbsp;commercial, industrial, agricultural, etc.) would add nuance to the overarching question since real estate demand pressures differ between types. Also, adding different types of climatological shifts would present a more comprehensive perspective on the multi-level effects of climate change. Finally, increasing the range to a decadal or multi-decadal level would help smooth out short-term effects and allow for more precise analysis on the slow, long-term process that is climate change.</p>
+<p>These results showed that extreme precipitation events have no significant effect on ZHVI, median price cuts, new construction permits, or new listings. However, that doesn’t necessarily mean climate change is not affecting real estate in the Florida Gulf Coast. There’s a possibility that climate change is affecting real estate in concrete ways, but not affecting the real estate <em>market</em> in terms of demand. For instance, as climate events increase in frequency, one would expect property damage and insurance claims to increase in response, therefore increasing property insurance premiums and maintenance costs. However, due to the appeal of coastal property and ever-increasing population in Florida, increased premiums and frequency of extreme precipitation events may not have enough power to discourage the market. There were also several limitations to this study: (1) the data was limited to a very short period of time, (2) the predictors only accounted for the effects of rain and excluded erosion, wind, heat index, and other climatological shifts, (3) the response variables were limited to single-family homes, and (4) the scope was limited to only three counties.</p>
+<p>Considering that Florida’s Gulf Coast has <a href="https://floridadep.gov/sites/default/files/CPI-coastal-Florida-map.pdf">twenty-three counties</a>, additional study would benefit from analysis of a greater portion of the coast. Expanding the scope of the response variables to include other types of real estate (i.e.&nbsp;commercial, industrial, agricultural, etc.) would add nuance to the overarching question since real estate demand pressures differ between types. Also, adding different types of climatological shifts would present a more comprehensive perspective on the multi-level effects of climate change. Finally, increasing the range to a decadal or multi-decadal level would help smooth out short-term effects and allow for more precise analysis on the slow, long-term process that is climate change.</p>
 <div class="callout callout-style-default callout-note callout-titled" title="AI Usage Statement">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
