@@ -37,6 +37,6 @@ The data sources I explored were from [Zillow](https://www.zillow.com/research/d
 ## Analysis
 First, I conducted a visual analysis using a time series to see if there were any noticeable patterns between each of the real estate metrics and the monthly precipitation values. If climate change is negatively affecting real estate, we would expect that ZHVI and new construction permits would decrease as precipitation values increase. On the other hand, for new monthly listings and median price cuts, we would expect increases where precipitation values increase. The following graphs show how the observed data behave. 
 
-![Figure 1: ZHVI vs Precipitation](C:\Users\18135\OneDrive - The City University of New York\Documents\STA9750-2026-FALL\01_zhvi_ppt.png"){fig-alt="Description for screen readers"}
+![Figure 1: ZHVI vs Precipitation](C:\Users\18135\OneDrive - The City University of New York\Documents\STA9750-2026-FALL\01_zhvi_ppt.png){fig-alt="Description for screen readers"}
 
 ## Findings
