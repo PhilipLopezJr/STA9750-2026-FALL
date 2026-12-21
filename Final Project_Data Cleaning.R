@@ -26,7 +26,7 @@ glimpse(zhvi_long)
 #Median Price Cut by Percentage****************************
 
 # 1. Read the Zillow Median Price Cut CSV
-price_cut <- read_csv("C:/Desktop/University/Grad/Fall 2026/Software Tools for Data Analysis/Final Project/Data/Zillow_Median Price Cut (pct).csv", show_col_types = FALSE)
+price_cut <- read_csv("C:/Users/18135/OneDrive - The City University of New York/Documents/STA9750-2026-FALL/data/finalproject/Zillow_Median Price Cut (pct).csv", show_col_types = FALSE)
 
 # 2. Pivot YYYY-MM-DD columns longer and extract year and month
 price_cut_long <- price_cut |>
@@ -49,7 +49,7 @@ glimpse(price_cut_long)
 #New Monthly Listings****************************
 
 # 1. Read the New Monthly Listings CSV
-listings <- read_csv("C:/Desktop/University/Grad/Fall 2026/Software Tools for Data Analysis/Final Project/Data/Zillow_SFR Monthly Listings.csv", show_col_types = FALSE)
+listings <- read_csv("C:/Users/18135/OneDrive - The City University of New York/Documents/STA9750-2026-FALL/data/finalproject/Zillow_SFR Monthly Listings.csv", show_col_types = FALSE)
 
 # 2. Pivot YYYY-MM-DD columns longer and extract year and month
 listings_long <- listings |>
@@ -108,9 +108,9 @@ zillow <- zhvi_keyed |>
 
 glimpse(zillow)
 
-noaa_collier <- read_csv("C:/Desktop/University/Grad/Fall 2026/Software Tools for Data Analysis/Final Project/Data/NOAA_Collier County.csv", show_col_types = FALSE)
-noaa_bay <- read_csv("C:/Desktop/University/Grad/Fall 2026/Software Tools for Data Analysis/Final Project/Data/NOAA_Bay County.csv", show_col_types = FALSE)
-noaa_pinellas <- read_csv("C:/Desktop/University/Grad/Fall 2026/Software Tools for Data Analysis/Final Project/Data/NOAA_Pinellas County.csv", show_col_types = FALSE)
+noaa_collier <- read_csv("C:/Users/18135/OneDrive - The City University of New York/Documents/STA9750-2026-FALL/data/finalproject/NOAA_Collier County.csv", show_col_types = FALSE)
+noaa_bay <- read_csv("C:/Users/18135/OneDrive - The City University of New York/Documents/STA9750-2026-FALL/data/finalproject/NOAA_Bay County.csv", show_col_types = FALSE)
+noaa_pinellas <- read_csv("C:/Users/18135/OneDrive - The City University of New York/Documents/STA9750-2026-FALL/data/finalproject/NOAA_Pinellas County.csv", show_col_types = FALSE)
 
 glimpse(noaa_collier)
 glimpse(noaa_bay)

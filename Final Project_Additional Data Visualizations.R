@@ -113,3 +113,6 @@ bind_rows(coef_table, gof_table) |>
     source_note = "Note: OLS estimates with county and calendar-month fixed effects. Standard errors in parentheses; p-values in brackets. * p < 0.05, ** p < 0.01, *** p < 0.001."
   ) |>
   opt_stylize(style = 1, color = "gray")
+
+
+
