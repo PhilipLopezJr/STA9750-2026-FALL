@@ -158,31 +158,39 @@ Figure&nbsp;1: Beachfront properties in Long Beach, CA (2026). Photo: Allen J. S
 </section>
 <section id="analysis" class="level2">
 <h2 class="anchored" data-anchor-id="analysis">Analysis</h2>
-<p>First, I conducted a visual analysis using a time series to see if there were any noticeable patterns between each of the real estate metrics and the monthly precipitation values. If climate change is negatively affecting real estate, we would expect that ZHVI and new construction permits would decrease as precipitation values increase. On the other hand, for new monthly listings and median price cuts, we would expect increases where precipitation values increase. The following graphs show how the observed data behave.</p>
+<p>First, I conducted a visual analysis using a time series to see if there were any noticeable patterns between each of the real estate metrics and the monthly precipitation values. If climate change is negatively affecting real estate, we would expect that ZHVI and new construction permits would decrease as precipitation values increase. On the other hand, for new monthly listings and median price cuts, we would expect increases where precipitation values increase. The following graphs show how the observed data behave. I’ve marked hurricane landfalls with vertical dotted lines for easy identification of particularly extreme precipitation events.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="01_zhvi_ppt.png" class="img-fluid figure-img" alt="ZHVI vs Precipitation (2022-2026)"></p>
 <figcaption>Figure 1: ZHVI vs Precipitation</figcaption>
 </figure>
 </div>
+<p>In this graph, we can see that ZHVI does not seem to react consistently to precipitation and when it does, it is very weak. For instance, the hurricane of ’23 in Pinellas County is associated with virtually no change in ZHVI.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="02_permits_ppt.png" class="img-fluid figure-img" alt="New Construction Permits vs Precipitation (2022-2026)"></p>
 <figcaption>Figure 2: Permits vs Precipitation</figcaption>
 </figure>
 </div>
+<p>In this graph, we also see no clear pattern or consistent relationship between new permits and precipitation. In fact, there are a few seasons in each county where we see exactly the opposite of what would be expected.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="03_pricecut_ppt.png" class="img-fluid figure-img" alt="Median Price Cuts vs Precipitation (2022-2026)"></p>
 <figcaption>Figure 3: Price Cuts vs Precipitation</figcaption>
 </figure>
 </div>
+<p>Again, in this graph, there is very little to suggest any association between median price cut and precipitation. The trends seem almost entirely independent.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="04_listings_ppt.png" class="img-fluid figure-img" alt="New Monthly listings vs Precipitation (2022-2026)"></p>
 <figcaption>Figure 4: Listings vs Precipitation</figcaption>
 </figure>
 </div>
+<p>However, this graph shows a possible consistent pattern of expected behavior! Looking at each of the major peaks in precipitation, we see a weak, but mostly positive trend in new monthly listings. Since this is the only visual analysis that yielded a possible signal, I ran a regression analysis to determine if the signal was significant.</p>
+</section>
+<section id="findings" class="level2">
+<h2 class="anchored" data-anchor-id="findings">Findings</h2>
+<p>The type of regression I ran is called a fixed-effect panel regression. Since I needed to account for the possible lag effects of precipitation on new listings, I added a lagged variable to the model. I also needed to control for seasonality and location as fixed effects, so I added county and month as constants in the model. Finally, to control for overlapping effects, I ran the regression on three different models. Model 1 is just average precipitation, Model 2 is just single-day maximums, and Model 3 is both types of precipitation together. As you can see below, the results proved insignificant. All of the p-values are greater than the standard level of significance, which is 0.05. However, the adjusted R<sup>2</sup> shows a high value. What that indicates is that county and month are contributing a significant amount of explanatory power to the model, meaning location and seasonality are sufficient to explain the trends we observe in new listings.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="model_table.png" class="img-fluid figure-img" alt="Three-column regression table comparing fixed-effects panel models for home values, active listings, and building permits."></p>
@@ -190,8 +198,26 @@ Figure&nbsp;1: Beachfront properties in Long Beach, CA (2026). Photo: Allen J. S
 </figure>
 </div>
 </section>
-<section id="findings" class="level2">
-<h2 class="anchored" data-anchor-id="findings">Findings</h2>
+<section id="for-a-more-in-depth-technical-analysis-click-here" class="level2">
+<h2 class="anchored" data-anchor-id="for-a-more-in-depth-technical-analysis-click-here"><strong><em>For a more in-depth technical analysis <a href="https://philiplopezjr.github.io/STA9750-2026-FALL/individual_report.html">CLICK HERE</a></em></strong></h2>
+<div class="callout callout-style-default callout-note callout-titled" title="AI Usage Statement">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>AI Usage Statement
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Google Gemini was used to help write some of the code in this project, but all non-code text was created without the use of any Generative AI tools.</p>
+</div>
+</div>
+</div>
+<hr>
+<p>This work ©2026 by Philip Lopez Jr was initially prepared as the Course Project for STA 9750 at Baruch College. More details about this course can be found at <a href="https://michael-weylandt.com/STA9750">the course site</a> and instructions for this assignment can be found at <a href="https://michael-weylandt.com/STA9750/project.html">Course Project</a></p>
 
 
 </section>

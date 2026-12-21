@@ -35,21 +35,53 @@ Considering the massive cost in lives, security, stability, and property damage,
 The data sources I explored were from [Zillow](https://www.zillow.com/research/data/), the US Census Bureau Building Permit Survey ([BPS]( https://www.census.gov/construction/bps/index.html)), and the National Oceanic and Atmospheric Administration ([NOAA](https://www.ncei.noaa.gov/cdo-web/search)). I wanted to simplify the process, so I restricted my search to data regarding single-family homes. From Zillow, I used monthly data on their proprietary home value index called ZHVI, median price cuts as a percentage, and new listings. From BPS, I used monthly data on new building permits by raw count and for NOAA I used data on average monthly precipitation and single-day maximums both in inches. I originally wanted to explore a longer date range, somewhere in the ballpark of ten to twenty years; however, the BPS data was limited to just four years, so I ended up restricting the analysis to 2022-2026. Also, since the data were in different values, I had to standardize them using a z-score transformation, which essentially just shows the movement of the data above and below the average.   
 
 ## Analysis
-First, I conducted a visual analysis using a time series to see if there were any noticeable patterns between each of the real estate metrics and the monthly precipitation values. If climate change is negatively affecting real estate, we would expect that ZHVI and new construction permits would decrease as precipitation values increase. On the other hand, for new monthly listings and median price cuts, we would expect increases where precipitation values increase. The following graphs show how the observed data behave. 
+First, I conducted a visual analysis using a time series to see if there were any noticeable patterns between each of the real estate metrics and the monthly precipitation values. If climate change is negatively affecting real estate, we would expect that ZHVI and new construction permits would decrease as precipitation values increase. On the other hand, for new monthly listings and median price cuts, we would expect increases where precipitation values increase. The following graphs show how the observed data behave. I’ve marked hurricane landfalls with vertical dotted lines for easy identification of particularly extreme precipitation events. 
 
 
 ![Figure 1: ZHVI vs Precipitation](01_zhvi_ppt.png){fig-alt="ZHVI vs Precipitation (2022-2026)"}
 
 
+In this graph, we can see that ZHVI does not seem to react consistently to precipitation and when it does, it is very weak. For instance, the hurricane of ’23 in Pinellas County is associated with virtually no change in ZHVI. 
+
 ![Figure 2: Permits vs Precipitation](02_permits_ppt.png){fig-alt="New Construction Permits vs Precipitation (2022-2026)"}
+
+
+In this graph, we also see no clear pattern or consistent relationship between new permits and precipitation. In fact, there are a few seasons in each county where we see exactly the opposite of what would be expected. 
 
 
 ![Figure 3: Price Cuts vs Precipitation](03_pricecut_ppt.png){fig-alt="Median Price Cuts vs Precipitation (2022-2026)"}
 
 
+Again, in this graph, there is very little to suggest any association between median price cut and precipitation. The trends seem almost entirely independent. 
+
+
 ![Figure 4: Listings vs Precipitation](04_listings_ppt.png){fig-alt="New Monthly listings vs Precipitation (2022-2026)"}
+
+
+However, this graph shows a possible consistent pattern of expected behavior! Looking at each of the major peaks in precipitation, we see a weak, but mostly positive trend in new monthly listings. Since this is the only visual analysis that yielded a possible signal, I ran a regression analysis to determine if the signal was significant.
+
+
+## Findings
+The type of regression I ran is called a fixed-effect panel regression. Since I needed to account for the possible lag effects of precipitation on new listings, I added a lagged variable to the model. I also needed to control for seasonality and location as fixed effects, so I added county and month as constants in the model. Finally, to control for overlapping effects, I ran the regression on three different models. Model 1 is just average precipitation, Model 2 is just single-day maximums, and Model 3 is both types of precipitation together. As you can see below, the results proved insignificant. All of the p-values are greater than the standard level of significance, which is 0.05. However, the adjusted R^2^ shows a high value. What that indicates is that county and month are contributing a significant amount of explanatory power to the model, meaning location and seasonality are sufficient to explain the trends we observe in new listings. 
 
 
 ![Fixed-Effects Panel Regression Results Across Housing Outcomes](model_table.png){fig-alt="Three-column regression table comparing fixed-effects panel models for home values, active listings, and building permits."}
 
-## Findings
+
+
+
+
+## ***For a more in-depth technical analysis [CLICK HERE](https://philiplopezjr.github.io/STA9750-2026-FALL/individual_report.html)***
+
+
+::: {.callout-note title="AI Usage Statement" collapse="true"}
+
+Google Gemini was used to help write some of the code in this project, but all non-code text was created without the use of any Generative AI tools. 
+
+:::
+------------------------------------------------------------------------
+
+This work ©2026 by Philip Lopez Jr was initially prepared as the Course Project for STA 9750 at Baruch College. More details about this course can be found at
+[the course site](https://michael-weylandt.com/STA9750) and instructions for
+this assignment can be found at 
+[Course Project](https://michael-weylandt.com/STA9750/project.html)
