@@ -408,48 +408,18 @@ p_listings_smooth <- plot_hurricane_zscore_smooth(
 ```
 
 
+::: {.column-screen-inset}
 <iframe 
   src="https://philiplopezjr.shinyapps.io/fl-gulf-coast-climate-housing/" 
   width="100%" 
-  height="850px" 
+  height="1000px" 
   style="border: 1px solid #586e75; border-radius: 6px;"
   loading="lazy">
 </iframe>
 
 
 [Open Dashboard in Full Screen](https://philiplopezjr.shinyapps.io/fl-gulf-coast-climate-housing/)
-
-```{r}
-#| label: fig-zhvi
-#| fig-cap: "Smoothed Zillow Home Value Index (ZHVI) vs. monthly precipitation across Bay, Collier, and Pinellas counties (2022–2026)."
-#| message: false
-#| warning: false
-print(p_zhvi_smooth)
-```
-
-```{r}
-#| label: fig-permits
-#| fig-cap: "Smoothed New Construction Permits vs. monthly precipitation across Bay, Collier, and Pinellas counties (2022–2026)."
-#| message: false
-#| warning: false
-print(p_permits_smooth)
-```
-
-```{r}
-#| label: fig-cut
-#| fig-cap: "Smoothed Median Price Cut (%) vs. monthly precipitation across Bay, Collier, and Pinellas counties (2022–2026)."
-#| message: false
-#| warning: false
-print(p_cut_smooth)
-```
-
-```{r}
-#| label: fig-listings
-#| fig-cap: "Smoothed New Listings vs. monthly precipitation across Bay, Collier, and Pinellas counties (2022–2026)."
-#| message: false
-#| warning: false
-print(p_listings_smooth)
-```
+::: 
 
 
 ```{r}
