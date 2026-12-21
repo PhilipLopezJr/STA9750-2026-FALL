@@ -49,4 +49,7 @@ First, I conducted a visual analysis using a time series to see if there were an
 
 ![Figure 4: Listings vs Precipitation](04_listings_ppt.png){fig-alt="New Monthly listings vs Precipitation (2022-2026)"}
 
+
+![Fixed-Effects Panel Regression Results Across Housing Outcomes](model_table.png){fig-alt="Three-column regression table comparing fixed-effects panel models for home values, active listings, and building permits."}
+
 ## Findings
