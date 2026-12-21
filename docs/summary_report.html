@@ -154,15 +154,33 @@ Figure&nbsp;1: Beachfront properties in Long Beach, CA (2026). Photo: Allen J. S
 </section>
 <section id="data" class="level2">
 <h2 class="anchored" data-anchor-id="data">Data</h2>
-<p>The data sources I explored were from <a href="https://www.zillow.com/research/data/">Zillow</a>, the US Census Bureau Building Permit Survey (<a href="https://www.census.gov/construction/bps/index.html">BPS</a>), and the National Oceanic and Atmospheric Administration (<a href="https://www.ncei.noaa.gov/cdo-web/search">NOAA</a>). From Zillow, I used data on their proprietary home value index called ZHVI, median price cuts as a percentage, and new listings per month. From BPS, I used data on new building permits by raw count and for NOAA I used data on average monthly precipitation and single-day maximums both in inches. I originally wanted to explore a longer date range, somewhere in the ballpark of ten to twenty years; however, the BPS data was limited to just four years, so I ended up restricting the analysis to 2022-2026. Also, since the data were in different values, I had to standardize them using a z-score transformation, which essentially just shows the movement of the data above and below the average.</p>
+<p>The data sources I explored were from <a href="https://www.zillow.com/research/data/">Zillow</a>, the US Census Bureau Building Permit Survey (<a href="https://www.census.gov/construction/bps/index.html">BPS</a>), and the National Oceanic and Atmospheric Administration (<a href="https://www.ncei.noaa.gov/cdo-web/search">NOAA</a>). I wanted to simplify the process, so I restricted my search to data regarding single-family homes. From Zillow, I used monthly data on their proprietary home value index called ZHVI, median price cuts as a percentage, and new listings. From BPS, I used monthly data on new building permits by raw count and for NOAA I used data on average monthly precipitation and single-day maximums both in inches. I originally wanted to explore a longer date range, somewhere in the ballpark of ten to twenty years; however, the BPS data was limited to just four years, so I ended up restricting the analysis to 2022-2026. Also, since the data were in different values, I had to standardize them using a z-score transformation, which essentially just shows the movement of the data above and below the average.</p>
 </section>
 <section id="analysis" class="level2">
 <h2 class="anchored" data-anchor-id="analysis">Analysis</h2>
 <p>First, I conducted a visual analysis using a time series to see if there were any noticeable patterns between each of the real estate metrics and the monthly precipitation values. If climate change is negatively affecting real estate, we would expect that ZHVI and new construction permits would decrease as precipitation values increase. On the other hand, for new monthly listings and median price cuts, we would expect increases where precipitation values increase. The following graphs show how the observed data behave.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="C:\Users\18135\OneDrive%20-%20The%20City%20University%20of%20New%20York\Documents\STA9750-2026-FALL\01_zhvi_ppt.png" class="img-fluid figure-img" alt="Description for screen readers"></p>
+<p><img src="01_zhvi_ppt.png" class="img-fluid figure-img" alt="ZHVI vs Precipitation (2022-2026)"></p>
 <figcaption>Figure 1: ZHVI vs Precipitation</figcaption>
+</figure>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="02_permits_ppt.png" class="img-fluid figure-img" alt="New Construction Permits vs Precipitation (2022-2026)"></p>
+<figcaption>Figure 2: Permits vs Precipitation</figcaption>
+</figure>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="03_pricecut_ppt.png" class="img-fluid figure-img" alt="Median Price Cuts vs Precipitation (2022-2026)"></p>
+<figcaption>Figure 3: Price Cuts vs Precipitation</figcaption>
+</figure>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="04_listings_ppt.png" class="img-fluid figure-img" alt="New Monthly listings vs Precipitation (2022-2026)"></p>
+<figcaption>Figure 4: Listings vs Precipitation</figcaption>
 </figure>
 </div>
 </section>
