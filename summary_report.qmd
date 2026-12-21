@@ -12,7 +12,12 @@ format:
 ## History
 Since at least the 1950s, scientists have warned us that if we did not halt the rate of climate change, it would inevitably affect planetary habitability. In recent years, we have witnessed firsthand the destruction wrought by the Super El Niño on [coastal areas](https://www.latimes.com/california/story/2026-12-08/el-nino-destruction-1-billion-ventura-county), massive wildfires in [Canada](https://natural-resources.canada.ca/stories/simply-science/canada-s-record-breaking-wildfires-2023-fiery-wake-call) and [California](https://en.wikipedia.org/wiki/2020_California_wildfires), record-breaking cyclones in the [Philippines]( https://en.wikipedia.org/wiki/Typhoon_Haiyan), and deadly heat waves in [India]( https://carnegieendowment.org/emissary/2026/06/india-heatwave-electricty-climate). 
 
-[![Beachfront properties in Long Beach, CA (2026)](https://erepublic.brightspotcdn.com/dims4/default/b1f2910/2147483647/strip/true/crop/2398x1250+0+50/resize/1680x876!/format/webp/quality/90/?url=http%3A%2F%2Ferepublic-brightspot.s3.us-west-2.amazonaws.com%2F52%2F12%2F0fc6c9ed4c7494c79efb6d937b6c%2Fus-news-env-calif-water-levels-filepic-la.jpg){width=100% fig-align="center" fig-alt="Description"}](https://www.governing.com/resilience/super-el-nino-long-beach-beaches-protection-hurricanes-california)
+
+::: {#fig-long-beach}
+[![](https://erepublic.brightspotcdn.com/dims4/default/b1f2910/2147483647/strip/true/crop/2398x1250+0+50/resize/1680x876!/format/webp/quality/90/?url=http%3A%2F%2Ferepublic-brightspot.s3.us-west-2.amazonaws.com%2F52%2F12%2F0fc6c9ed4c7494c79efb6d937b6c%2Fus-news-env-calif-water-levels-filepic-la.jpg){width=100% fig-align="center" fig-alt="Large waves crashing against seawall boards in front of beachfront homes on the Long Beach Peninsula"}](https://www.governing.com/resilience/super-el-nino-long-beach-beaches-protection-hurricanes-california)
+
+Beachfront properties in Long Beach, CA (2026). Photo: Allen J. Schaben/TNS
+:::
 
 
 ## Motivation
