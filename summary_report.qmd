@@ -15,9 +15,9 @@ Since at least the 1950s, scientists have warned us that if we did not halt the 
 
 ::: {#fig-long-beach}
 [![](https://erepublic.brightspotcdn.com/dims4/default/b1f2910/2147483647/strip/true/crop/2398x1250+0+50/resize/1680x876!/format/webp/quality/90/?url=http%3A%2F%2Ferepublic-brightspot.s3.us-west-2.amazonaws.com%2F52%2F12%2F0fc6c9ed4c7494c79efb6d937b6c%2Fus-news-env-calif-water-levels-filepic-la.jpg){width=100% fig-align="center" fig-alt="Large waves crashing against seawall boards in front of beachfront homes on the Long Beach Peninsula"}](https://www.governing.com/resilience/super-el-nino-long-beach-beaches-protection-hurricanes-california){target="_blank"}
-
 Beachfront properties in Long Beach, CA (2026). Photo: Allen J. Schaben/TNS
 :::
+
 
 In recent years, many studies have shown the economic impacts of climate change on the real estate market. For instance, a 2020 study by the [National Bureau of Economic Research]( https://www.nber.org/system/files/working_papers/w27930/w27930.pdf) showed that since 2013, Florida coastal regions have been seeing a decrease in housing sales and an increase in sales discounts. This means coastal Floridians are selling their homes less frequently and at a lower price than normal. This kind of pattern indicates a decrease in liquidity and weakening leverage for sellers in areas most affected by climate events. Another study conducted in 2021 by the [University of Hawai’i Economic Research Organization](https://uhero.hawaii.edu/wp-content/uploads/2021/05/UHEROwp2102.pdf) showed that properties in Long Island, New York have been appreciating at a slower rate than more inland properties since 2000. A 2025 national study conducted by a climate risk analysis company called [First Street]( https://firststreet.org/research-library/property-prices-in-peril) confirms that this trend is happening all over the country. Their predictive model shows that within the next thirty years, ***the US real estate market will lose $1.47 trillion dollars in value!***
 
@@ -67,7 +67,7 @@ The type of regression I ran is called a fixed-effect panel regression. Since I 
 
 ![Fixed-Effects Panel Regression Results Across Housing Outcomes](model_table.png){fig-alt="Three-column regression table comparing fixed-effects panel models for home values, active listings, and building permits."}
 
-
+Although the results showed no significant effect, we cannot just conclude that the effect is not there. This study had several limitations, namely in scope and range. I only examined three of the twenty-three Gulf Coast counties in Florida and only for a small amount of time. Additionally, I narrowed my focus to just single-family homes; the effects may be more present in commercial properties since that market is more sensitive to increases in cost. Moreover, I only examined one type of climate event; including a greater variety of climate change effects may make the relationships more significant. All of the limitations in this study become considerations for further exploration in future studies. As I mentioned in the introduction to this report, there is already a foundation of research that supports the notion that climate change is affecting real estate. The goal for additional research should not be just for the sake of curiosity, but to find solutions for a potentially at-risk real estate market. 
 
 
 
